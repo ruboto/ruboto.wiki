@@ -1,0 +1,7 @@
+h1. Random
+
+Random stuff that needs to make it into the docs once they get more formal. 
+
+h2. Troubleshooting
+
+You try to install and get `Failure [INSTALL_FAILED_DEXOPT]`. The app probably doesn't have enough space to install. See http://www.androidjavadoc.com/1.0_r1/android/content/pm/PackageManager.html#INSTALL_FAILED_DEXOPT for details
