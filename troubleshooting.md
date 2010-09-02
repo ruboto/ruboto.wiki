@@ -4,7 +4,7 @@ Solutions to common problems
 
 The anrdoid SDK (in particular, [adb](http://developer.android.com/guide/developing/tools/adb.html) sometimes has some issues, especially when you restart emulators. Running 
 
-    adb kill-server
+    $ adb kill-server; adb start-server
 
 at a shell should fix it. You may have to try the command you want to run 2 or 3 times, especially if you're impatient, because the first one will make the server start again, but it may not finish in time for the first command to work. 
 
