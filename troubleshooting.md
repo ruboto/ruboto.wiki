@@ -13,3 +13,18 @@ at a shell should fix it. You may have to try the command you want to run 2 or 3
  The app probably doesn’t have enough space to install. See [this](http://www.androidjavadoc.com/1.0_r1/android/content/pm/PackageManager.html#INSTALL_FAILED_DEXOPT) for details. Delete some stuff, uninstall other apps, etc. If it's an emulator, sometimes the easiest approach is to just delete it and build a fresh emulator image. 
 
 
+## I don't know why my app's not working
+
+Check out the logs. You can run
+
+    $ adb logcat
+
+to see Android's log messages. If you have several devices connected, you may need a parameter to tell it which device you want the logs of. `adb logcat --help` explains that.
+
+The logs are high volume but useful. If your Ruby script is crashing, you should see the error and a backtrace. You can also log from your script, like so:
+
+    Log.v "TAG", "message"
+
+That's just a Ruby call, so you can have the message be any Ruby expression that returns a String. (Obviously, you can call `.to_s` or `.inspect` to make a non-string into a string.)
+
+The tag is just meant to identify what kind of message it is. It doesn't really matter what you put, but making it all caps is useful for having it stick out.
