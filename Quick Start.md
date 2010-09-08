@@ -1,0 +1,47 @@
+# Getting started with Ruboto
+
+## Pre-Install
+
+* Install the JDK if it's not on your system already
+* Install [jruby](http://jruby.org/) if you don't already have it. JRuby has a [very easy install process](http://jruby.org/#2), or you can use [rvm](http://rvm.beginrescueend.com/)
+* Install [the Android SDK](http://developer.android.com/sdk/index.html)
+* In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 2 tells you how to optionally Add the sdk's `tools/` directory to your `$PATH`. Do that.
+* Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
+
+## Install
+
+    $ gem install ruboto-core
+
+Or if you want to install it with JRuby
+
+    $ jruby -S gem install ruboto-core
+
+## First app
+
+### Generate it
+
+    $ ruboto gen app --package com.yourdomain.whatever --path path/to/where/you/want/the/app --name NameOfApp --target android-version --activity MainActivityName
+
+### Edit the main activity
+
+If you did pass `--activity MainActivityName`, the Ruby script powering the Activity will be in your project at `assets/scripts/main_activity_name.rb`. Open that file in your favorite text editor and make it do whatever you want. The README has a good rundown of how the scripts work, including links to examples. 
+
+### Build an .apk
+
+When you're ready to install it on your device/emulator, run
+
+    $ rake
+
+to generate an apk at `bin/NameOfApp-debug.apk`. 
+
+### Install the .apk
+
+The easiest way is to run
+
+    $ adb install -r bin/NameOfApp-debug.apk
+
+when your emulator is running/device is connected. If you're using a device, you have other good options. You can copy the apk into your [Dropbox](http://www.dropbox.com/referrals/NTk2MzIzMDk) folder, open the Dropbox app on your device, and open the apk, which will initiate the install process. You can also upload it to a GitHub repository's downloads section, [which now gives QR's for .apk files](http://github.com/blog/665-apk-downloads-for-android-projects). Just scan the QR with the barcode scanner app on your phone.
+
+## More info
+
+For more information, see [the README](http://github.com/ruboto/ruboto-core#readme)
