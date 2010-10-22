@@ -28,3 +28,13 @@ The logs are high volume but useful. If your Ruby script is crashing, you should
 That's just a Ruby call, so you can have the message be any Ruby expression that returns a String. (Obviously, you can call `.to_s` or `.inspect` to make a non-string into a string.)
 
 The tag is just meant to identify what kind of message it is. It doesn't really matter what you put, but making it all caps is useful for having it stick out.
+
+## I get an error "org.apache.tools.ant.BuildException: Unable to find a javac compiler; com.sun.tools.javac.Main is not on the classpath.
+To fix this problem I had to manually specify the JAVA_HOME and CLASSPATH.
+
+export JAVA_HOME=/usr/lib/jvm/java-6-sun
+
+export CLASSPATH=${JAVA_HOME}/lib/tools.jar
+
+
+
