@@ -36,5 +36,13 @@ export JAVA_HOME=/usr/lib/jvm/java-6-sun
 
 export CLASSPATH=${JAVA_HOME}/lib/tools.jar
 
+## I have jruby installed but I get an error when launching rake install `rake aborted! Needs JRuby 1.5`
 
+To fix this error either install jruby with rvm and do :
+
+    $ rvm use jruby
+
+Or :
+
+    $ jruby -S rake install
 
