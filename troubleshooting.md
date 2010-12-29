@@ -2,7 +2,7 @@ Solutions to common problems
 
 ## I do something that tries to communicate to a device (either a phone or an emulator) and get "error: device offine" or "waiting for device"
 
-The andoid SDK (in particular, [adb](http://developer.android.com/guide/developing/tools/adb.html) sometimes has some issues, especially when you restart emulators. Running 
+The android SDK (in particular, [adb](http://developer.android.com/guide/developing/tools/adb.html) sometimes has some issues, especially when you restart emulators. Running 
 
     $ adb kill-server; adb start-server
 
