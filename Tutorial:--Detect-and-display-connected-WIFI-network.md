@@ -12,11 +12,12 @@
 
 # Package and deploy
 
-* Generate the development apk
-  > jruby -S rake
 * Start the emulator
   > &lt;path to your android-sdk&gt;/tools/android
 * Install the apk into your emulator
+  > jruby -S rake install
+  You should see an application called WifiDetector in you application list on the emulator.
+  Try starting it.  You should eventually get "What hath Matz wrought? and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
 
 # Now what?
