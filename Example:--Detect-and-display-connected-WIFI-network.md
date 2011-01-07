@@ -9,3 +9,5 @@
 * Generate application
 * Enter the location of your Android SDK into the *local.properties* file
   > sdk.dir=&lt;full path to your android-sdk&gt;
+
+# Now what?
