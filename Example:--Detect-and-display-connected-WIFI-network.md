@@ -11,3 +11,5 @@
   > sdk.dir=&lt;full path to your android-sdk&gt;
 
 # Now what?
+
+I just started writing this.   More to come.
