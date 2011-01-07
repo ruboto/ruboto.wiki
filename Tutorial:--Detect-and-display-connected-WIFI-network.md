@@ -3,8 +3,8 @@
 # Setup
 
 * Install Java
-* Install Android SDK
-* Install JRuby
+* Install Android SDK from http://developer.android.com/sdk
+* Install JRuby from http://jruby.org/
 * Install the ruboto-core gem
   > jruby -S gem install ruboto-core
 * Generate application
@@ -22,4 +22,4 @@
 
 # Now what?
 
-I just started writing this.   More to come.
+I just started writing this.   More to come soon.
