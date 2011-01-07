@@ -1,4 +1,4 @@
-# Just started writing this!  :)
+# Detect and display the connected WIFI network
 
 # Setup
 
