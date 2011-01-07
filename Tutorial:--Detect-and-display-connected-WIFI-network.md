@@ -20,6 +20,16 @@
   Try starting it.  You should eventually get "What hath Matz wrought? and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
 
+# Now what?  Do some small changes
+
+* Change the title of the generated screen
+** Edit the file assets/scripts/wifi_detector_activity.rb
+** Change the line
+   > setTitle 'This is the Title'
+   to
+   > setTitle 'WIFI Detector'
+** build and install the app with "jruby -S rake install" and see the title change.
+
 # Now what?
 
 I just started writing this.   More to come soon.
