@@ -25,9 +25,15 @@
 * Change the title of the generated screen
   * Edit the file assets/scripts/wifi_detector_activity.rb
   * Change the line
-  > setTitle 'This is the Title'
+
+ruby
+  setTitle 'This is the Title'
+
     to
-    > setTitle 'WIFI Detector'
+
+    ruby
+      setTitle 'WIFI Detector'
+
   * build and install the app with "jruby -S rake install" and see the title change.
 
 # Now what?
