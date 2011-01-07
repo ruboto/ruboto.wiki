@@ -1,4 +1,4 @@
-# Detect and display the connected WIFI network
+# Tutorial: Detect and display the connected WIFI network
 
 # Setup
 
