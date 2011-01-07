@@ -26,15 +26,13 @@
   * Edit the file assets/scripts/wifi_detector_activity.rb
   * Change the line
 
-ruby
-  setTitle 'This is the Title'
+    setTitle 'This is the Title'
 
     to
 
-    ruby
-      setTitle 'WIFI Detector'
+    setTitle 'WIFI Detector'
 
-  * build and install the app with "jruby -S rake install" and see the title change.
+  * build and install the app with "jruby -S rake install" and verify that the title has changed.
 
 # Now what?
 
