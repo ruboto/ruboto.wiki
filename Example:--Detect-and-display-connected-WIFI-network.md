@@ -8,4 +8,4 @@
 * Install the ruboto-core gem
 * Generate application
 * Enter the location of your Android SDK into the *local.properties* file
-  > sdk.dir=<full path to your android-sdk>
+  > sdk.dir=&lt;full path to your android-sdk&gt;
