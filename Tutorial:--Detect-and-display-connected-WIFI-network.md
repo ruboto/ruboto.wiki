@@ -39,6 +39,12 @@
 * Add permission to get the network state to AndroidManifest.xml
   >     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+# Notify of WIFI changes
+
+* Generate the brodcast receiver
+  > jruby -S ruboto gen class BroadcastReceiver --name WifiReceiver
+
+
 # Now what?
 
 I just started writing this.   More to come soon.
