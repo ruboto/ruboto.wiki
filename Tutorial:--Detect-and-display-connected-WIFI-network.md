@@ -43,7 +43,23 @@
 
 * Generate the brodcast receiver
   > jruby -S ruboto gen class BroadcastReceiver --name WifiReceiver
+* Change the generated file assets/scripts/wifi_receiver.rb to
 
+```ruby
+  require 'ruboto.rb'
+
+  $broadcast_receiver.handle_receive do |context, intent|
+    Log.v "MYAPP", intent.getExtras.to_s
+    connectivity_service = $activity.getSystemService(Context::CONNECTIVITY_SERVICE)
+    wifi_service = Context.getSystemService(Context::WIFI_SERVICE)
+    wifi_info = wifi_service.connection_info
+    if wifi_info
+      toast "Connected to #{wifi_info.getBSSID}"
+    else
+      toast "Not connected to any WIFI network"
+    end
+  end
+```
 
 # Now what?
 
