@@ -34,6 +34,11 @@
 
   * build and install the app with "jruby -S rake install" and verify that the title has changed.
 
+# Display WIFI state
+
+* Add permission to get the network state to AndroidManifest.xml
+  >     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
 # Now what?
 
 I just started writing this.   More to come soon.
