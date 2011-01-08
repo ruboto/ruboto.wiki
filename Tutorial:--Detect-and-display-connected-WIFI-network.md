@@ -49,7 +49,7 @@
   require 'ruboto.rb'
 
   $broadcast_receiver.handle_receive do |context, intent|
-    Log.v "MYAPP", intent.getExtras.to_s
+    Log.v "WifiDetector", intent.getExtras.to_s
     connectivity_service = $activity.getSystemService(Context::CONNECTIVITY_SERVICE)
     wifi_service = Context.getSystemService(Context::WIFI_SERVICE)
     wifi_info = wifi_service.connection_info
@@ -61,6 +61,5 @@
   end
 ```
 
-# Now what?
-
-I just started writing this.   More to come soon.
+* Rebuild and install the application
+* You should now see a toast whenever the WIFI connection state changes.
