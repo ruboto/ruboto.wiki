@@ -78,6 +78,7 @@ $activity.handle_create do |bundle|
 end
 ```
 
+* build and install the app with "jruby -S rake install" and verify that the title has changed.
 
 
 # Notify of WIFI changes
