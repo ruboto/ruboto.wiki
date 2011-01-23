@@ -123,4 +123,3 @@ end
 
 * Rebuild and install the application
 * You should now see a toast whenever the WIFI connection state changes.
-  DOES NOT WORK, YET!
