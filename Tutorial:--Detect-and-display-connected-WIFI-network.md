@@ -89,18 +89,35 @@ end
 * Change the generated file assets/scripts/wifi_receiver.rb to
 
 ```ruby
-require 'ruboto.rb'
+Log.v "WifiDetector", "Woohoo!  Network event!"
+Log.v "WifiDetector", $broadcast_intent.getExtras.to_s
+wifi_service = $broadcast_context.getSystemService(Java::android.content.Context::WIFI_SERVICE)
+wifi_info    = wifi_service.connection_info
+if wifi_info
+  $broadcast_context.toast "Connected to #{wifi_info.getSSID}"
+else
+  $broadcast_context.toast "Not connected to any WIFI network"
+end
+```
 
-$broadcast_receiver.handle_receive do |context, intent|
-  Log.v "WifiDetector", intent.getExtras.to_s
-  toast intent.getExtras.to_s
-  wifi_service = Context.getSystemService(Context::WIFI_SERVICE)
-  wifi_info = wifi_service.connection_info
-  if wifi_info
-    toast "Connected to #{wifi_info.getBSSID}"
-  else
-    toast "Not connected to any WIFI network"
-  end
+* APPEND the following code to assets/scripts/wifi_detector_activity.rb to
+
+```ruby
+$activity.handle_resume do |bundle|
+  puts '*' * 80
+  puts 'RESUME'
+  puts '*' * 80
+  @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
+  filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
+  $activity.registerReceiver(@receiver, filter)
+end
+
+$activity.handle_pause do |bundle|
+  puts '*' * 80
+  puts 'PAUSE'
+  puts '*' * 80
+  $activity.unregisterReceiver(@receiver)
+  @receiver = nil
 end
 ```
 
