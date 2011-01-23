@@ -75,7 +75,6 @@ $activity.handle_create do |bundle|
     end
   end
 
-  show_wifi_state
 end
 ```
 
@@ -104,18 +103,12 @@ end
 
 ```ruby
 $activity.handle_resume do |bundle|
-  puts '*' * 80
-  puts 'RESUME'
-  puts '*' * 80
   @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
   filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
   $activity.registerReceiver(@receiver, filter)
 end
 
 $activity.handle_pause do |bundle|
-  puts '*' * 80
-  puts 'PAUSE'
-  puts '*' * 80
   $activity.unregisterReceiver(@receiver)
   @receiver = nil
 end
