@@ -99,7 +99,7 @@ else
 end
 ```
 
-* APPEND the following code to assets/scripts/wifi_detector_activity.rb to
+* Insert the following code into assets/scripts/wifi_detector_activity.rb just before the last "end"  
 
 ```ruby
 $activity.handle_resume do |bundle|
