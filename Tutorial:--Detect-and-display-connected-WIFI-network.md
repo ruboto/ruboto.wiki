@@ -102,14 +102,14 @@ end
 * Insert the following code into assets/scripts/wifi_detector_activity.rb just before the last "end"  
 
 ```ruby
-$activity.handle_resume do |bundle|
+handle_resume do |bundle|
   @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
   filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
-  $activity.registerReceiver(@receiver, filter)
+  registerReceiver(@receiver, filter)
 end
 
-$activity.handle_pause do |bundle|
-  $activity.unregisterReceiver(@receiver)
+handle_pause do |bundle|
+  unregisterReceiver(@receiver)
   @receiver = nil
 end
 ```
