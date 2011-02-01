@@ -45,7 +45,9 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 
     setTitle 'WIFI Detector'
 
-  * build and install the app with "jruby -S rake install" and verify that the title has changed.
+* Download these images and place in res/drawable-ldpi , res/drawable-mdpi , and res/drawable-hdpi .
+  
+* build and install the app with "jruby -S rake install" and verify that the title has changed.
 
 # Display WIFI state
 
