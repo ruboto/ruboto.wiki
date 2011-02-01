@@ -102,7 +102,7 @@ end
 
 # Notify of WIFI changes
 
-* Generate the brodcast receiver
+* Generate the broadcast receiver
   > jruby -S ruboto gen class BroadcastReceiver --name WifiReceiver
 * Change the generated file assets/scripts/wifi_receiver.rb to
 
