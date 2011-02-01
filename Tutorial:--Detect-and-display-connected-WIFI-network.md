@@ -141,6 +141,7 @@ end
 
 * Generate a service
 > jruby -S ruboto gen class Service --name WifiDetectorService
+
   This will generate the files src/org/ruboto/examples/wifidetector/WifiDetectorService.java and assets/scripts/wifi_detector_service.rb  The former will run the latter on service lifecycle events.
 
 * Register the service in AndroidManifest.xml. Insert the following line inside the application tag
