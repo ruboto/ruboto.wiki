@@ -23,6 +23,13 @@ Try starting it.  You should eventually get "What hath Matz wrought? and a butto
 
 # Do some small changes
 
+* Change the name of the application
+  * Edit the application name in res/values/strings.xml
+    Change "WifiDetectorActivity" to "WifiDetector".
+```xml
+    <string name="app_name">WifiDetector</string>
+```
+
 * Change the title of the generated screen
   * Edit the file assets/scripts/wifi_detector_activity.rb
   * Change the line
