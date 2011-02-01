@@ -14,6 +14,8 @@
 
 * Start the emulator
   > &lt;path to your android-sdk&gt;/tools/android
+  This may take a while.  Note:  **You cannot install the application until the emulator has started completely**.
+
 * Install the apk into your emulator
   > jruby -S rake install
   
