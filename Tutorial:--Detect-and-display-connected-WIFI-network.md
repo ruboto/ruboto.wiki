@@ -7,7 +7,7 @@
 * Install JRuby from [http://jruby.org/](http://jruby.org/)
 * Install the ruboto-core gem
   > jruby -S gem install ruboto-core
-* Generate application
+* Generate the application
   > jruby -S ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
 
 # Package and deploy
