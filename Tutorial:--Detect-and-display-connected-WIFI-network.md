@@ -54,7 +54,7 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 
 # Display WIFI state
 
-* Add permission to get the network state to AndroidManifest.xml
+* Add the following permissions to AndroidManifest.xml just below the **uses-sdk** tag.
   >    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   >    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
   >    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
