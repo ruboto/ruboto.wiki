@@ -140,3 +140,9 @@ $service.handle_destroy do
   @receiver = nil
 end
 ```
+
+* start the service by adding the following line to the end of the handle_create block
+```ruby
+
+  $activity.startService(Intent.new($activity.application_context, org.ruboto.examples.wifidetector.WifiDetectorService.java_class))
+```
