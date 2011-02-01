@@ -46,9 +46,9 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
     setTitle 'WIFI Detector'
 
 * Download these images and place in res/drawable-ldpi , res/drawable-mdpi , and res/drawable-hdpi .
-  * ![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/Ruboto-logo_72.png) => res/drawable-hdpi/icon.png
-  * ![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/Ruboto-logo_48.png) => res/drawable-mdpi/icon.png
-  * ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/Ruboto-logo_36.png) => res/drawable-ldpi/icon.png
+  * ![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/icon.png
+  * ![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/icon.png
+  * ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
  
 * build and install the app with "jruby -S rake install" and verify that the title has changed.
 
