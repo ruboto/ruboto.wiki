@@ -50,7 +50,7 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
   * ![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/icon.png
   * ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
  
-* build and install the app with "jruby -S rake install" and verify that the title has changed.
+* build and install the app with "jruby -S rake install" and verify that the application name, screen title, and application icons have changed.
 
 # Display WIFI state
 
