@@ -118,7 +118,7 @@ else
 end
 ```
 
-* Insert the following code into assets/scripts/wifi_detector_activity.rb just before the last "end"  
+* Insert the following code into assets/scripts/wifi_detector_activity.rb inside the **handle_create** block, just before the last **end**.  
 
 ```ruby
 handle_resume do
