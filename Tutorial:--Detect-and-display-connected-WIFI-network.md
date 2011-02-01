@@ -72,10 +72,10 @@ ruboto_import_widgets :TextView, :LinearLayout, :Button
 def show_wifi_state
   wifi_service = $activity.getSystemService(Java::android.content.Context::WIFI_SERVICE)
   wifi_info = wifi_service.connection_info
-  if wifi_info.getSSID.empty?
-    toast "Not connected to any WIFI network"
-  else
+  if wifi_info.getSSID
     toast "Connected to #{wifi_info.getSSID}"
+  else
+    toast "Not connected to any WIFI network"
   end
 end
 
@@ -133,7 +133,7 @@ handle_pause do
 end
 ```
 
-* Rebuild and install the application
+* Rebuild and install the application.
 * You should now see a toast whenever your application is running and the WIFI connection state changes.
 
 
@@ -165,8 +165,11 @@ $service.handle_destroy do
 end
 ```
 
-* start the service by adding the following line to the end of the handle_create block
+* start the service by adding the following line to the end of the **handle_create** block in **assets/scripts/wifi_detector_activity.rb**
 ```ruby
 
   $activity.startService(Intent.new($activity.application_context, org.ruboto.examples.wifidetector.WifiDetectorService.java_class))
 ```
+
+* Rebuild and install the application
+* You should now see a toast whenever the WIFI connection state changes, regardless of if your application is showing.
