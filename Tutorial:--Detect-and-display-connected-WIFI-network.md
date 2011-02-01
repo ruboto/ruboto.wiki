@@ -3,7 +3,7 @@
 # Setup
 
 * Install Java
-* Install Android SDK from [http://developer.android.com/sdk]
+* Install Android SDK from [http://developer.android.com/sdk](http://developer.android.com/sdk)
 * Install JRuby from http://jruby.org/
 * Install the ruboto-core gem
   > jruby -S gem install ruboto-core
