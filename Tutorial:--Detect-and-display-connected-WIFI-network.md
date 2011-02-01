@@ -199,6 +199,5 @@ end
 
 # TODO
 
-* Receive and act on disconnect events
 * Ensure only one instance of the main activity is active at any time
 * Follow [http://www.androidcompetencycenter.com/2009/06/start-service-at-boot/](http://www.androidcompetencycenter.com/2009/06/start-service-at-boot/) to make the service start after boot.
