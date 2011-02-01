@@ -18,10 +18,12 @@
   > jruby -S ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
 
 * Install the apk into your emulator
+  > cd wifi_detector
+
   > jruby -S rake install
   
 You should see an application called WifiDetector in you application list on the emulator.
-Try starting it.  You should eventually get "What hath Matz wrought? and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
+Try starting it.  You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
 
 # Do some small changes
