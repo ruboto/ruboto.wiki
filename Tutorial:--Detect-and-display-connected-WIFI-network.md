@@ -196,3 +196,9 @@ end
 
 * Rebuild and install the application
 * You should now see a toast whenever the WIFI connection state changes, regardless of if your application is showing.
+
+# TODO
+
+* Receive and act on disconnect events
+* Ensure only one instance of the main activity is active at any time
+* Follow [http://www.androidcompetencycenter.com/2009/06/start-service-at-boot/](http://www.androidcompetencycenter.com/2009/06/start-service-at-boot/) to make the service start after boot.
