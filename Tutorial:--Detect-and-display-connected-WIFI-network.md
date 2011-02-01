@@ -115,4 +115,7 @@ end
 ```
 
 * Rebuild and install the application
-* You should now see a toast whenever the WIFI connection state changes.
+* You should now see a toast whenever your application is running and the WIFI connection state changes.
+
+* Add a service
+> jruby -S ruboto gen class Service --name WifiDetectorService
