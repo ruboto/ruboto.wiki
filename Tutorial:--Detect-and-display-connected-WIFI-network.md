@@ -121,7 +121,7 @@ wifi_service = $broadcast_context.getSystemService(Java::android.content.Context
 ssid         = wifi_service.connection_info.getSSID
 if ssid
   Toast.makeText($broadcast_context, "Connected to #{ssid}", 5000).show
-  @notification_manager = $activity.getSystemService(Java::android.content.Context::NOTIFICATION_SERVICE)
+  @notification_manager = $broadcast_context.getSystemService(Java::android.content.Context::NOTIFICATION_SERVICE)
   icon                  = org.ruboto.examples.wifidetector.R::drawable::icon
   tickerText            = "In the right place!"
   notify_when           = java.lang.System.currentTimeMillis
@@ -130,7 +130,7 @@ if ssid
   contentTitle          = "You are in the right place!"
   contentText           = "You are connected to #{ssid}."
   notificationIntent    = Intent.new(context, org.ruboto.examples.wifidetector.WifiDetectorActivity.java_class)
-  contentIntent         = PendingIntent.getActivity($activity, 0, notificationIntent, 0)
+  contentIntent         = PendingIntent.getActivity($broadcast_context, 0, notificationIntent, 0)
   notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
 
   @notification_manager.notify(HELLO_ID, notification);
