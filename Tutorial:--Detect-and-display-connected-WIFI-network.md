@@ -56,7 +56,9 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 
 * Add the following permissions to AndroidManifest.xml just below the **uses-sdk** tag.
   >    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
   >    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
   >    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 
 * Edit the file assets/scripts/wifi_detector_activity.rb
@@ -95,7 +97,7 @@ $activity.handle_create do |bundle|
 end
 ```
 
-* build and install the app with "jruby -S rake install" and verify that the title has changed.
+* build and install the app with **jruby -S rake install** and verify that WIFI connection state is displayed correctly when you press the button.
 
 
 # Notify of WIFI changes
