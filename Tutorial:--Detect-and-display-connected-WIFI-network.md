@@ -117,5 +117,26 @@ end
 * Rebuild and install the application
 * You should now see a toast whenever your application is running and the WIFI connection state changes.
 
-* Add a service
+
+# Detect changes in the background
+
+* Generate a service
 > jruby -S ruboto gen class Service --name WifiDetectorService
+  This will generate the files src/org/ruboto/examples/wifidetector/WifiDetectorService.java and assets/scripts/wifi_detector_service.rb  The former will run the latter on service lifecycle events.
+
+* Change the content of assets/scripts/wifi_detector_service.rb to this
+```ruby
+$service.handle_start_command do |intent, flags, startId|
+  Log.i("WifiDetector", "Service command started")
+  @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
+  filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
+  $service.registerReceiver(@receiver, filter)
+  Java::android.app.Service::START_STICKY
+end
+
+$service.handle_destroy do
+  Log.i("WifiDetector", "Service destroyed")
+  $service.unregisterReceiver(@receiver)
+  @receiver = nil
+end
+```
