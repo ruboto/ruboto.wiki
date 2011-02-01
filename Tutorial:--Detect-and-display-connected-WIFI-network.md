@@ -135,6 +135,7 @@ if ssid
 
   @notification_manager.notify(HELLO_ID, notification);
 else
+  Log.v "WifiDetector", "Removing notification."
   Toast.makeText($broadcast_context, "Not connected to any WIFI network", 5000).show
   @notification_manager.cancel(HELLO_ID)
 end
