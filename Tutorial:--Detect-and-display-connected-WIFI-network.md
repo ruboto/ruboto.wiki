@@ -107,14 +107,30 @@ end
 * Change the generated file assets/scripts/wifi_receiver.rb to
 
 ```ruby
+HELLO_ID = 1;
+
 Log.v "WifiDetector", "Woohoo!  Network event!"
 Log.v "WifiDetector", $broadcast_intent.getExtras.to_s
 wifi_service = $broadcast_context.getSystemService(Java::android.content.Context::WIFI_SERVICE)
-ssid    = wifi_service.connection_info.getSSID
+ssid         = wifi_service.connection_info.getSSID
 if ssid
-  $broadcast_context.toast "Connected to #{ssid}"
+  Toast.makeText($broadcast_context, "Connected to #{ssid}", 5000).show
+  @notification_manager = $activity.getSystemService(Context::NOTIFICATION_SERVICE)
+  icon                  = R::drawable::icon
+  tickerText            = "In the right place!"
+  notify_when           = java.lang.System.currentTimeMillis
+  notification          = Notification.new(icon, tickerText, notify_when)
+  context               = $broadcast_context
+  contentTitle          = "You are in the right place!"
+  contentText           = "You are connected to #{ssid}."
+  notificationIntent    = Intent.new(context, org.ruboto.examples.wifidetector.WifiDetectorActivity.java_class)
+  contentIntent         = PendingIntent.getActivity($activity, 0, notificationIntent, 0)
+  notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
+
+  @notification_manager.notify(HELLO_ID, notification);
 else
-  $broadcast_context.toast "Not connected to any WIFI network"
+  Toast.makeText($broadcast_context, "Not connected to any WIFI network", 5000).show
+  @notification_manager.cancel(HELLO_ID)
 end
 ```
 
