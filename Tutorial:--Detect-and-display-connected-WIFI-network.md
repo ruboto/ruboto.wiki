@@ -72,10 +72,10 @@ ruboto_import_widgets :TextView, :LinearLayout, :Button
 def show_wifi_state
   wifi_service = $activity.getSystemService(Java::android.content.Context::WIFI_SERVICE)
   wifi_info = wifi_service.connection_info
-  if wifi_info
-    toast "Connected to #{wifi_info.getSSID}"
-  else
+  if wifi_info.getSSID.empty?
     toast "Not connected to any WIFI network"
+  else
+    toast "Connected to #{wifi_info.getSSID}"
   end
 end
 
