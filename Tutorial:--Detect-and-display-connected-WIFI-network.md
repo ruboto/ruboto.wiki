@@ -4,6 +4,8 @@
 
 * Install Java
 * Install Android SDK from [http://developer.android.com/sdk](http://developer.android.com/sdk)
+    * Start the Android SDK manager under tools/android
+    * Install the "platform-tools" package under "available packages".
     * Edit &lt;Android SDK HOME&gt;/platform-tools/dx
       > defaultMx="-Xmx2G"
 * Install Apache Ant from [http://ant.apache.org/](http://ant.apache.org/)
