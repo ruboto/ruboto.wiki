@@ -23,7 +23,7 @@
 
   > jruby -S rake install
   
-You should see an application called WifiDetector in you application list on the emulator.
+You should see an application called WifiDetector in your application list on the emulator.
 Try starting it.  You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
 
