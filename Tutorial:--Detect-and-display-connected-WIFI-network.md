@@ -200,7 +200,7 @@ end
 
 * start the service by adding the following line to the end of the **handle_create** block in **assets/scripts/wifi_detector_activity.rb**
 ```ruby
-  $activity.startService(Intent.new($activity.application_context, org.ruboto.examples.wifidetector.WifiDetectorService.java_class))
+  startService(Intent.new($activity.application_context, org.ruboto.examples.wifidetector.WifiDetectorService.java_class))
 ```
 
 * Rebuild and install the application
