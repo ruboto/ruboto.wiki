@@ -4,6 +4,8 @@
 
 * Install Java
 * Install Android SDK from [http://developer.android.com/sdk](http://developer.android.com/sdk)
+    * Edit <Android SDK HOME>/tools/dx
+      > defaultMx="-Xmx2G"
 * Install Apache Ant from [http://ant.apache.org/](http://ant.apache.org/)
 * Install JRuby from [http://jruby.org/](http://jruby.org/)
 * Install the ruboto-core gem
