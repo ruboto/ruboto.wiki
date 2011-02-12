@@ -23,7 +23,7 @@ $activity.handle_create do |bundle|
   setTitle 'Image Capture'
     setup_content do
     linear_layout :orientation => LinearLayout::VERTICAL do
-      @text_view = text_view :text => "Welcome to RedLightDroid"
+      @text_view = text_view :text => "Welcome"
       button :text => "Capture", :width => :wrap_content
       button :text => "Edit", :width => :wrap_content
     end
