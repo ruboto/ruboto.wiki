@@ -41,6 +41,12 @@ $activity.handle_create do |bundle|
     end
   end
 end
+
+$activity.handle_activity_result do |one, two, three|
+  Log.i("EXAMPLE", "back from activity camera!")
+  edit_intent = Intent.new("android.intent.action.EDITPIC")
+  $activity.startActivity(edit_intent)
+end
 ```
 
 We have setup this main activity to call two other activities.  One is the Android provided MediaStore::ACTION_IMAGE_CAPTURE.  The second is our generated EDITPIC activity.
