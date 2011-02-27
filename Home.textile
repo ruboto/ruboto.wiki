@@ -1,3 +1,0 @@
-Welcome to the ruboto-core wiki!
-
-Take a look at the [[list of pages|_pages]]
