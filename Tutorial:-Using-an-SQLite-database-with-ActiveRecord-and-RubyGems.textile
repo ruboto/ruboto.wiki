@@ -42,7 +42,7 @@ require 'fileutils'
 
 class Thread
   def self.with_large_stack(stack_size_kb = 128, &block)
-    t = java.lang.Thread.new(nil, nil, "runWithLargeStack", k * 1024) do
+    t = java.lang.Thread.new(nil, nil, "runWithLargeStack", stack_size_kb * 1024) do
       begin
         block.call
       rescue
