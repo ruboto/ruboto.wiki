@@ -147,7 +147,7 @@ ActiveRecord::Base.configurations = {
 ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[ENVIRONMENT])
 ```
 
-Load the file from *assets/scripts/sqlite_ar_activity.rb*
+Load the file at the end of *assets/scripts/config.rb*
 ```ruby
 require 'database'
 ```
@@ -164,7 +164,7 @@ if migrator.pending_migrations.size > 0
 end
 ```
 
-Load the file from *assets/scripts/sqlite_ar_activity.rb*
+Load the file at the end of *assets/scripts/config.rb*
 ```ruby
 require 'migrate'
 ```
