@@ -11,12 +11,16 @@ This tutorial has been tested with the following setups:
 
 h2. Create your project
 
-bq. jruby -S ruboto gen app --package org.ruboto.example.sqlite_ar
-bq. cd sqlite_ar
+```
+jruby -S ruboto gen app --package org.ruboto.example.sqlite_ar
+cd sqlite_ar
+```
 
 h2. Add the gems directory with gems
-<pre><code>mkdir -p assets/vendor/gems/1.8
-jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbcsqlite3-adapter</code></pre>
+```
+mkdir -p assets/vendor/gems/1.8
+jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbcsqlite3-adapter
+```
 
 h2. Configure RubyGems to use our gems directory
 
