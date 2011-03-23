@@ -39,7 +39,7 @@ Since our app has a large footprint, we need to start an emulator with larger di
 ```ruby
 desc 'Start the emulator with larger disk'
 task :emulator do
-  system 'emulator -partition-size 128'
+  system 'emulator -partition-size 128 -avd Android_2_1'
 end
 ```
 
