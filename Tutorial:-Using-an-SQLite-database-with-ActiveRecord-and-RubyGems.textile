@@ -50,7 +50,12 @@ Create an emulator image called "Android_2.1".
 android -s create avd -f -n Android_2.1 -t android-7
 ```
 
-Then start your emulator with
+We need a bigger heap than the standard setup, so we need to edit the newly generated AVD.  Edit *~/.android/avd/Android_2.1.avd/config.ini* Find the line setting the heap size and change it like this:
+```
+vm.heapSize=48
+```
+
+Now start your emulator with
 ```
 rake emulator
 ```
