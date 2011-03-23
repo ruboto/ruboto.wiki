@@ -4,7 +4,9 @@ We want to access an SQLite database using ActiveRecord.
 
 h2. Prerequisites
 
-You should have completed the "Getting started" tutorial.
+* You should have completed the "Getting started" tutorial.
+* You need JRuby installed
+* Internet access
 
 This tutorial has been tested with the following setups:
 * ruboto-core-0.0.4, jruby-jars-1.6.0, and android emulator with api-level 7.
@@ -19,7 +21,7 @@ cd sqlite_ar
 h2. Add the gems directory with gems
 ```
 mkdir -p assets/vendor/gems/1.8
-jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbcsqlite3-adapter
+jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord activerecord-jdbc-adapter
 ```
 
 h2. Configure RubyGems to use our gems directory
@@ -61,6 +63,29 @@ ActiveSupport::Dependencies.autoload_paths << SRC_DIR
 ```
 
 Then add this line just below the top of *assets/scripts/sqlite_ar.rb*:
-<pre><code>require 'config'</code></pre>
+<pre><code>require File.expand_path('config', File.dirname(__FILE__))</code></pre>
+
+Edit src/org/ruboto/Script.java.  Find the *copyScriptsIfNeeded* and change it to:
+```java
+    public static void copyScriptsIfNeeded(String to, AssetManager assets) {
+        /* the if makes sure we only do this the first time */
+        if (configDir(to)) {
+            copyScripts("scripts", scriptsDirFile, assets);
+
+            File dest = new File(scriptsDirFile.getParentFile(), "vendor");
+            dest.mkdir();
+            copyScripts("vendor", dest, assets);
+        
+            dest = new File(scriptsDirFile.getParentFile(), "db");
+            dest.mkdir();
+            copyScripts("db", dest, assets);
+        }
+    }
+```
+
+Do a full build and install the application:
+```
+jruby -S rake install:restart:clean
+```
 
 h2. 
