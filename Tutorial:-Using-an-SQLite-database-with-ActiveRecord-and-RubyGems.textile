@@ -27,6 +27,8 @@ h2. Add the gems directory with gems
 mkdir -p assets/vendor/gems/1.8
 jruby -S gem install --install-dir assets/vendor/gems/1.8 -v "~>2.3.11" activerecord
 jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbc-adapter
+rm -rf assets/vendor/gems/1.8/cache
+rm -rf assets/vendor/gems/1.8/doc
 ```
 
 h3. Sizes
