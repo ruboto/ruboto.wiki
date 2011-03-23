@@ -34,6 +34,21 @@ h3. Sizes
 * ActiveRecord 3.0.5 setup: 16MB
 * ActiveRecord 2.3.11 setup: ??MB
 
+Since our app has a large footprint, we need to start an emulator with larger disk.  Add this to your *Rakefile*
+
+```ruby
+desc 'Start the emulator with larger disk'
+task :emulator do
+  system 'emulator -partition-size 1024 -avd XOOM'
+end
+```
+
+Then start your emulator with
+
+```
+rake emulator
+```
+
 h2. Configure RubyGems to use our gems directory
 
 Create a new file *assets/scripts/config.rb*, and add the following:
