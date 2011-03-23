@@ -180,7 +180,7 @@ Load the file at the end of *assets/scripts/config.rb*
 Thread.with_large_stack{require 'migrate'}.join
 ```
 
-Create a new file in *assets/db/migrate*
+Create a new file in *assets/db/migrate/001_create_people.rb*
 ```ruby
 class CreateStands < ActiveRecord::Migration
   def self.up
