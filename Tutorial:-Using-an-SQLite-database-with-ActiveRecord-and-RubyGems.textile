@@ -45,7 +45,7 @@ end
 
 Create an emulator image called "Android_2.1".
 ```
-android -s create avd -n Android_2.1 -t android-7
+android -s create avd -f -n Android_2.1 -t android-7
 ```
 
 Then start your emulator with
