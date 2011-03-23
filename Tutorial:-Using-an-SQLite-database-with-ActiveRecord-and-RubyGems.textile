@@ -1,0 +1,20 @@
+h2. Our goal
+We want to access an SQLite database using ActiveRecord.
+
+h2. Prerequisites
+You should have completed the "Getting started" tutorial.
+
+This tutorial has been tested with the following setups:
+* ruboto-core-0.0.4, jruby-jars-1.6.0, and android emulator with api-level 7.
+
+h2. Create your project
+<pre><code>jruby -S ruboto gen app --package org.ruboto.example.sqlite_ar
+cd sqlite_ar</code></pre>
+
+h2. Add the gems directory with gems
+<pre><code>mkdir -p assets/vendor/gems/1.8
+jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-sqlitejdbc-cadapter</code></pre>
+
+h2. Configure RubyGems to use our gems directory
+
+h2. 
