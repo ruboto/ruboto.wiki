@@ -33,7 +33,7 @@ rm -rf assets/vendor/gems/1.8/doc
 
 h3. Sizes
 
-* ActiveRecord 3.0.5 setup: 16MB
+* ActiveRecord 3.0.5 gems: 12MB
 * ActiveRecord 2.3.11 setup: ??MB
 
 Since our app has a large footprint, we need to start an emulator with larger disk.  Add this to your *Rakefile*
