@@ -107,7 +107,7 @@ ActiveSupport::Dependencies.autoload_paths << SRC_DIR
 Then add this line just below the top of *assets/scripts/sqlite_ar.rb*:
 <pre><code>require File.expand_path('config', File.dirname(__FILE__))</code></pre>
 
-Edit src/org/ruboto/Script.java.  Find the *copyScriptsIfNeeded* and change it to:
+Edit src/org/ruboto/Script.java.  Find the *copyScriptsIfNeeded* method and change it to:
 ```java
     public static void copyScriptsIfNeeded(String to, AssetManager assets) {
         /* the if makes sure we only do this the first time */
@@ -160,6 +160,8 @@ Load the file at the end of *assets/scripts/config.rb*
 ```ruby
 Thread.with_large_stack{{require 'database'}.join
 ```
+
+Download the sqldroid.jar from []() and place it in the *libs* directory.
 
 h2. Add migrations
 
