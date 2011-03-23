@@ -25,6 +25,11 @@ jruby -S gem install --install-dir assets/vendor/gems/1.8 -v "~>2.3.11" activere
 jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbc-adapter
 ```
 
+h3. Sizes
+
+* ActiveRecord 3.0.5 setup: 16MB
+* ActiveRecord 2.3.11 setup: ??MB
+
 h2. Configure RubyGems to use our gems directory
 
 Create a new file *assets/scripts/config.rb*, and add the following:
