@@ -43,8 +43,12 @@ task :emulator do
 end
 ```
 
-Create an emulator image called "Android_2.1".  Then start your emulator with
+Create an emulator image called "Android_2.1".
+```
+android -s create avd -n Android_2.1 -t android-7
+```
 
+Then start your emulator with
 ```
 rake emulator
 ```
