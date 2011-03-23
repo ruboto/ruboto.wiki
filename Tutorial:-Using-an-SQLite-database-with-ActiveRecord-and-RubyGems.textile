@@ -21,7 +21,8 @@ cd sqlite_ar
 h2. Add the gems directory with gems
 ```
 mkdir -p assets/vendor/gems/1.8
-jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord activerecord-jdbc-adapter
+jruby -S gem install --install-dir assets/vendor/gems/1.8 -v "~>2.3.11" activerecord
+jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbc-adapter
 ```
 
 h2. Configure RubyGems to use our gems directory
@@ -29,7 +30,6 @@ h2. Configure RubyGems to use our gems directory
 Create a new file *assets/scripts/config.rb*, and add the following:
 ```ruby
 require 'fileutils'
-require 'socket'
 
 class Thread
   def self.with_large_stack(stack_size_kb = 128, &block)
