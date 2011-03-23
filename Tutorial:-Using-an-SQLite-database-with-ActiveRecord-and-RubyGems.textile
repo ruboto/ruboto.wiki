@@ -9,7 +9,11 @@ h2. Prerequisites
 * Internet access
 
 This tutorial has been tested with the following setups:
-* ruboto-core-0.0.4, jruby-jars-1.6.0, and android emulator with api-level 7.
+
+|ruboto-core|jruby-jars|android emulator api-level|
+|   0.0.4   |   1.6.0  |                  7       |
+
+
 
 h2. Create your project
 
