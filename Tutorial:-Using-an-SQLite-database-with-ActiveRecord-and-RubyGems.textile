@@ -71,7 +71,7 @@ FileUtils.mkdir_p(DATA_DIR)
 
 Thread.with_large_stack{require 'rubygems'}.join
 Thread.with_large_stack{require 'active_support'}.join
-require 'active_support/dependencies'
+Thread.with_large_stack{require 'active_support/dependencies'}
 $: << SRC_DIR
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
 ```
