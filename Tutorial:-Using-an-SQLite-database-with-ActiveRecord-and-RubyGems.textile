@@ -53,6 +53,10 @@ class Thread
     end
     t.start
     t
+  rescue
+    java.lang.System.out.println $!.message
+    java.lang.System.out.println $!.backtrace.join("\n")
+    raise $!
   end
 end
 
