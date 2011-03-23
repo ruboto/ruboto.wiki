@@ -10,8 +10,8 @@ This tutorial has been tested with the following setups:
 * ruboto-core-0.0.4, jruby-jars-1.6.0, and android emulator with api-level 7.
 
 h2. Create your project
-<pre><code>jruby -S ruboto gen app --package org.ruboto.example.sqlite_ar
-cd sqlite_ar</code></pre>
+> jruby -S ruboto gen app --package org.ruboto.example.sqlite_ar
+> cd sqlite_ar
 
 h2. Add the gems directory with gems
 <pre><code>mkdir -p assets/vendor/gems/1.8
@@ -20,7 +20,7 @@ jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbcsqlit
 h2. Configure RubyGems to use our gems directory
 
 Create a new file *assets/scripts/config.rb*, and add the following:
-<pre><code>
+```ruby
 require 'fileutils'
 require 'socket'
 
@@ -53,7 +53,7 @@ Thread.with_large_stack{require 'active_support'}.join
 require 'active_support/dependencies'
 $: << SRC_DIR
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
-</code></pre>
+```
 
 Then add this line just below the top of *assets/scripts/sqlite_ar.rb*:
 <pre><code>require 'config'</code></pre>
