@@ -10,7 +10,7 @@ h2. Prerequisites
 
 This tutorial has been tested with the following setups:
 
-|ruboto-core|jruby-jars|device              |
+|_.ruboto-core|_.jruby-jars|_.device              |
 |   0.0.4   |   1.6.0  |emulator api-level 7|
 
 
