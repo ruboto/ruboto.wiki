@@ -46,8 +46,8 @@ class Thread
       begin
         block.call
       rescue
-        puts $!.message
-        puts $!.backtrace.join("\n")
+        java.lang.System.out.println $!.message
+        java.lang.System.out.println $!.backtrace.join("\n")
         raise $!
       end
     end
