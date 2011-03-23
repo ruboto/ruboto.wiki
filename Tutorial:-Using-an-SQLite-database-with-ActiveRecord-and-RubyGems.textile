@@ -87,5 +87,6 @@ Do a full build and install the application:
 ```
 jruby -S rake install:restart:clean
 ```
+This will take many minutes.
 
 h2. 
