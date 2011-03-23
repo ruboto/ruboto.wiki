@@ -43,13 +43,13 @@ Since our app has a large footprint, we need to start an emulator with larger di
 ```ruby
 desc 'Start the emulator with larger disk'
 task :emulator do
-  system 'emulator -partition-size 128 -avd Android_2.1'
+  system 'emulator -partition-size 128 -avd Android_3.0'
 end
 ```
 
-Create an emulator image called "Android_2.1".
+Create an emulator image called "Android_3.0".
 ```
-android -s create avd -f -n Android_2.1 -t android-11
+android -s create avd -f -n Android_3.0 -t android-11
 ```
 
 We need a bigger heap than the standard setup, so we need to edit the newly generated AVD.  Edit *~/.android/avd/Android_2.1.avd/config.ini* Find the line setting the heap size and change it like this:
