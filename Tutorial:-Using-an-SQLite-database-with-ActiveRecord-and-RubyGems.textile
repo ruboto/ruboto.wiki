@@ -122,4 +122,6 @@ jruby -S rake install:restart:clean
 ```
 This will take many minutes.
 
-h2. 
+h2. Add migrations
+
+Create a new file in *assets/db/migrate*
