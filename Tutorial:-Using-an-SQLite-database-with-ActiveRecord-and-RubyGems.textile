@@ -64,7 +64,7 @@ end
 PROJECT_DIR = File.expand_path('..', File.dirname(__FILE__))
 SRC_DIR = "#{PROJECT_DIR}/scripts"
 DATA_DIR = "#{PROJECT_DIR}/data"
-GEM_DIR = "#{PROJECT_DIR}/scripts/gems/1.8"
+GEM_DIR = "#{PROJECT_DIR}/vendor/gems/1.8"
 ENV['GEM_PATH'] = GEM_DIR
 
 FileUtils.mkdir_p(DATA_DIR)
