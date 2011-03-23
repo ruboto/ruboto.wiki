@@ -122,7 +122,52 @@ jruby -S rake install:restart:clean
 ```
 This will take many minutes.
 
+h2. Configure database
+
+Create a new file *assets/scripts/database.rb*
+```ruby
+require 'active_record'
+
+ENVIRONMENT = 'production'
+DB_DIR = "#{DATA_DIR}/sqlite-#{ENVIRONMENT}"
+
+connection_options = {
+  :adapter => 'jdbcsqlite3',
+  :driver   => 'com.lemadi.storage.database.sqldroid.SqldroidDriver',
+  :url      => "jdbc:sqldroid:#{DB_DIR}",
+  :database => DB_DIR,
+  :pool     => 30,
+  :timeout => 25000,
+}
+
+ActiveRecord::Base.configurations = {
+  ENVIRONMENT => connection_options,
+}
+
+ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[ENVIRONMENT])
+```
+
+Load the file from *assets/scripts/sqlite_ar_activity.rb*
+```ruby
+require 'database'
+```
+
 h2. Add migrations
+
+Create a new file *assets/scripts/migrate.rb*
+
+```ruby
+MIGRATION_PATH = File.expand_path("#{PROJECT_DIR}/db/migrate")
+migrator = ActiveRecord::Migrator.new(:up, MIGRATION_PATH)
+if migrator.pending_migrations.size > 0
+  migrator.migrate
+end
+```
+
+Load the file from *assets/scripts/sqlite_ar_activity.rb*
+```ruby
+require 'migrate'
+```
 
 Create a new file in *assets/db/migrate*
 ```ruby
@@ -139,15 +184,5 @@ class CreateStands < ActiveRecord::Migration
   def self.down
     drop_table :people
   end
-end
-```
-
-Create a new file *assets/scripts/migrate.rb*
-
-´´´ruby
-MIGRATION_PATH = File.expand_path("#{PROJECT_DIR}/db/migrate")
-migrator = ActiveRecord::Migrator.new(:up, MIGRATION_PATH)
-if migrator.pending_migrations.size > 0
-  migrator.migrate
 end
 ```
