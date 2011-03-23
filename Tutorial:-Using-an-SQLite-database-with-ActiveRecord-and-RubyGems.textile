@@ -125,3 +125,29 @@ This will take many minutes.
 h2. Add migrations
 
 Create a new file in *assets/db/migrate*
+```ruby
+class CreateStands < ActiveRecord::Migration
+  def self.up
+    create_table :people do |t|
+      t.string :name, :limit => 32, :null => false
+      t.date :birthdate
+      t.timestamps
+    end
+    add_index :stands, :name, :unique => true
+  end
+
+  def self.down
+    drop_table :people
+  end
+end
+```
+
+Create a new file *assets/scripts/migrate.rb*
+
+´´´ruby
+MIGRATION_PATH = File.expand_path("#{PROJECT_DIR}/db/migrate")
+migrator = ActiveRecord::Migrator.new(:up, MIGRATION_PATH)
+if migrator.pending_migrations.size > 0
+  migrator.migrate
+end
+```
