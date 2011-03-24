@@ -240,3 +240,45 @@ Do a full build and install the application:
 jruby -S rake install:restart:clean
 ```
 This will take many minutes.
+
+
+
+h2. Add data and display table
+
+Create a new file *assets/scripts/person.rb*
+```ruby
+class Person < ActiveRecord::Base
+  validates_presence_of :name
+  validates_uniqueness_of :name
+end
+```
+
+Edit *assets/scripts/sqlite_ar_activity.rb*
+
+```ruby
+
+require 'ruboto'
+require File.expand_path('config.rb', File.dirname(__FILE__))
+
+ruboto_import_widgets :LinearLayout, :ListView
+
+$activity.handle_create do |bundle|
+  setTitle 'People'
+
+  setup_content do
+    linear_layout :orientation => LinearLayout::VERTICAL do
+      org.ruboto.Script.execLargeStack{@stands = Person.all}
+      @list_view = list_view :list => @stands.map{|s| s.code}
+    end
+  end
+  
+  Thread.with_large_stack do
+    Person.delete_all
+    Person.create :name => 'Charles Oliver Nutter'
+    Person.create :name => 'Jan Berkel'
+    Person.create :name => 'Scott Moyer'
+    Person.create :name => 'Daniel Jackoway'
+    Person.create :name => 'Uwe Kubosch'
+  end.join
+end
+```
