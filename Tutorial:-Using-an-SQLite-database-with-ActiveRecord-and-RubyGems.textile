@@ -136,7 +136,7 @@ h2. Configure database
 
 Create a new file *assets/scripts/android_logger.rb*
 ```ruby
-class Logger
+class AndroidLogger
   def self.debug(*args)
     # Java::android.util.Log.d *args
     puts *args
