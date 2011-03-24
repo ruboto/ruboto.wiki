@@ -219,7 +219,7 @@ Thread.with_large_stack{require 'migrate'}.join
 
 Create a new file in *assets/db/migrate/001_create_people.rb*
 ```ruby
-class CreateStands < ActiveRecord::Migration
+class CreatePeople < ActiveRecord::Migration
   def self.up
     create_table :people do |t|
       t.string :name, :limit => 32, :null => false
