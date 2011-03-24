@@ -226,7 +226,7 @@ class CreatePeople < ActiveRecord::Migration
       t.date :birthdate
       t.timestamps
     end
-    add_index :stands, :name, :unique => true
+    add_index :people, :name, :unique => true
   end
 
   def self.down
@@ -267,8 +267,8 @@ $activity.handle_create do |bundle|
 
   setup_content do
     linear_layout :orientation => LinearLayout::VERTICAL do
-      org.ruboto.Script.execLargeStack{@stands = Person.all}
-      @list_view = list_view :list => @stands.map{|s| s.code}
+      org.ruboto.Script.execLargeStack{@people = Person.all}
+      @list_view = list_view :list => @people.map{|s| s.code}
     end
   end
   
