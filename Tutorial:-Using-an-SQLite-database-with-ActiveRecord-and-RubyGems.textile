@@ -13,6 +13,7 @@ This tutorial has been tested with the following setups:
 |_.ruboto-core|_.jruby-jars|_.Device         |_.ActiveRecord|
 |   0.0.4   |   1.6.0  |emulator api-level 11|     3.0.5    |
 |   0.0.4   |   1.6.0  |emulator api-level 11|    2.3.11    |
+|   0.0.4   |   1.6.0  |Motorola XOOM        |    2.3.11    |
 
 
 
