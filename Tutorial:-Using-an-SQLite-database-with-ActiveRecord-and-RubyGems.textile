@@ -28,6 +28,7 @@ h2. Add the gems directory with gems
 mkdir -p assets/vendor/gems/1.8
 jruby -S gem install --install-dir assets/vendor/gems/1.8 -v "~>2.3.11" activerecord
 jruby -S gem install --install-dir assets/vendor/gems/1.8 activerecord-jdbcsqlite3-adapter
+rm assets/vendor/gems/1.8/gems/jdbc-sqlite3-3.6.14.2.056-java/lib/sqlitejdbc-3.6.14.2.056.jar
 mv assets/vendor/gems/1.8/gems/activerecord-jdbc-adapter-1.1.1/lib/arjdbc/jdbc/adapter_java.jar libs/
 rm -rf assets/vendor/gems/1.8/cache
 rm -rf assets/vendor/gems/1.8/doc
