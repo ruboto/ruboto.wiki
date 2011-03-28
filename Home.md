@@ -12,4 +12,4 @@ Take a look at the [[list of pages|_pages]]
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 
 ## Contributing
-* [[Testing Ruboto Core|TestingRubotoCore]]
+* [[Testing Ruboto Core|Testing-ruboto-core]]
