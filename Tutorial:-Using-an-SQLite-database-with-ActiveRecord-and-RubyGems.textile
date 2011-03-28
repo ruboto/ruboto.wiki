@@ -275,6 +275,7 @@ $activity.handle_create do |bundle|
     Person.create :name => 'Scott Moyer'
     Person.create :name => 'Daniel Jackoway'
     Person.create :name => 'Uwe Kubosch'
+    Person.create :name => 'Roberto Gonzalez'
   end.join
 end
 ```
