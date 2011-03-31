@@ -23,7 +23,7 @@ You should now see the familiar "What hath Matz wrought?".
 
 h2. Add the menu
 
-Add a callback for opening the menu.  Edit the *assets/scripts/menu_app_activity.rb*, and add the following inside the *handle_create* block:
+Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following inside the *handle_create* block:
 
 ```
   handle_create_options_menu do |menu|
