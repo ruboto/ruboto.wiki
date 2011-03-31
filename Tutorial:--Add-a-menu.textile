@@ -7,7 +7,9 @@ h2. Prerequisites
 You should have completed the [[Getting started with Ruboto|quick_start]] tutorial.  You can use an android device or the emulator to run your app.
 
 This tutorial has been tested on the following configurations
-|.*Device|.*ruboto|
+
+|_.ruboto-core|_.jruby-jars|_.Device     |_.api-level|
+|    0.1.0    |    1.6.0   |HTC Desire HD|      8    |
 
 h2. Create the app and run it
 
@@ -16,6 +18,7 @@ ruboto gen app --package org.ruboto.examples.menu_app
 cd menu_app
 jruby -S rake install:restart
 ```
+You should now see the familiar "What hath Matz wrought?".
 
 h2. Add the menu
 
