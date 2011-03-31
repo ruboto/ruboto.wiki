@@ -10,6 +10,7 @@ This tutorial has been tested on the following configurations
 
 |_.ruboto-core|_.jruby-jars|_.Device     |_.api-level|
 |    0.1.0    |    1.6.0   |HTC Desire HD|      8    |
+|    0.1.0    |    1.6.0   |Emulator     |      8    |
 
 h2. Create the app and run it
 
@@ -27,16 +28,19 @@ Add a callback for opening the menu.  Edit the *assets/scripts/menu_app_activity
 ```
   handle_create_options_menu do |menu|
     menu.add 'Item 1'
+    menu.add 'Item 2'
+    menu.add 'Item 3'
+    true
   end
 
-  # invalidateOptionsMenu()
-  
-  # handle_prepare_options_menu do |menu|
-  # end
-
   handle_options_item_selected do |menu_item|
-    toast menu_item.text
+    toast menu_item.title
   end
 ```
 
+Do a quick script update
+
+```
+rake update_scripts:restart
+```
 
