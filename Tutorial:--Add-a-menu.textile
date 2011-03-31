@@ -43,3 +43,5 @@ Redeploy your app
 ```
 jruby -S rake install:restart:clean
 ```
+
+After your app restarts, you should be able to press the menu button to diaply a menu.  Selecting any of the menu items should pop up a toast with the title of the menu item.
