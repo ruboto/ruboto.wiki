@@ -1,0 +1,17 @@
+h2. Goal
+
+Add a menu to a newly generated app.
+
+h2. Prerequisites
+
+You should have completed the [[Getting started with Ruboto|quick_start]] tutorial.  You can use an android device or the emulator to run your app.
+
+h2. Create the app and run it
+
+```
+ruboto gen app --package org.ruboto.examples.menu_app
+cd menu_app
+jruby -S rake install:restart
+```
+
+h2. Add the menu
