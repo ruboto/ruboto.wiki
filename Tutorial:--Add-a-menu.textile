@@ -15,8 +15,8 @@ This tutorial has been tested on the following configurations
 h2. Create the app and run it
 
 ```
-ruboto gen app --package org.ruboto.examples.menu_app
-cd menu_app
+ruboto gen app --package org.ruboto.examples.menu_example
+cd menu_example
 jruby -S rake install:restart
 ```
 You should now see the familiar "What hath Matz wrought?".
