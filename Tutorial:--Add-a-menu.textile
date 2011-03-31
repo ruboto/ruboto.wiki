@@ -15,3 +15,22 @@ jruby -S rake install:restart
 ```
 
 h2. Add the menu
+
+Add a callback for opening the menu.  Edit the *assets/scripts/menu_app_activity.rb*, and add the following inside the *handle_create* block:
+
+```
+  handle_create_options_menu do |menu|
+    menu.add 'Item 1'
+  end
+
+  # invalidateOptionsMenu()
+  
+  # handle_prepare_options_menu do |menu|
+  # end
+
+  handle_options_item_selected do |menu_item|
+    toast menu_item.text
+  end
+```
+
+
