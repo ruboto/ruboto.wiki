@@ -63,15 +63,92 @@ ruboto_import_widgets :EditText, :Button, :ListView, :LinearLayout
 setup_content captures a block that will get evaluated (in the context of the activity) during onClick. The results of the block are sent to setContentView automatically:
 ```
 linear_layout(:orientation => :vertical) do
-  linear_layout(:layout => {:width= => :fill_parent, :width= => :wrap_content}) do
+  linear_layout(:layout => {:width= => :fill_parent, :height= => :wrap_content}) do
     edit_text(:single_line => true, :hint => "Enter search criteria", 
                 :layout => {:width= => :fill_parent, :width= => :wrap_content, :weight= => 1.0})
     button(:text => "Search",
                 :on_click_listener => RubotoOnClickListener.new.handle_click{|view| do_something},
                 :layout => {:width= => :wrap_content, :width= => :wrap_content})
   end
+  # Still need to set up the contents of the ListView, but that will have to be covered elsewhere
   list_view(:layout => {:width= => :fill_parent, :width= => :fill_parent, :weight= => 1.0})
 end
 ```
 
-Better...more soon
+Better! Here's what's happening behind the scenes:
+
++ ruboto_import_widgets imports the widget and sets up a method on activities to build the UI element
++ Each widget then takes a hash of parameters that get converted into "set" calls on the new widget
++ You can either specify a single value (e.g., :orientation => :vertical) or an array for methods that take multiple parameters (e.g., :padding => [5, 10, 5, 10])
++ The :layout key of the hash holds special properties to be passed to the LayoutParams (after addView). Most LayoutParams are fields or methods that don't start with set (e.g., addRule). For this reason, "set" will not be added. Also note the need to add the "=" as the setter for fields (i.e., it is :width= => :fill_parent not :width => :fill_parent)
++ Layouts can take advantage of a block to add widgets created in the block as child views
++ The method or block returns the new widget so it can be sent to setContentView, used to addView, and/or captured in a variable.
+
+Remember, you can always do it the old way if needed. Currently you need to do this to add a default style to a widget constructor:
+```
+Button.new($activity, nil, R::attr::buttonStyleSmall)
+```
+
+The convenience methods (e.g., edit_text) are added to the activity, so you can use them inside a method:
+```
+def create_button(text)
+  button :text => text, ## other default settings ##
+end
+
+create_button "Hello"
+create_button "World"
+```
+
+If you add that method to another object, you'll need to send along the context:
+```
+class Fred
+  def create_button(context, text)
+    context.button :text => text, ## other default settings ##
+  end
+end
+
+f = Fred.new
+f.create_button context, "Hello"
+f.create_button context, "World"
+```
+
+You may find a time when you want to use a widget from outside of the "android.widget" package. If so, you can import it too:
+```
+ruboto_import_widget :MyWidget, "org.package.name"
+```
+
+Sometime you'll want to make additional calls to UI elements or keep a reference to them for later use. Just make sure you always return the root layout from setup_content:
+```
+setup_content do
+  ll = linear_layout(:orientation => :vertical) do
+    @button1 = button(:text => "Fred")
+  end
+  registerForContextMenu(@button1)
+  ll
+end
+```
+
+Here's a more complete script sample:
+```
+require "ruboto.rb"
+ruboto_import_widgets :EditText, :TextView, :Button
+
+$activity.start_ruboto_activity "$ruboto_demo" do
+  setup_content do
+    linear_layout(:orientation => :vertical) do
+      @et = edit_text
+      linear_layout do
+        button :text => "Hello, World"
+        button :text => "Hello, Ruboto"
+      end
+      @tv = text_view :text => "Click buttons or menu items:"
+    end
+  end
+
+  # Button's click listener will automatically get set to the activity unless set explicitly
+  handle_click do |view|
+    @tv.append "\n#{view.getText}"
+    @et.setText view.getText
+  end
+end
+```
