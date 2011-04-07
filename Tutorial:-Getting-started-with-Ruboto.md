@@ -1,5 +1,14 @@
 # Tutorial: Getting started with Ruboto
 
+## Prerequisites
+
+This tutorial has been tested with the following setups
+
+|    JDK   | JRuby  | ruboto |  Device  | API level
+|----------|--------|--------|----------|:---------:
+| 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |    8
+| column   | column | column |     f    |    5
+
 ## Pre-Install
 
 * If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].  Try running
