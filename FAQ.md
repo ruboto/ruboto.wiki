@@ -5,8 +5,9 @@
 > Yes, as far as we know.
 
 * Does ruboto support JIT compilation to Dalvik byte code?
-> headius: It does not yet, but I have experimented with doing so.  It's tricky because it needs to JIT to JVM bytecode and then recompile that to dex bytecode, so it has to ship the dx library with the app with an increased footprint.  The library I have is 747k.  I don't know if it's all needed or if some could be stripped out.  I got as far as creating a wrapper library to drive dx ( https://github.com/headius/dexclient ).  I believe it's doable...and I think it would make a tremendous diff in straight-line performance.  The big area where dalvik seems to be weak is in the perf of object allocation and GC, which jitting helps reduce a lot.  Performance increase could be *more* than on hotspot, since dalvik doesn't optimize interpreter and stuff as well.
+> headius: It does not yet, but I have experimented with doing so.  It's tricky because it needs to JIT to JVM bytecode and then recompile that to dex bytecode, so it has to ship the dx library with the app with an increased footprint.  The library I have is 747k.  I don't know if it's all needed or if some could be stripped out.  I got as far as creating a wrapper library to drive dx ( [[https://github.com/headius/dexclient]] ).  I believe it's doable...and I think it would make a tremendous diff in straight-line performance.  The big area where dalvik seems to be weak is in the perf of object allocation and GC, which jitting helps reduce a lot.  Performance increase could be *more* than on hotspot, since dalvik doesn't optimize interpreter and stuff as well.
 
+Generation of Dalvik byte code is being tracked at [[http://code.google.com/p/android/issues/detail?id=6322]].
 
 * How fast does a ruboto app start up?
 > On an HTC Desire HD, your ruboto-core based app is available in less than 10 seconds.  Work is being done on improving ruboto app startup time.
