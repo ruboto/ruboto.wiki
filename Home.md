@@ -4,13 +4,13 @@ Take a look at the [[list of pages|_pages]]
 
 ## Using ruboto-core
 * [[FAQ]]
+* [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
 * [[Tutorial: Multiple Activity Switching]]
 * [[Tutorial: Using an SQLite database with ActiveRecord and RubyGems]]
 * [[Tutorial: Generating UI elements]]
 * [[Troubleshooting|troubleshooting]]
-* [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
