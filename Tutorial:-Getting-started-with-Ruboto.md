@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-This tutorial has been tested with the following setups
+You should be familiar with the command line of your system.  This tutorial has been tested with the following setups
 
  Platform |    JDK   | JRuby  | ruboto |  Device  | API level
 ----------|----------|--------|--------|----------|:---------:
