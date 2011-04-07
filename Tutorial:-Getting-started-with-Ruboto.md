@@ -15,13 +15,22 @@ jruby --version
 to display your JRuby version.
 
 * Install [the Android SDK](http://developer.android.com/sdk/index.html).
-* In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 5 tells you how to optionally add the sdk's `tools/` and `platform-tools/` directory to your `$PATH`. Do that.  Make sure you have the *adb* and *dx* commands on your path:
+* In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 5 tells you how to optionally add the sdk's `tools/` and `platform-tools/` directory to your `$PATH`. Do that.  Make sure you have the *android*, *adb*, and *dx* commands on your path:
 ```
+android list
 adb devices
 dx --version
 ```
 
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
+```
+android -s create avd -f -n Android_2.2 -t android-8
+```
+
+* Start your emulator unless you want to develop using your actual device.
+```
+emulator -avd Android_2.2
+```
 
 ## Install
 
