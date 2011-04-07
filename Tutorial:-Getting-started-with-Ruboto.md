@@ -4,10 +4,9 @@
 
 This tutorial has been tested with the following setups
 
-|    JDK   | JRuby  | ruboto |  Device  | API level
-|----------|--------|--------|----------|:---------:
-| 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |    8
-| column   | column | column |     f    |    5
+ Platform |    JDK   | JRuby  | ruboto |  Device  | API level
+----------|----------|--------|--------|----------|:---------:
+  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |    8
 
 ## Pre-Install
 
