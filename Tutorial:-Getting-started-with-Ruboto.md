@@ -6,7 +6,7 @@ You should be familiar with the command line of your system.  This tutorial has 
 
  Platform |    JDK   | JRuby  | ruboto |  Device  | API level
 ----------|----------|--------|--------|----------|:---------:
-  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |    8
+  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |    7
 
 ## Pre-Install
 
@@ -32,12 +32,12 @@ dx --version
 
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
 ```
-android -s create avd -f -n Android_2.2 -t android-8
+android -s create avd -f -n Android_2.1 -t android-7
 ```
 
 * Start your emulator unless you want to develop using your actual device.
 ```
-emulator -avd Android_2.2
+emulator -avd Android_2.1
 ```
 
 ## Install
@@ -52,11 +52,15 @@ Or if you want to install it with JRuby
 
 ### Generate it
 
-    $ ruboto gen app --package com.yourdomain.whatever --path path/to/where/you/want/the/app --name NameOfApp --target android-version --activity MainActivityName
+    $ ruboto gen app --package org.ruboto.example.quick_start
+
+Your project is created in the *quick_start* directory below your current directory.
+
+    $ cd quick_start
 
 ### Edit the main activity
 
-If you did pass `--activity MainActivityName`, the Ruby script powering the Activity will be in your project at `assets/scripts/main_activity_name.rb`. Open that file in your favorite text editor and make it do whatever you want. The README has a good rundown of how the scripts work, including links to examples. 
+The Ruby script powering the main Activity will be in your project at `assets/scripts/quick_start_activity.rb`. Open that file in your favorite text editor and make it do whatever you want. The README has a good rundown of how the scripts work, including links to examples.
 
 ### Build an .apk
 
