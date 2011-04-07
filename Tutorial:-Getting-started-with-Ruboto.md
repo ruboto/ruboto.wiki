@@ -2,10 +2,25 @@
 
 ## Pre-Install
 
-* Install the JDK if it's not on your system already
-* Install [jruby](http://jruby.org/) if you don't already have it. JRuby has a [very easy install process](http://jruby.org/#2), or you can use [rvm](http://rvm.beginrescueend.com/)
-* Install [the Android SDK](http://developer.android.com/sdk/index.html)
-* In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 2 tells you how to optionally Add the sdk's `tools/` directory to your `$PATH`. Do that.
+* If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].  Try running
+```
+javac -version
+```
+to see what version you have installed.
+
+* Install [jruby](http://jruby.org/) if you don't already have it. JRuby has a [very easy install process](http://jruby.org/#2), or you can use [rvm](http://rvm.beginrescueend.com/)  Try running
+```
+jruby --version
+```
+to display your JRuby version.
+
+* Install [the Android SDK](http://developer.android.com/sdk/index.html).
+* In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 5 tells you how to optionally add the sdk's `tools/` and `platform-tools/` directory to your `$PATH`. Do that.  Make sure you have the *adb* and *dx* commands on your path:
+```
+adb devices
+dx --version
+```
+
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
 
 ## Install
