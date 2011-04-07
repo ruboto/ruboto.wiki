@@ -1,4 +1,4 @@
-# Getting started with Ruboto
+# Tutorial: Getting started with Ruboto
 
 ## Pre-Install
 
