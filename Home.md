@@ -4,7 +4,7 @@ Take a look at the [[list of pages|_pages]]
 
 ## Using ruboto-core
 * [[FAQ]]
-* [[quick_start]]
+* [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
 * [[Tutorial: Multiple Activity Switching]]
 * [[Tutorial: Using an SQLite database with ActiveRecord and RubyGems]]
