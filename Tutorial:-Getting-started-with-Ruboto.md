@@ -42,21 +42,21 @@ emulator -avd Android_2.1
 
 ## Install
 
-    $ gem install ruboto-core
+    gem install ruboto-core
 
 Or if you want to install it with JRuby
 
-    $ jruby -S gem install ruboto-core
+    jruby -S gem install ruboto-core
 
 ## First app
 
 ### Generate it
 
-    $ ruboto gen app --package org.ruboto.example.quick_start
+    ruboto gen app --package org.ruboto.example.quick_start
 
 Your project is created in the *quick_start* directory below your current directory.
 
-    $ cd quick_start
+    cd quick_start
 
 ### Edit the main activity
 
@@ -66,7 +66,7 @@ The Ruby script powering the main Activity will be in your project at `assets/sc
 
 When you're ready to install it on your device/emulator, run
 
-    $ rake
+    rake
 
 to generate an apk at `bin/QuickStart-debug.apk`. 
 
@@ -74,7 +74,7 @@ to generate an apk at `bin/QuickStart-debug.apk`.
 
 The easiest way is to run
 
-    $ adb install -r bin/QuickStart-debug.apk
+    adb install -r bin/QuickStart-debug.apk
 
 when your emulator is running/device is connected. If you're using a device, you have other good options. You can copy the apk into your [Dropbox](http://www.dropbox.com/referrals/NTk2MzIzMDk) folder, open the Dropbox app on your device, and open the apk, which will initiate the install process. You can also upload it to a GitHub repository's downloads section, [which now gives QR's for .apk files](http://github.com/blog/665-apk-downloads-for-android-projects). Just scan the QR with the barcode scanner app on your phone.
 
