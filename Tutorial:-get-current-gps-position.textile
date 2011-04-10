@@ -73,6 +73,8 @@ $activity.handle_create do |bundle|
       next
     end
     gps_loc = lm.getLastKnownLocation(LocationManager::GPS_PROVIDER)
+    @lat_view.text = gps_loc.latitude.to_s
+    @lng_view.text = gps_loc.longitude.to_s
     toast "Location: #{gps_loc.getTime} #{gps_loc.getLatitude} #{gps_loc.getLongitude}"
   end
 end
