@@ -49,6 +49,10 @@ $activity.handle_create do |bundle|
   setup_content do
     linear_layout :orientation => :vertical do
       linear_layout do
+        text_view :text => 'Time: '
+        @time_view = text_view :text => ''
+      end
+      linear_layout do
         text_view :text => 'Lat: '
         @lat_view = text_view :text => ''
       end
@@ -73,6 +77,7 @@ $activity.handle_create do |bundle|
       next
     end
     gps_loc = lm.getLastKnownLocation(LocationManager::GPS_PROVIDER)
+    @time_view.text = Time.new(gps_loc.time).strftime('%Y-%m-%d %H:%M:%S')
     @lat_view.text = gps_loc.latitude.to_s
     @lng_view.text = gps_loc.longitude.to_s
     toast "Location: #{gps_loc.getTime} #{gps_loc.getLatitude} #{gps_loc.getLongitude}"
