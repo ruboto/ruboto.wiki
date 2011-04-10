@@ -1,0 +1,49 @@
+h2. Goal
+
+Retrieve the current GPS position of the device, or indicate that we have no GPS hardware or no fix.
+
+h2. Prerequisites
+
+You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.  To get any interresting results, you should use a device with GPS and have a fix.
+
+This tutorial has been tested with the following setups
+
+|_.Platform|_.  JDK   |_.JRuby |_.ruboto|_.Device  |_.API level|
+|  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |>.    7    |
+
+h2. Create the app and install it
+
+Connect your device or start the emulator.
+
+```
+ruboto gen app --package org.ruboto.example.gps
+cd gps
+jruby -S rake install:restart
+```
+
+You should see the standard "What hath Matz wrought?" screen.
+
+h2. Add 
+
+```
+ruboto gen subclass
+```
+
+```ruby
+            lm = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+
+        //exceptions will be thrown if provider is not permitted.
+        try{gps_enabled=lm.isProviderEnabled(LocationManager.GPS_PROVIDER);}catch(Exception ex){}
+        try{network_enabled=lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER);}catch(Exception ex){}
+
+        //don't start listeners if no provider is enabled
+        if(!gps_enabled && !network_enabled)
+            return false;
+
+        if(gps_enabled)
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, locationListenerGps);
+        if(network_enabled)
+            lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, locationListenerNetwork);
+        timer1=new Timer();
+        timer1.schedule(new GetLastLocation(), 20000);
+```
