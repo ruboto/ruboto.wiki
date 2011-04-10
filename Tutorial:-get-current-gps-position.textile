@@ -98,3 +98,7 @@ jruby -S rake install:restart:clean
 ```
 
 You should now receive a toast with the location when you click the button.
+
+h2. Poll location at regular interval
+
+h2. Get notified on location changes
