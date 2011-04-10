@@ -52,3 +52,9 @@ lm = $activity.getSystemService(Context.LOCATION_SERVICE);
         timer1=new Timer();
         timer1.schedule(new GetLastLocation(), 20000);
 ```
+
+Add permition to get the location to the *AndroidManifest.xml* file, just below the *uses-sdk* tag:
+
+```
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
