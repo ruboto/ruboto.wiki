@@ -90,4 +90,4 @@ Redeploy the application with new scripts
 jruby -S rake install:restart:clean
 ```
 
-You should now receive atoast with the location when you click the button.
+You should now receive a toast with the location when you click the button.
