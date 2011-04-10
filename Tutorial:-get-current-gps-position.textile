@@ -23,14 +23,19 @@ jruby -S rake install:restart
 
 You should see the standard "What hath Matz wrought?" screen.
 
+!https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
+
+
 h2. Add 
 
 ```
 ruboto gen subclass
 ```
 
+Edit *assets/scripts/gps_activity.rb* to this:
+
 ```ruby
-            lm = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+lm = $activity.getSystemService(Context.LOCATION_SERVICE);
 
         //exceptions will be thrown if provider is not permitted.
         try{gps_enabled=lm.isProviderEnabled(LocationManager.GPS_PROVIDER);}catch(Exception ex){}
