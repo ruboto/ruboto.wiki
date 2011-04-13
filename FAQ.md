@@ -4,6 +4,9 @@
 * Does ruboto expose the complete Android API?
 > Yes, as far as we know.
 
+* Can I use Java source in a ruboto project? / Can I add ruby source to a Java Android project?
+> Yes.  A ruboto project *IS* a Java Andoroid project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
+
 * Does ruboto support JIT compilation to Dalvik byte code?
 > headius: It does not yet, but I have experimented with doing so.  It's tricky because it needs to JIT to JVM bytecode and then recompile that to dex bytecode, so it has to ship the dx library with the app with an increased footprint.  The library I have is 747k.  I don't know if it's all needed or if some could be stripped out.  I got as far as creating a wrapper library to drive dx ( [[https://github.com/headius/dexclient]] ).  I believe it's doable...and I think it would make a tremendous diff in straight-line performance.  The big area where dalvik seems to be weak is in the perf of object allocation and GC, which jitting helps reduce a lot.  Performance increase could be *more* than on hotspot, since dalvik doesn't optimize interpreter and stuff as well.
 >
