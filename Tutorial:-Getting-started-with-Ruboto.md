@@ -4,9 +4,10 @@
 
 You should be familiar with the command line of your system.  This tutorial has been tested with the following setups
 
- Platform |    JDK   | JRuby  | ruboto |  Device  | API level
-----------|----------|--------|--------|----------|:---------:
-  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |    7
+ Platform |    JDK   | JRuby  | ruboto | ant |  Device  | API level
+----------|----------|--------|--------|-----|----------|:---------:
+  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | ?   | emulator |    7
+Ubuntu 10.10 | 1.6.0_24 | 1.6.0 | 0.1.0 | 1.8.0 | emulator | 7
 
 ## Pre-Install
 
@@ -16,13 +17,19 @@ javac -version
 ```
 to see what version you have installed.
 
+* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed.  Run
+```
+ant -version
+```
+to see what version you have installed.
+
 * Install [jruby](http://jruby.org/) if you don't already have it. JRuby has a [very easy install process](http://jruby.org/#2), or you can use [rvm](http://rvm.beginrescueend.com/) to install it.  Try running
 ```
 jruby --version
 ```
 to display your JRuby version.
 
-* Install [the Android SDK](http://developer.android.com/sdk/index.html).
+* Install [the Android SDK](http://developer.android.com/sdk/index.html), including SDK platforms (Android versions) that you want your app to run on.
 * In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 5 tells you how to optionally add the sdk's `tools/` and `platform-tools/` directory to your `$PATH`. Do that.  Make sure you have the *android*, *adb*, and *dx* commands on your path:
 ```
 android list
