@@ -48,3 +48,9 @@ then i stopped here:
         Main {
           mode "gen" do
 ```
+
+Don't know Main { usage..
+
+When you use ruboto app gen xxx it will make a file using the asset dir.
+
+let us see how 'rake' command works:
