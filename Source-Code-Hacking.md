@@ -13,6 +13,24 @@ base -> require 'ruboto' -> goes to the base dir/ruboto.....Here the code is bad
 
 let's sumarize: bin/ruboto.rb -> lib/ruboto/commands/base.rb -> lib/ruboto.rb
 
+In lib/ruboto.rb
+
+```ruby 
+require 'main'
+require 'fileutils'
+require 'rexml/document'
+require 'jruby-jars'
+
+require 'ruboto/util/main_fix'
+
+module Ruboto
+  GEM_ROOT = File.dirname(File.dirname(__FILE__))
+  ASSETS = File.join(GEM_ROOT, "assets")
+end
+```
+
+what is main???
+
 then i stopped here:
 
 ```ruby
