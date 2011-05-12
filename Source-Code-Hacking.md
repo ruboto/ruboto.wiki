@@ -3,6 +3,19 @@ Here is the place to hacking the source code.
 when using 'ruboto gen'
 it goes to gem dir/bin/ruboto.rb!
 
+```ruby
 require 'ruboto/commands/base'
+```
 
 but where is commands dir??? A: lib/ruboto/commands/base ....
+
+base -> require 'ruboto' -> goes to the base dir/ruboto.....Here the code is bad...
+
+let's sumarize: bin/ruboto.rb -> lib/ruboto/commands/base.rb -> lib/ruboto.rb
+
+then i stopped here:
+
+```ruby
+        Main {
+          mode "gen" do
+```
