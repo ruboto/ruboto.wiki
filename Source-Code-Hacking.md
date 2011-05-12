@@ -30,6 +30,7 @@ end
 ```
 
 what is main???
+what is jruby-jars!!!?? wtf!!!!
 
 then i stopped here:
 
