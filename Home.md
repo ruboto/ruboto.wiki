@@ -13,6 +13,7 @@ Take a look at the [[list of pages|_pages]]
 * [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]]
 * [[Troubleshooting|troubleshooting]]
+* [[Source Code hacking]]
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
