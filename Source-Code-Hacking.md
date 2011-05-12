@@ -31,6 +31,12 @@ end
 
 what is main???
 what is jruby-jars!!!?? wtf!!!!
+.....Thay are ruboto required gems:
+found in the gem file:
+```ruby
+  s.add_dependency('main', '~>4.4.0')
+  s.add_dependency('jruby-jars', '> 1.5.0')
+```
 
 then i stopped here:
 
