@@ -38,6 +38,10 @@ found in the gem file:
   s.add_dependency('jruby-jars', '> 1.5.0')
 ```
 
+main: a class factory and dsl for generating command line programs real quick
+processing cmd-line, very good tool!!!!
+jruby-jars: I don't know what is this gem to do...
+
 then i stopped here:
 
 ```ruby
