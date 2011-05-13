@@ -85,6 +85,10 @@ end
 ```
 require 'jruby'??
 
+jruby-1.6.1 :005 > JRuby.methods - Object.methods
+ => ["classloader_resources", "parse", "reference", "objectspace", "dereference", "gc", "ast_for", "compile", "with_current_runtime_as_global", "objectspace=", "runtime", "initialize_copy"] 
+
+after you require 'jruby', you get JRuby class.
 
 # sample_activity.rb
 
