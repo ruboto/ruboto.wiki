@@ -53,4 +53,21 @@ Don't know Main { usage..
 
 When you use ruboto app gen xxx it will make a file using the asset dir.
 
+```ruby
+                Dir.chdir root do
+                  update_test true
+                  update_assets true
+                  update_classes true
+                  update_jruby true
+                  update_ruboto true
+                  update_manifest min_sdk[/\d+/], target[/\d+/], true
+                  update_core_classes true
+
+                  log_action("Generating the default Activity and script") do
+                    generate_inheriting_file "Activity", activity, package, "#{underscore(activity)}.rb", path
+                  end
+```
+
+update means copy..... why not change the name
+
 let us see how 'rake' command works:
