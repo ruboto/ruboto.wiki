@@ -70,6 +70,12 @@ When you use ruboto app gen xxx it will make a file using the asset dir.
 
 update means copy..... why not change the name
 
+----------
+sample_activity.rb
+
+
+
+
 let us see how 'rake' command works:
 
 ```ruby
