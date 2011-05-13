@@ -88,3 +88,5 @@ when your emulator is running/device is connected. If you're using a device, you
 ## More info
 
 For more information, see [the README](http://github.com/ruboto/ruboto-core#readme)
+
+For the file generated, please visit [QuickStart Ruboto Project](https://github.com/jinleileiking/ruboto-example)
