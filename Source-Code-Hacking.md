@@ -71,6 +71,21 @@ When you use ruboto app gen xxx it will make a file using the asset dir.
 
 update means copy..... why not change the name
 
+# objectspace.rb
+
+```ruby
+module Ruboto
+  # Enable ObjectSpace if running in JRuby, for the "main" lib
+  def self.enable_objectspace
+    **require 'jruby'**
+    JRuby.objectspace = true
+  rescue LoadError
+  end
+end
+```
+require 'jruby'??
+
+
 # sample_activity.rb
 
 
