@@ -77,3 +77,6 @@ task :generate_libs => [generated_libs, jruby_ruboto_jar] do
   cp stdlib, generated_libs
 end
 ```
+
+Q: where is the generated_libs task??
+A: ...
