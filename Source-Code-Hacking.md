@@ -71,3 +71,9 @@ When you use ruboto app gen xxx it will make a file using the asset dir.
 update means copy..... why not change the name
 
 let us see how 'rake' command works:
+
+```ruby
+task :generate_libs => [generated_libs, jruby_ruboto_jar] do
+  cp stdlib, generated_libs
+end
+```
