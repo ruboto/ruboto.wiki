@@ -1,5 +1,6 @@
 Here is the place to hacking the source code.
 
+# ruboto gen command
 when using 'ruboto gen'
 it goes to gem dir/bin/ruboto.rb!
 
@@ -70,12 +71,11 @@ When you use ruboto app gen xxx it will make a file using the asset dir.
 
 update means copy..... why not change the name
 
-----------
-sample_activity.rb
+# sample_activity.rb
 
 
 
-
+# rake commmand
 let us see how 'rake' command works:
 
 ```ruby
