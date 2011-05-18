@@ -92,6 +92,16 @@ after you require 'jruby', you get JRuby class.
 
 # sample_activity.rb
 
+# $activity
+let us see how $activity gened:
+it is in RubotoActivity.java:
+```java
+  private void backgroundCreate() {
+    getRuby();
+    Script.defineGlobalVariable("$activity", this);
+    Script.defineGlobalVariable("$bundle", args[0]);
+  }
+```
 
 
 # rake commmand
