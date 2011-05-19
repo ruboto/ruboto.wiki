@@ -92,6 +92,20 @@ after you require 'jruby', you get JRuby class.
 
 # sample_activity.rb
 
+# assets/scripts/ruboto.rb
+```ruby
+if $activity
+  java_import "org.ruboto.RubotoActivity"
+  setup_activity
+  ruboto_configure_activity(RubotoActivity)
+  ruboto_setup(RubotoActivity)
+  setup_view
+end
+```
+**java_import "org.ruboto.RubotoActivity"**
+Usage of java_import, please visit [java_import](https://github.com/jruby/jruby/wiki/CallingJavaFromJRuby)
+
+
 # $activity
 let us see how $activity gened:
 it is in RubotoActivity.java:
