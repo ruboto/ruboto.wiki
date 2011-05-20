@@ -120,7 +120,10 @@ it is in RubotoActivity.java:
 
 # rake commmand
 let us see how 'rake' command works:
-
+```ruby
+ant_import if ant_loaded
+```
+check [rake-and-ant-togeth](http://www.engineyard.com/blog/2010/rake-and-ant-together-a-pick-it-n-stick-it-approach/#disqus_thread)
 ```ruby
 task :generate_libs => [generated_libs, jruby_ruboto_jar] do
   cp stdlib, generated_libs
