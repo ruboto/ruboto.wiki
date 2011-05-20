@@ -125,6 +125,23 @@ ant_import if ant_loaded
 ```
 check [rake-and-ant-together](http://www.engineyard.com/blog/2010/rake-and-ant-together-a-pick-it-n-stick-it-approach/#disqus_thread)
 [ant_import src](https://github.com/jruby/jruby/blob/master/lib/ruby/site_ruby/shared/ant/ant.rb)
+
+```ruby
+generated_libs     = 'generated_libs'
+jars = Dir['libs/*.jar']
+stdlib             = jars.grep(/stdlib/).first #libs/jruby-stdlib-VERSION.jar
+jruby_jar          = jars.grep(/core/).first   #libs/jruby-core-VERSION.jar
+stdlib_precompiled = File.join(generated_libs, 'jruby-stdlib-precompiled.jar')
+jruby_ruboto_jar   = File.join(generated_libs, 'jruby-ruboto.jar')
+ant.property :name=>'external.libs.dir', :value => generated_libs if ant_loaded
+dirs = ['tmp/ruby', 'tmp/precompiled', generated_libs]
+dirs.each { |d| directory d }
+```
+directory is a method ???
+
+
+
+
 ```ruby
 task :generate_libs => [generated_libs, jruby_ruboto_jar] do
   cp stdlib, generated_libs
