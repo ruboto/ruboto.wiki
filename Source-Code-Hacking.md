@@ -123,7 +123,8 @@ let us see how 'rake' command works:
 ```ruby
 ant_import if ant_loaded
 ```
-check [rake-and-ant-togeth](http://www.engineyard.com/blog/2010/rake-and-ant-together-a-pick-it-n-stick-it-approach/#disqus_thread)
+check [rake-and-ant-together](http://www.engineyard.com/blog/2010/rake-and-ant-together-a-pick-it-n-stick-it-approach/#disqus_thread)
+[ant_import src](https://github.com/jruby/jruby/blob/master/lib/ruby/site_ruby/shared/ant/ant.rb)
 ```ruby
 task :generate_libs => [generated_libs, jruby_ruboto_jar] do
   cp stdlib, generated_libs
