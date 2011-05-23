@@ -1,0 +1,96 @@
+h2. Goal
+
+Use Bundler and RubyGems to access the json-pure gem and encode and decode JSON strings.
+
+h2. Prerequisites
+
+You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.
+
+This tutorial has been tested with the following setups
+
+|_.Platform|_.  JDK   |_.JRuby |_.ruboto|_.Bundler |_.Device  |_.API level|
+|  OS X    | 1.6.0_24 |  1.6.1 |  0.1.1 |   1.0.10 | emulator |>.    8    |
+
+h2. Create the app and install it
+
+Connect your device or start the emulator.
+
+```
+ruboto gen app --package org.ruboto.example.using_bundler
+cd using_bundler
+jruby -S rake install:restart
+```
+
+You should see the standard "What hath Matz wrought?" screen.
+
+!https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
+
+
+h2. Install Bundler if it is not already present
+
+```
+gem install bundler
+```
+
+h2. Generate the bundler environment
+
+```
+bundle init
+```
+
+h2. Add the json gem to your environment
+
+Edit *assets/scripts/gps_activity.rb* to this:
+
+```ruby
+source "http://rubygems.org"
+gem 'json'
+```
+
+h2. Use the gem to encode and decode JSON strings
+
+Edit *assets/scripts/using_bundler_activity.rb* to this:
+
+```ruby
+require 'ruboto'
+
+ruboto_import_widgets :Button, :LinearLayout, :TextEdit, :TextView
+
+$activity.handle_create do |bundle|
+  setTitle 'Ruboto Bundler Example'
+
+  setup_content do
+    linear_layout :orientation => :vertical do
+      text_view :text => 'Ruby structure:'
+      text_edit :text => '[{:a => 1}]', :id => 42
+      button :text => 'Encode', :id => 43
+      text_view :text => 'JSON string:'
+      text_edit, :id => 44
+      button :text => 'Decode', :id => 45
+      text_view :text => 'Decoded:'
+      text_edit, :id => 46
+    end
+  end
+
+  handle_click do |view|
+    case view.id
+    when 43
+      find_view_by_id(44).text = JSON.generate(eval(find_view_by_id(42).text))
+    when 45
+      find_view_by_id(46).text = JSON.parse(find_view_by_id(44).text)
+    end
+  end
+end
+```
+
+h2. Try it!
+
+Redeploy the application with new scripts
+
+```
+jruby -S rake install:restart:clean
+```
+
+You should now be able to encode Ruby data structures to JSON when you click the "Encode" button, and decode JSON strings to Ruby structures when you click the "Decode" button.
+
+Enjoy!
