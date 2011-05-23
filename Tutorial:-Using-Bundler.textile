@@ -40,7 +40,7 @@ bundle init
 
 h2. Add the json gem to your environment
 
-Edit *assets/scripts/gps_activity.rb* to this:
+Edit *Gemfile* to this:
 
 ```ruby
 source "http://rubygems.org"
