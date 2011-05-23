@@ -77,9 +77,9 @@ $activity.handle_create do |bundle|
   handle_click do |view|
     case view.id
     when 43
-      find_view_by_id(44).text = JSON.generate(eval(find_view_by_id(42).text))
+      find_view_by_id(44).text = JSON.generate(eval(find_view_by_id(42).text.to_s))
     when 45
-      find_view_by_id(46).text = JSON.parse(find_view_by_id(44).text)
+      find_view_by_id(46).text = JSON.parse(find_view_by_id(44).text.to_s)
     end
   end
 end
