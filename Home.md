@@ -14,6 +14,7 @@ Take a look at the [[list of pages|_pages]]
 * [[Tutorial: Get current GPS position]]
 * [[Troubleshooting|troubleshooting]]
 * [[Source Code hacking]]
+* [[Tutorial: Using Bundler]]
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
