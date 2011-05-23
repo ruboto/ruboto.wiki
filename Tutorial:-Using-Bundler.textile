@@ -53,10 +53,10 @@ Edit *assets/scripts/using_bundler_activity.rb* to this:
 
 ```ruby
 require 'ruboto'
-require 'rubygems'
+java.lang.Thread.new(nil, proc{require 'rubygems'}, "require rubygems", 128 * 1024).join
 require 'json'
 
-ruboto_import_widgets :Button, :LinearLayout, :TextEdit, :TextView
+ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
 
 $activity.handle_create do |bundle|
   setTitle 'Ruboto Bundler Example'
@@ -64,13 +64,13 @@ $activity.handle_create do |bundle|
   setup_content do
     linear_layout :orientation => :vertical do
       text_view :text => 'Ruby structure:'
-      text_edit :text => '[{:a => 1}]', :id => 42
+      edit_text :text => '[{:a => 1}]', :id => 42
       button :text => 'Encode', :id => 43
       text_view :text => 'JSON string:'
-      text_edit :id => 44
+      edit_text :id => 44
       button :text => 'Decode', :id => 45
       text_view :text => 'Decoded:'
-      text_edit :id => 46
+      edit_text :id => 46
     end
   end
 
