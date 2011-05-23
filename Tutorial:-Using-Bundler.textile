@@ -67,7 +67,7 @@ $activity.handle_create do |bundle|
       text_edit :text => '[{:a => 1}]', :id => 42
       button :text => 'Encode', :id => 43
       text_view :text => 'JSON string:'
-      text_edit, :id => 44
+      text_edit :id => 44
       button :text => 'Decode', :id => 45
       text_view :text => 'Decoded:'
       text_edit, :id => 46
