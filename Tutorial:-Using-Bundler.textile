@@ -70,7 +70,7 @@ $activity.handle_create do |bundle|
       text_edit :id => 44
       button :text => 'Decode', :id => 45
       text_view :text => 'Decoded:'
-      text_edit, :id => 46
+      text_edit :id => 46
     end
   end
 
