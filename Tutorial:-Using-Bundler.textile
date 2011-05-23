@@ -90,7 +90,7 @@ h2. Try it!
 Redeploy the application with new scripts
 
 ```
-jruby -S rake install:restart:clean
+rake update_scripts:restart
 ```
 
 You should now be able to encode Ruby data structures to JSON when you click the "Encode" button, and decode JSON strings to Ruby structures when you click the "Decode" button.
