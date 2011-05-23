@@ -53,7 +53,6 @@ Edit *assets/scripts/using_bundler_activity.rb* to this:
 
 ```ruby
 require 'ruboto'
-java.lang.Thread.new(nil, proc{require 'rubygems'}, "require rubygems", 128 * 1024).join
 require 'json'
 
 ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
