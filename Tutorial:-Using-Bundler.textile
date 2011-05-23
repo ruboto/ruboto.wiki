@@ -8,7 +8,7 @@ You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial
 
 This tutorial has been tested with the following setups
 
-|_.Platform|_.  JDK   |_.ruby|_.jruby-jars|_.ruboto|_.Bundler |_.Device  |_.API level|
+|_.Platform|_.  JDK   |_.Ruby|_.jruby-jars|_.ruboto|_.Bundler |_.Device  |_.API level|
 |  OS X    | 1.6.0_24 |  MRI |    1.6.1   |  0.1.1 |   1.0.10 | emulator |>.    8    |
 
 h2. Create the app and install it
