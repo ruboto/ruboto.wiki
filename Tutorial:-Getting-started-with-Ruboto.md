@@ -75,7 +75,9 @@ When you're ready to install it on your device/emulator, run
 
     rake
 
-to generate an apk at `bin/QuickStart-debug.apk`. 
+to generate an apk at `bin/QuickStart-debug.apk`.
+
+If rake doesn't work, showing something like `undefined local variable or method 'ant'` you probably need to switch to JRuby.
 
 ### Install the .apk
 
