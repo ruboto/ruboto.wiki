@@ -26,11 +26,72 @@ You should see the standard "What hath Matz wrought?" screen.
 !https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 
-h2. Install Bundler if it is not already present
+h2. Add the stack helper
 
+Ruboto generates very large stacks, and the Android platform has a very small default stack size.  To fix this we need a helper class that allows us to run parts of our code with an enlarged stack.
+
+Add a new file *assets/scripts/stack_helper.rb*:
+
+```ruby
+def enlarge_stack(stack_size_kb = 128, &block)
+  result = nil
+  t = java.lang.Thread.new(nil, proc{result = block.call}, "block with large stack", stack_size_kb * 1024)
+  t.start
+  t.join
+  result
+end
 ```
-gem install bundler
+
+
+h2. Add a webserver
+
+Add a new file *assets/scripts/spycam_server.rb*:
+
+```ruby
+class SpycamServer
+  def self.start
+    Thread.with_large_stack(256) do
+      begin
+        next if @@server
+        run_on_ui_thread { @server_status_view.text = "Loading" }
+        require 'webrick'
+        run_on_ui_thread { @server_status_view.text = "Loaded" }
+        @@server = WEBrick::HTTPServer.new(:Port => PORT, :DocumentRoot => "#{get_external_files_dir(nil).absolute_path}/scripts")
+
+        @@server.mount_proc('/') do |req, resp|
+          case req.path
+          when '/', 'index.html'
+            resp.body = File.read(HTML_FILENAME)
+          when '/latest.jpg'
+            take_picture
+            if File.exists? IMAGE_FILENAME
+              resp.body = File.read(IMAGE_FILENAME)
+            else
+              resp.body = "Image missing."
+            end
+          else
+            resp.body = "a block mounted at #{req.script_name.inspect}<br><br>#{req.inspect}<br><br>#{resp.inspect}"
+          end
+        end
+
+        run_on_ui_thread { @server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}" }
+        Log.i 'Spycam', "starting #{@@server.inspect}"
+        @@server.start
+      rescue Object
+        Log.e 'Spycam', "Exception starting webserver: #$!"
+      end
+    end
+  end
+  
+  def self.stop
+    if @@server
+      @@server.shutdown
+      @@server = nil
+    end
+  end
+end
 ```
+
 
 h2. Generate the bundler environment
 
