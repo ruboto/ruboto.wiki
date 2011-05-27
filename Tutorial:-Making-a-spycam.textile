@@ -102,10 +102,44 @@ end
 ```
 
 
-h2. Generate the bundler environment
+h2. Try the web server
 
-```
-bundle init
+Edit *assets/scripts/spycam_activity.rb* to this:
+
+```ruby
+require 'ruboto'
+require 'stack_helper'
+require 'spycam_server'
+require 'camera_helper'
+
+import android.util.Log
+
+ruboto_import_widgets :Button, :LinearLayout, :ScrollView, :TextView
+
+$activity.handle_create do |bundle|
+  self.title = 'Spycam'
+  self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
+
+  setup_content do
+    linear_layout :orientation => :vertical do
+      linear_layout do
+        text_view :text => "Server:"
+        @server_status_view = text_view :text => "", :id => 42
+      end
+      linear_layout do
+        text_view :text => "Picture:"
+        @camera_status_view = text_view :text => "", :id => 43
+      end
+    end
+  end
+
+  SpycamServer.start
+
+  handle_destroy do
+    SpycamServer.stop
+  end
+
+end
 ```
 
 h2. Add the json gem to your environment
