@@ -15,6 +15,7 @@ Take a look at the [[list of pages|_pages]]
 * [[Troubleshooting|troubleshooting]]
 * [[Source Code hacking]]
 * [[Tutorial: Using Bundler]]
+* [[Tutorial: Making a Spycam]] - *NEW!*
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
