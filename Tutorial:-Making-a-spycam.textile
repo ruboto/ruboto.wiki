@@ -33,12 +33,21 @@ Ruboto generates very large stacks, and the Android platform has a very small de
 Add a new file *assets/scripts/stack_helper.rb*:
 
 ```ruby
-def enlarge_stack(stack_size_kb = 128, &block)
-  result = nil
-  t = java.lang.Thread.new(nil, proc{result = block.call}, "block with large stack", stack_size_kb * 1024)
-  t.start
-  t.join
-  result
+class Object
+  def with_large_stack(stack_size_kb = 128, &block)
+    result = nil
+    t = Thread.with_large_stack(&proc{result = block.call})
+    t.join
+    result
+  end
+end
+
+class Thread
+  def with_large_stack(stack_size_kb = 128, &block)
+    t = java.lang.Thread.new(nil, block, "block with large stack", stack_size_kb * 1024)
+    t.start
+    t
+  end
 end
 ```
 
