@@ -87,7 +87,7 @@ The easiest way is to run
 
 when your emulator is running/device is connected. If you're using a device, you have other good options. You can copy the apk into your [Dropbox](http://www.dropbox.com/referrals/NTk2MzIzMDk) folder, open the Dropbox app on your device, and open the apk, which will initiate the install process. You can also upload it to a GitHub repository's downloads section, [which now gives QR's for .apk files](http://github.com/blog/665-apk-downloads-for-android-projects). Just scan the QR with the barcode scanner app on your phone.
 
-You also have the option to mount your SD card as a drive on you machine, copy the .apk to the drive, unmount the disk and use AppInstaller (free app) to install the .apk.
+You also have the option to mount your SD card as a drive on you machine, copy the apk to the drive, unmount the disk and use AppInstaller (free app) to install the apk.
 
 ## More info
 
