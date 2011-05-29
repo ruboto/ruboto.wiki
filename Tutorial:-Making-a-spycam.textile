@@ -76,9 +76,9 @@ class SpycamServer
 
   @@server = nil
   def self.start(activity, server_status_view, camera_status_view)
-    synchronize do
-      if @@server.nil?
-        Thread.with_large_stack(512) do
+    Thread.with_large_stack(512) do
+      synchronize do
+        if @@server.nil?
           activity.run_on_ui_thread { server_status_view.text = "Loading" }
           require 'webrick'
           activity.run_on_ui_thread { server_status_view.text = "Loaded" }
@@ -97,11 +97,11 @@ class SpycamServer
           end
           activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}" }
           @@server.start
+        else
+          activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
         end
-      else
-        activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
+        puts 'server start OK'
       end
-      puts 'server start OK'
     end
   end
 
