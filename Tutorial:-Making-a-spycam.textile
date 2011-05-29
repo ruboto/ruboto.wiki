@@ -62,47 +62,72 @@ h2. Add a webserver
 Add a new file *assets/scripts/spycam_server.rb*:
 
 ```ruby
-class SpycamServer
-  def self.start
-    Thread.with_large_stack(256) do
-      begin
-        next if @@server
-        run_on_ui_thread { @server_status_view.text = "Loading" }
-        require 'webrick'
-        run_on_ui_thread { @server_status_view.text = "Loaded" }
-        @@server = WEBrick::HTTPServer.new(:Port => PORT, :DocumentRoot => "#{get_external_files_dir(nil).absolute_path}/scripts")
+require 'monitor'
+require 'stack_helper'
 
-        @@server.mount_proc('/') do |req, resp|
-          case req.path
-          when '/', 'index.html'
-            resp.body = File.read(HTML_FILENAME)
-          when '/latest.jpg'
-            take_picture
-            if File.exists? IMAGE_FILENAME
+class SpycamServer
+  extend MonitorMixin
+
+  PORT = 4567
+  DOC_ROOT = "#{$activity.get_external_files_dir(nil).absolute_path}/scripts"
+  HTML_FILENAME = "#{DOC_ROOT}/index.html"
+  IMAGE_FILENAME = "#{DOC_ROOT}/latest.jpg"
+
+  @@server = nil
+  def self.start(activity, server_status_view, camera_status_view)
+    synchronize do
+      if @@server.nil?
+        Thread.with_large_stack(512) do
+          activity.run_on_ui_thread { server_status_view.text = "Loading" }
+          require 'webrick'
+          activity.run_on_ui_thread { server_status_view.text = "Loaded" }
+          @@server = WEBrick::HTTPServer.new(:Port => PORT, :DocumentRoot => DOC_ROOT)
+
+          @@server.mount_proc('/') do |req, resp|
+            case req.path
+            when '/', 'index.html'
+              resp.body = File.read(HTML_FILENAME)
+            when '/latest.jpg'
+              CameraHelper.take_picture(activity, camera_status_view)
               resp.body = File.read(IMAGE_FILENAME)
             else
-              resp.body = "Image missing."
+              resp.body = "Unknown path: #{req.path.inspect}"
             end
-          else
-            resp.body = "a block mounted at #{req.script_name.inspect}<br><br>#{req.inspect}<br><br>#{resp.inspect}"
           end
+          activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}" }
+          @@server.start
         end
+      else
+        activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
+      end
+      puts 'server start OK'
+    end
+  end
 
-        run_on_ui_thread { @server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}" }
-        Log.i 'Spycam', "starting #{@@server.inspect}"
-        @@server.start
-      rescue Object
-        Log.e 'Spycam', "Exception starting webserver: #$!"
+  def self.stop
+    synchronize do
+      if @@server
+        @@server.shutdown
+        @@server = nil
       end
     end
   end
-  
-  def self.stop
-    if @@server
-      @@server.shutdown
-      @@server = nil
+
+  private
+
+  def self.get_local_ip_address
+    begin
+      java.net.NetworkInterface.network_interfaces.each do |intf|
+        intf.get_inet_addresses.each do |inetAddress|
+          return inetAddress.host_address.to_s unless inetAddress.loopback_address?
+        end
+      end
+    rescue java.net.SocketException => ex
+      Log.e('Spycam', ex.to_s)
     end
+    'No IP address found!'
   end
+
 end
 ```
 
@@ -113,9 +138,7 @@ Edit *assets/scripts/spycam_activity.rb* to this:
 
 ```ruby
 require 'ruboto'
-require 'stack_helper'
 require 'spycam_server'
-require 'camera_helper'
 
 import android.util.Log
 
@@ -128,17 +151,19 @@ $activity.handle_create do |bundle|
   setup_content do
     linear_layout :orientation => :vertical do
       linear_layout do
-        text_view :text => "Server:"
+        text_view :text => "Server: "
         @server_status_view = text_view :text => "", :id => 42
       end
       linear_layout do
-        text_view :text => "Picture:"
+        text_view :text => "Picture: "
         @camera_status_view = text_view :text => "", :id => 43
       end
     end
   end
 
-  SpycamServer.start
+  handle_resume do
+    SpycamServer.start(self, @server_status_view, @camera_status_view)
+  end
 
   handle_destroy do
     SpycamServer.stop
@@ -147,60 +172,83 @@ $activity.handle_create do |bundle|
 end
 ```
 
-h2. Add the json gem to your environment
-
-Edit *Gemfile* to this:
-
-```ruby
-source "http://rubygems.org"
-gem 'json'
-```
-
-h2. Use the gem to encode and decode JSON strings
-
-Edit *assets/scripts/using_bundler_activity.rb* to this:
-
-```ruby
-require 'ruboto'
-require 'json'
-
-ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
-
-$activity.handle_create do |bundle|
-  setTitle 'Ruboto Bundler Example'
-
-  setup_content do
-    linear_layout :orientation => :vertical do
-      text_view :text => 'Ruby structure:'
-      edit_text :text => '[{:a => 1}]', :id => 42
-      button :text => 'Encode', :id => 43
-      text_view :text => 'JSON string:'
-      edit_text :id => 44
-      button :text => 'Decode', :id => 45
-      text_view :text => 'Decoded:'
-      edit_text :id => 46
-    end
-  end
-
-  handle_click do |view|
-    case view.id
-    when 43
-      find_view_by_id(44).text = JSON.generate(eval(find_view_by_id(42).text.to_s))
-    when 45
-      find_view_by_id(46).text = JSON.parse(find_view_by_id(44).text.to_s).inspect
-    end
-  end
-end
-```
-
-h2. Try it!
-
 Redeploy the application with new scripts
 
 ```
 rake update_scripts:restart
 ```
 
-You should now be able to encode Ruby data structures to JSON when you click the "Encode" button, and decode JSON strings to Ruby structures when you click the "Decode" button.
+The app should restart and show two lines of information:
+
+```
+Server: WEBrick started on http://xxx.xxx.xxx.xxx:4567/
+Picture: 
+``´
+
+Point a web browser to the given URL.  You should get a web page with an error message.
+
+h2. Take a picture
+
+Add a new file *assets/scripts/camera_helper.rb*:
+
+```ruby
+class CameraHelper
+  def self.take_picture(activity, camera_status_view)
+    activity.run_on_ui_thread { camera_status_view.text = "Opening..." }
+    camera = android.hardware.Camera.open
+    activity.run_on_ui_thread{camera_status_view.text = "Open"}
+    parameters = camera.parameters
+    parameters.picture_format = android.graphics.PixelFormat::JPEG
+    parameters.rotation = 90
+    parameters.set_picture_size(640, 480)
+    camera.parameters = parameters
+
+    activity.run_on_ui_thread do
+      begin
+        camera_status_view.text = "Set preview display"
+        camera.start_preview
+        camera_status_view.text = "Set volume..."
+        am = activity.getSystemService(android.content.Context::AUDIO_SERVICE)
+        old_volume = am.get_stream_volume(android.media.AudioManager::STREAM_SYSTEM)
+        am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, 0, 0)
+        camera_status_view.text = "Taking picture..."
+        camera.take_picture(nil, nil) do |data, camera|
+          begin
+            camera_status_view.text = "Got picture..."
+            fos = java.io.FileOutputStream.new(SpycamServer::IMAGE_FILENAME)
+            fos.write(data)
+            fos.close
+            activity.run_on_ui_thread { camera_status_view.text = "Picture stored" }
+          rescue Object
+            puts "Exception handling image: #$!"
+            puts $!.backtrace.join("\n")
+          ensure
+            am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, old_volume, 0)
+            camera.release if camera
+            camera = nil
+          end
+        end
+        camera_status_view.text = "Picture taken"
+      rescue Object
+        puts "Exception handling image: #$!"
+        puts $!.backtrace.join("\n")
+      end
+    end
+    while camera
+      sleep 0.5
+    end
+  rescue Object
+    activity.run_on_ui_thread { camera_status_view.text = "Object: #$!" }
+  end
+end
+```
+
+Redeploy and refresh your web browser.
+
+```
+rake update_scripts:restart
+```
+
+You should now see a picture taken by the camera.
 
 Enjoy!
