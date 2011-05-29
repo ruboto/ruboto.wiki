@@ -14,8 +14,8 @@ You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial
 
 This tutorial has been tested with the following setups
 
-|   Date   |Tester|_.Platform|_.  JDK   |_.Ruby|_.jruby-jars|_.ruboto |_.   Device    |_.API level|
-|2011-05-30| donV |  OS X    | 1.6.0_24 |  MRI |    1.6.2   |  0.1.1  | HTC Desire HD |>.    10   |
+|_. Date   |_.Tester|_.Platform|_.  JDK   |_.Ruby|_.jruby-jars|_.ruboto |_.   Device    |_.API level|
+|2011-05-30|  donV  |  OS X    | 1.6.0_24 |  MRI |    1.6.2   |  0.1.1  | HTC Desire HD |>.    10   |
 
 h2. Create the app and install it
 
