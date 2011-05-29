@@ -132,6 +132,19 @@ class SpycamServer
 end
 ```
 
+h2. Add permission to store data on the sdcard.
+
+Add the following lines to you *AndroidManifest.xml* file, just after the *uses_sdk* tag:
+
+```
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+```
+
 
 h2. Try the web server
 
