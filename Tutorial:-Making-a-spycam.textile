@@ -1,15 +1,20 @@
 h2. Goal
 
 Start a webserver that serves a fresh picture taken by the on board camera on each request.
+Concepts covered:
+* Extending stack size
+* Synchronization of common background job
+* Starting a webserver on the device
+* Accessing the device camera
 
 h2. Prerequisites
 
-You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.
+You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.  This tutorial accesses the camera of the device, so it doesn't make much sense to develop on an emulator.  Use a real device with a camera.
 
 This tutorial has been tested with the following setups
 
-|_.Platform|_.  JDK   |_.Ruby|_.jruby-jars|_.ruboto |_.   Device    |_.API level|
-|  OS X    | 1.6.0_24 |  MRI |    1.6.1   |  0.1.1  | HTC Desire HD |>.    10   |
+|_.Platform|_.  JDK   |_.Ruby|_.jruby-jars|_.ruboto |_.   Device    |_.API level|Tester|
+|  OS X    | 1.6.0_24 |  MRI |    1.6.1   |  0.1.1  | HTC Desire HD |>.    10   | donV |
 
 h2. Create the app and install it
 
