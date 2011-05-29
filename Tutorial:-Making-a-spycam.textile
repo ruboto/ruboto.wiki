@@ -6,6 +6,7 @@ Concepts covered:
 * Synchronization of common background job
 * Starting a webserver on the device
 * Accessing the device camera
+* Adjusting the system volume
 
 h2. Prerequisites
 
