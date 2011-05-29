@@ -189,7 +189,7 @@ end
 Redeploy the application with new scripts
 
 ```
-rake update_scripts:restart
+rake install:restart:clean
 ```
 
 The app should restart and show two lines of information:
@@ -197,7 +197,8 @@ The app should restart and show two lines of information:
 ```
 Server: WEBrick started on http://xxx.xxx.xxx.xxx:4567/
 Picture: 
-``´
+```
+
 
 Point a web browser to the given URL.  You should get a web page with an error message.
 
