@@ -132,7 +132,7 @@ class SpycamServer
 end
 ```
 
-h2. Add permission to store data on the sdcard.
+h2. Add permissions
 
 Add the following lines to you *AndroidManifest.xml* file, just after the *uses_sdk* tag:
 
