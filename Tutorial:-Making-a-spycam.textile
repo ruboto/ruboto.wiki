@@ -132,6 +132,21 @@ class SpycamServer
 end
 ```
 
+h2. Add the index file
+
+Add a new file *assets/scripts/index.html*:
+
+```html
+<html>
+  <head>
+    <title>Spycam</title>
+  </head>
+  <body>
+    <a href="/"><img src="latest.jpg"></a>
+  </body>
+</html> 
+```
+
 h2. Add permissions
 
 Add the following lines to you *AndroidManifest.xml* file, just after the *uses_sdk* tag:
