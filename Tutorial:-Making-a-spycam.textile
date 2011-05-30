@@ -66,6 +66,7 @@ Add a new file *assets/scripts/spycam_server.rb*:
 ```ruby
 require 'monitor'
 require 'stack_helper'
+require 'camera_helper'
 
 class SpycamServer
   extend MonitorMixin
