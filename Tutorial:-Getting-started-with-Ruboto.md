@@ -47,6 +47,7 @@ android -s create avd -f -n Android_2.1 -t android-7
 ```
 emulator -avd Android_2.1
 ```
+(The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
 ## Install
 
