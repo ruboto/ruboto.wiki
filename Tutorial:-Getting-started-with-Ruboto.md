@@ -9,6 +9,7 @@ You should be familiar with the command line of your system.  This tutorial has 
   OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | ?   | emulator |    7
 Ubuntu 10.10 | 1.6.0_24 | 1.6.0 | 0.1.0 | 1.8.0 | emulator | 7
 Ubuntu 11.04 | 1.6.0_22 | 1.6.2 | 0.1.0 | 1.8.1 | emulator | 7
+WinXP SP3 | 1.6.0_24 | 1.6.1 | 0.1.1 | 1.8.2 | emulator | 7
 
 ## Pre-Install
 
