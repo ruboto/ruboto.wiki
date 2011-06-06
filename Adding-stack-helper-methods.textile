@@ -71,8 +71,7 @@ class Object
 end 
 class Thread 
   def self.with_large_stack(stack_size_kb = 128, &block) 
-    t = java.lang.Thread.new(nil, block, "block with large stack", 
-stack_size_kb * 1024) 
+    t = java.lang.Thread.new(nil, block, "block with large stack", stack_size_kb * 1024) 
     t.start 
     t 
   end 
