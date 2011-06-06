@@ -19,3 +19,4 @@ Take a look at the [[list of pages|_pages]]
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
+* [[Adding stack helper methods]]
