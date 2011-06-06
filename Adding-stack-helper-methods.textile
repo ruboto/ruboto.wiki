@@ -51,6 +51,12 @@ result4 = nil
 do_in_thread(:stack_size => 256, :when_done => proc{result4 = 42}) do
   stuff_requiring_large_stack
 end
+
+# Run some code in the background with large stack then update the calling thread with the result, including exceptions.
+status_view = text_view
+do_in_thread(:stack_size => 256, :when_done => proc{status_view.text = 'SUCCESS'}, :when_failed => proc{status_view.text = 'FAILED'}) do
+  stuff_requiring_large_stack
+end
 ```
 
 h2. Idea two
@@ -96,5 +102,16 @@ result3 = nil
 Thread.with_large_stack do
   stuff_requiring_large_stack
   run_on_ui_thread{result3 = 42}
+end
+
+# Run some code in the background with large stack then update the calling thread with the result, including exceptions.
+status_view = text_view
+Thread.with_large_stack(256) do
+  begin
+    stuff_requiring_large_stack
+    run_on_ui_thread{status_view.text = 'SUCCESS'}
+  rescue
+    run_on_ui_thread{status_view.text = 'FAILED'}
+  end
 end
 ```
