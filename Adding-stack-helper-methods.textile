@@ -114,3 +114,23 @@ Thread.with_large_stack(256) do
   end
 end
 ```
+
+h2. Idea three (hybrid)
+Still thinking this through
+```ruby
+class Object 
+  def eval_with_large_stack(stack_size_kb = 128, &block) 
+    result = nil 
+    t = Proc.new{result = block.call}.call_in_thread(stack_size_kb)
+    t.join 
+    result 
+  end 
+end 
+class Proc 
+  def call_in_thread(stack_size_kb = 8) 
+    t = java.lang.Thread.new(nil, self, nil, stack_size_kb * 1024)
+    t.start 
+    t
+  end 
+end
+```
