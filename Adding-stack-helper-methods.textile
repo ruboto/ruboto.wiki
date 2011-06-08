@@ -130,7 +130,7 @@ end
 class Proc 
   def call_in_thread(stack_size_kb = 16, thread_priority = nil) 
     t = java.lang.Thread.new(nil, self, "#{self} call in thread with stack #{stack_size_kb}kb", stack_size_kb * 1024)
-    t.uncaught_exception_handler = proc{|t, ex| ex.print_stac_trace}
+    t.uncaught_exception_handler = proc{|t, ex| ex.print_stack_trace}
     t.priority = thread_priority if thread_priority 
     t.start 
     t
