@@ -137,3 +137,35 @@ class Proc
   end 
 end
 ```
+
+h3. Usage
+
+```ruby
+# Run some code with large stack and get the result
+result1 = eval_with_large_stack{some_library_call}
+
+# Run some code with large stack and get the result.  Specify stack size.
+result2 = eval_with_large_stack(256){some_other_library_call}
+
+# Run some code in the background with large stack
+proc{stuff_requiring_large_stack}.call_in_thread(128)
+
+# Run some code in the background with large stack then update the calling thread with the result.
+p = proc do
+  stuff_requiring_large_stack
+  run_on_ui_thread{toast("result = 42")}
+end
+p.call_in_thread(128)
+
+# Run some code in the background with large stack then update the calling thread with the result, including exceptions.
+status_view = text_view
+p = proc do
+  begin
+    stuff_requiring_large_stack
+    run_on_ui_thread{status_view.text = 'SUCCESS'}
+  rescue
+    run_on_ui_thread{status_view.text = 'FAILED'}
+  end
+end
+p.call_in_thread(256)
+```
