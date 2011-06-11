@@ -21,6 +21,9 @@ jruby -S rake install:restart
 ```
 You should now see the familiar "What hath Matz wrought?".
 
+!https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
+
+
 h2. Add the menu
 
 Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following inside the *handle_create* block:
