@@ -38,7 +38,7 @@ Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_acti
   end
 ```
 
-Redeploy your app
+h2. Redeploy your app
 
 ```
 jruby -S rake install:restart:clean
