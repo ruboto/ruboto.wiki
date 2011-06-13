@@ -117,7 +117,6 @@ end
 
 h2. Idea three (hybrid)
 
-Still thinking this through
 ```ruby
 class Object 
   def eval_with_large_stack(stack_size_kb = 128, str = nil, &block) 
@@ -169,3 +168,51 @@ p = proc do
 end
 p.call_in_thread(256)
 ```
+
+h2. Idea four (over designed hybrid)
+
+```ruby
+class Object 
+  def eval_with_large_stack(str, stack_size_kb = 128) 
+    call_in_thread(stack_size_kb, &proc{eval(str)})
+  end 
+
+  def eval_in_thread(str, stack_size_kb = 16) 
+    call_in_thread(stack_size_kb, &proc{eval(str)})
+  end 
+
+  def call_with_large_stack(stack_size_kb = 128, &block) 
+    call_in_thread(stack_size_kb, &block)
+  end
+
+  def call_in_thread(stack_size_kb = 16, &block) 
+    result = nil
+    proc{result = block.call}.call_with_large_stack(stack_size_kb).join
+    result 
+  end
+end 
+
+class Proc 
+  def call_in_thread
+    call_with_large_stack(16, &self)
+  end 
+
+  def call_with_large_stack(stack_size_kb = 128) 
+    java.lang.Thread.call(stack_size_kb, &self)
+  end 
+end
+
+java.lang.Thread.class_eval do
+  def self.eval(str, stack_size_kb = 16) 
+    call(stack_size_kb, &proc{eval(str)})
+  end 
+
+  def self.call(stack_size_kb = 16, &block) 
+    t = java.lang.Thread.new(nil, block, "block with stack #{stack_size_kb}", stack_size_kb * 1024) 
+    t.uncaught_exception_handler = proc{|t, ex|}
+    t.start 
+    t 
+  end 
+end
+```
+
