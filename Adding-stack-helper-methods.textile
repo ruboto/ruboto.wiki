@@ -115,61 +115,9 @@ Thread.with_large_stack(256) do
 end
 ```
 
-h2. Idea three (hybrid)
+h2. Idea three
 
-```ruby
-class Object 
-  def eval_with_large_stack(stack_size_kb = 128, str = nil, &block) 
-    result = nil
-    proc{result = str ? eval(str) : block.call}.call_in_thread(stack_size_kb).join
-    result 
-  end 
-end 
-
-class Proc 
-  def call_in_thread(stack_size_kb = 16, thread_priority = nil) 
-    t = java.lang.Thread.new(nil, self, "#{self} call in thread with stack #{stack_size_kb}kb", stack_size_kb * 1024)
-    t.uncaught_exception_handler = proc{|t, ex| ex.print_stack_trace}
-    t.priority = thread_priority if thread_priority 
-    t.start 
-    t
-  end 
-end
-```
-
-h3. Usage
-
-```ruby
-# Run some code with large stack and get the result
-result1 = eval_with_large_stack{some_library_call}
-
-# Run some code with large stack and get the result.  Specify stack size.
-result2 = eval_with_large_stack(256){some_other_library_call}
-
-# Run some code in the background with large stack
-proc{stuff_requiring_large_stack}.call_in_thread(128)
-
-# Run some code in the background with large stack then update the calling thread with the result.
-p = proc do
-  stuff_requiring_large_stack
-  run_on_ui_thread{toast("result = 42")}
-end
-p.call_in_thread(128)
-
-# Run some code in the background with large stack then update the calling thread with the result, including exceptions.
-status_view = text_view
-p = proc do
-  begin
-    stuff_requiring_large_stack
-    run_on_ui_thread{status_view.text = 'SUCCESS'}
-  rescue
-    run_on_ui_thread{status_view.text = 'FAILED'}
-  end
-end
-p.call_in_thread(256)
-```
-
-h2. Idea four (over designed hybrid)
+Over designed hybrid. Assumes two main use cases: 1) execute code in another thread, and 2) execute code needing large stack. Don't need all of these calls. Could just select a subset.
 
 ```ruby
 class Object
@@ -216,3 +164,43 @@ java.lang.Thread.class_eval do
 end
 ```
 
+h3. Usage
+
+```ruby
+# Run code in another thread
+proc{code_to_not_block_on}.call_in_thread
+
+# or
+Thread.call{code_to_not_block_on}
+
+# or (blocks)
+result = call_in_thread{code_to_block_on}
+
+# Run some code with large stack and get the result
+result1 = call_with_large_stack{some_library_call}
+
+# Run some code with large stack and get the result.  Specify stack size.
+result2 = call_with_large_stack(256){some_other_library_call}
+
+# Run some code in the background with large stack
+proc{stuff_requiring_large_stack}.call_with_large_stack
+
+# Run some code in the background with large stack then update the calling thread with the result.
+p = proc do
+  stuff_requiring_large_stack
+  run_on_ui_thread{toast("result = 42")}
+end
+p.call_with_large_stack
+
+# Run some code in the background with large stack then update the calling thread with the result, including exceptions.
+status_view = text_view
+p = proc do
+  begin
+    stuff_requiring_large_stack
+    run_on_ui_thread{status_view.text = 'SUCCESS'}
+  rescue
+    run_on_ui_thread{status_view.text = 'FAILED'}
+  end
+end
+p.call_with_large_stack(256)
+```
