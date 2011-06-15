@@ -172,7 +172,7 @@ p.call_in_thread(256)
 h2. Idea four (over designed hybrid)
 
 ```ruby
-class Object 
+class Object
   def eval_with_large_stack(str, stack_size_kb = 128) 
     call_in_thread(stack_size_kb, &proc{eval(str)})
   end 
@@ -187,18 +187,18 @@ class Object
 
   def call_in_thread(stack_size_kb = 16, &block) 
     result = nil
-    proc{result = block.call}.call_with_large_stack(stack_size_kb).join
+    java.lang.Thread.call(stack_size_kb, &proc{result = block.call}).join
     result 
   end
-end 
+end
 
 class Proc 
-  def call_in_thread
-    call_with_large_stack(16, &self)
+  def call_in_thread(stack_size_kb = 16) 
+    java.lang.Thread.call(stack_size_kb, &self)
   end 
 
   def call_with_large_stack(stack_size_kb = 128) 
-    java.lang.Thread.call(stack_size_kb, &self)
+    call_in_thread(stack_size_kb, &self)
   end 
 end
 
