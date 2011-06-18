@@ -82,18 +82,14 @@ h3. Usage
 
 ```ruby
 # Run some code with large stack and get the result
-result1 = nil
-with_large_stack{result1 = some_library_call}
+result1 = with_large_stack{result1 = some_library_call}
 
 # Run some code with large stack and get the result.  Specify stack size.
-result2 = nil
-with_large_stack(256){result2 = some_other_library_call}
+result2 = with_large_stack(256){some_other_library_call}
 
 # Run some code in the background with large stack
-result3 = nil
 Thread.with_large_stack do
   stuff_requiring_large_stack
-  result3 = 42
 end
 
 # Run some code in the background with large stack then update the calling thread with the result.
