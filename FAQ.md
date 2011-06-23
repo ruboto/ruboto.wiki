@@ -8,7 +8,7 @@
 
 * Can I use Java source in a ruboto project? / Can I add ruby source to a Java Android project?
 
-> Yes.  A ruboto project *IS* a Java Andoroid project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
+> Yes.  A ruboto project *IS* an Android Java project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
 
 * Does ruboto support JIT compilation to Dalvik byte code?
 
