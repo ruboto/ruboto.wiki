@@ -100,7 +100,11 @@ If you want the application completely reinstalled use:
     rake install:restart:clean
 
 ### Updating scripts in development
-When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is that you either run on an emulator, have root access to the device, or have given the WRITE_EXTERNAL_STORAGE permission to your application.
+When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is one of:
+
+* run on an emulator
+* have root access to your device
+* have an sdcard in your device and give the WRITE_EXTERNAL_STORAGE permission to your application
 
 To only update the Ruby scripts use
 
@@ -110,7 +114,7 @@ To push scripts and restart the app run
 
     rake update_scripts:restart
 
-This will also detect if the app is installed and will install it if it is missing.  The app will also be automatically rebuilt and installed if the Gemfile has been touched.
+This will also detect if the app is installed and will install it if it is missing.  The app will also be automatically rebuilt and installed if the Gemfile has been added or touched.
 
 ### Other install options
 
