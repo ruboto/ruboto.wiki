@@ -23,6 +23,7 @@ The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto-core ) wi
 
 ## Post release announcement
 Release announcement should be posted on
+
 * ruboto mailing list
 * JRuby mailing list?
 * Ruby lang mailing list?
