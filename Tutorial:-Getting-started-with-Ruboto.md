@@ -42,7 +42,7 @@ dx --version
 
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
 ```
-android -s create avd -f -n Android_2.1 -t android-7
+android -s create avd -f -n Android_2.1 -t android-7 --sdcard 64M
 ```
 
 * Start your emulator unless you want to develop using your actual device.
