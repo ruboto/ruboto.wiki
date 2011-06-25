@@ -99,7 +99,7 @@ If you want the application completely reinstalled use:
 
     rake install:restart:clean
 
-# Updating scripts in development
+### Updating scripts in development
 When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is that you either run on an emulator, have root access to the device, or have given the WRITE_EXTERNAL_STORAGE permission to your application.
 
 To only update the Ruby scripts use
