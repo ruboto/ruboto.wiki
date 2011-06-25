@@ -63,7 +63,7 @@ Or if you want to install it with JRuby
 
 ### Generate it
 
-    ruboto gen app --package org.ruboto.example.quick_start --target android-7
+    ruboto gen app --package org.ruboto.example.quick_start
 
 Your project is created in the *quick_start* directory below your current directory.
 
