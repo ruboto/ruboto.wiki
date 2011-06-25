@@ -47,7 +47,7 @@ android -s create avd -f -n Android_2.1 -t android-7
 
 * Start your emulator unless you want to develop using your actual device.
 ```
-emulator -avd Android_2.1 --target android-7
+emulator -avd Android_2.1
 ```
 (The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
@@ -63,7 +63,7 @@ Or if you want to install it with JRuby
 
 ### Generate it
 
-    ruboto gen app --package org.ruboto.example.quick_start
+    ruboto gen app --package org.ruboto.example.quick_start --target android-7
 
 Your project is created in the *quick_start* directory below your current directory.
 
