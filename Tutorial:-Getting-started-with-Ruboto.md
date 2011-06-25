@@ -99,6 +99,19 @@ If you want the application completely reinstalled use:
 
     rake install:restart:clean
 
+# Updating scripts in development
+When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is that you either run on an emulator, have root access to the device, or have given the WRITE_EXTERNAL_STORAGE permission to your application.
+
+To only update the Ruby scripts use
+
+    rake update_scripts
+
+To push scripts and restart the app run
+
+    rake update_scripts:restart
+
+This will also detect if the app is installed and will install it if it is missing.  The app will also be automatically rebuilt and installed if the Gemfile has been touched.
+
 ### Other install options
 
 If you're using a device, you have other good options. You can copy the apk into your [Dropbox](http://www.dropbox.com/referrals/NTk2MzIzMDk) folder, open the Dropbox app on your device, and open the apk, which will initiate the install process. You can also upload it to a GitHub repository's downloads section, [which now gives QR's for .apk files](http://github.com/blog/665-apk-downloads-for-android-projects). Just scan the QR with the barcode scanner app on your phone.
