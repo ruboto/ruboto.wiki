@@ -122,6 +122,15 @@ If you're using a device, you have other good options. You can copy the apk into
 
 You also have the option to mount your SD card as a drive on you machine, copy the apk to the drive, unmount the disk and use AppInstaller (free app) to install the apk.
 
+## Testing
+For each component of your app that you generate using the "ruboto" command, a test is also generated.  You run the tests with
+
+    rake test
+
+If your app is already installed, and you only have Ruby script changes, you can run the tests with
+
+    rake test:quick
+
 ## More info
 
 For more information, see [the README](http://github.com/ruboto/ruboto-core#readme)
