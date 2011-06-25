@@ -6,11 +6,11 @@ You should be familiar with the command line of your system.  This tutorial has 
 
  Platform |    JDK   | JRuby | ruboto |  ant  |  Device  | API level | Tester |
 ----------|----------|-------|--------|-------|----------|:---------:|--------|
-  OS X    | 1.6.0_24 | 1.6.2 |  0.2.0 | 1.8.1 | emulator |     7     |[donv](https://github.com/donv)|
-WinXP SP3 | 1.6.0_24 | 1.6.1 |  0.1.1 | 1.8.2 | emulator |     7     |
-  OS X    | 1.6.0_24 | 1.6.0 |  0.1.0 |   ?   | emulator |     7     |
-Ubuntu 10.10|1.6.0_24| 1.6.0 |  0.1.0 | 1.8.0 | emulator |     7     |
-Ubuntu 11.04|1.6.0_22| 1.6.2 |  0.1.0 | 1.8.1 | emulator |     7     |
+  OS X    | 1.6.0_24 | 1.6.2 |  0.2.0 | 1.8.1 | emulator | android-7 |[donv](https://github.com/donv)|
+WinXP SP3 | 1.6.0_24 | 1.6.1 |  0.1.1 | 1.8.2 | emulator | android-7 |
+  OS X    | 1.6.0_24 | 1.6.0 |  0.1.0 |   ?   | emulator | android-7 |
+Ubuntu 10.10|1.6.0_24| 1.6.0 |  0.1.0 | 1.8.0 | emulator | android-7 |
+Ubuntu 11.04|1.6.0_22| 1.6.2 |  0.1.0 | 1.8.1 | emulator | android-7 |
 
 ## Pre-Install
 
