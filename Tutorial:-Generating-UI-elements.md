@@ -85,9 +85,14 @@ Better! Here's what's happening behind the scenes:
 + Layouts can take advantage of a block to add widgets created in the block as child views
 + The method or block returns the new widget so it can be sent to setContentView, used to addView, and/or captured in a variable.
 
-Remember, you can always do it the old way if needed. Currently you need to do this to add a default style to a widget constructor:
+Remember, you can always do it the old way if needed. In older versions of ruboto.rb you needed to do this to add a default style to a widget constructor:
 ```
 Button.new($activity, nil, R::attr::buttonStyleSmall)
+```
+
+Now (with ruboto.rb version 8) you can use the :default_style key:
+```
+button :default_style => R::attr::buttonStyleSmall
 ```
 
 The convenience methods (e.g., edit_text) are added to the activity, so you can use them inside a method:
@@ -149,7 +154,7 @@ $activity.start_ruboto_activity "$ruboto_demo" do
   # Button's click listener will automatically get set to the activity unless set explicitly
   handle_click do |view|
     @tv.append "\n#{view.getText}"
-    @et.setText view.getText
+    @et.text = view.getText
   end
 end
 ```
