@@ -94,6 +94,7 @@ Now (with ruboto.rb version 8) you can use the :default_style key:
 ```
 button :default_style => R::attr::buttonStyleSmall
 ```
+
 ruboto.rb version 8 also introduces two other new keys: :parent and :parent_index. Use these to force the parent and/or index within the parent's views. This comes in handy if you have stack problems due to view hierarchy depth: 
 ```
 linear_layout do
