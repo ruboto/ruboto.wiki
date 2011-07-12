@@ -15,7 +15,7 @@ Then, at the time the UI elements are needed, we'll make all the Android API cal
 ```
 # The outer layout will fill the Activity screen
 outer_ll = LinearLayout.new($activity)
-outer_ll.setOrientation LinearLayout::VERTICAL
+outer_ll.orientation = LinearLayout::VERTICAL
 outer_ll.setPadding 5, 5, 5, 5
 
 # The inner layout will sit at the top of the outer layout
@@ -27,7 +27,7 @@ params.height = ViewGroup::LayoutParams::WRAP_CONTENT
 
 # The search EditText will sit to the left of the inner layout
 search_et = EditText.new($activity)
-search_et.setSingleLine true
+search_et.single_line = true
 search_et.setHint "Enter search criteria"
 inner_ll.addView(search_et)
 params = search_et.getLayoutParams
@@ -38,7 +38,7 @@ params.weight = 1.0
 # The search Button will sit to the right of the inner layout
 search_b = Button.new($activity)
 search_b.setText "Search"
-search_b.setOnClickListener RubotoOnClickListener.new.handle_click{|view| do_something} 
+search_b.setOnClickListener proc{puts "do_something"} 
 inner_ll.addView(search_b)
 params = search_b.getLayoutParams
 params.width = ViewGroup::LayoutParams::WRAP_CONTENT
