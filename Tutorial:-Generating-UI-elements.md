@@ -3,7 +3,7 @@ You're going to need a UI for that new Activity you've created. The standard met
 Let's start by looking at the old way of doing things (still works if you want to do it). Our demo UI will be a simple single line EditText with a "Search" Button to its right. Below we'll add a ListView that we imagine would be filled in by the search.
 
 We'll start by importing in the necessary UI widgets along with ViewGroup to get some layout constants:
-```
+```ruby
 java_import "android.widget.EditText"
 java_import "android.widget.Button"
 java_import "android.widget.ListView"
@@ -12,7 +12,7 @@ java_import "android.view.ViewGroup"
 ```
 
 Then, at the time the UI elements are needed, we'll make all the Android API calls:
-```
+```ruby
 # The outer layout will fill the Activity screen
 outer_ll = LinearLayout.new($activity)
 outer_ll.orientation = LinearLayout::VERTICAL
@@ -57,12 +57,12 @@ $activity.setContentView outer_ll
 ```
 
 You have to admit that the code above is hardly fun to write. There has to be a better way...the Ruboto way. We start by importing the widgets (ViewGroup comes in for free):
-```
+```ruby
 ruboto_import_widgets :EditText, :Button, :ListView, :LinearLayout
 ```
 
 setup_content captures a block that will get evaluated (in the context of the activity) during onClick. The results of the block are sent to setContentView automatically:
-```
+```ruby
 linear_layout(:orientation => :vertical, :padding => [5,5,5,5]) do
   linear_layout(:layout => {:width= => :fill_parent, :height= => :wrap_content}) do
     edit_text(:single_line => true, :hint => "Enter search criteria", 
@@ -86,17 +86,17 @@ Better! Here's what's happening behind the scenes:
 + The method or block returns the new widget so it can be sent to setContentView, used to addView, and/or captured in a variable.
 
 Remember, you can always do it the old way if needed. In older versions of ruboto.rb you needed to do this to add a default style to a widget constructor:
-```
+```ruby
 Button.new($activity, nil, R::attr::buttonStyleSmall)
 ```
 
 Now (with ruboto.rb version 8) you can use the :default_style key:
-```
+```ruby
 button :default_style => R::attr::buttonStyleSmall
 ```
 
 ruboto.rb version 8 also introduces two other new keys: :parent and :parent_index. Use these to force the parent and/or index within the parent's views. This comes in handy if you have stack problems due to view hierarchy depth: 
-```
+```ruby
 linear_layout do
   button
 end
@@ -107,7 +107,7 @@ button :parent => ll
 ```
 
 The convenience methods (e.g., edit_text) are added to the activity, so you can use them inside a method:
-```
+```ruby
 def create_button(text)
   button :text => text, ## other default settings ##
 end
@@ -117,7 +117,7 @@ create_button "World"
 ```
 
 If you add that method to another object, you'll need to send along the context:
-```
+```ruby
 class Fred
   def create_button(context, text)
     context.button :text => text, ## other default settings ##
@@ -130,12 +130,12 @@ f.create_button context, "World"
 ```
 
 You may find a time when you want to use a widget from outside of the "android.widget" package. If so, you can import it too:
-```
+```ruby
 ruboto_import_widget :MyWidget, "org.package.name"
 ```
 
 Sometime you'll want to make additional calls to UI elements or keep a reference to them for later use. Just make sure you always return the root layout from setup_content:
-```
+```ruby
 setup_content do
   ll = linear_layout(:orientation => :vertical) do
     @button1 = button(:text => "Fred")
