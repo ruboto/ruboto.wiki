@@ -38,7 +38,7 @@ params.weight = 1.0
 # The search Button will sit to the right of the inner layout
 search_b = Button.new($activity)
 search_b.text = "Search"
-search_b.on_click_listener = proc{|view| toast("do_something")} 
+search_b.on_click_listener = proc{|view| search_et.text = "do_something"} 
 inner_ll.add_view search_b
 params = search_b.get_layout_params
 params.width = ViewGroup::LayoutParams::WRAP_CONTENT
