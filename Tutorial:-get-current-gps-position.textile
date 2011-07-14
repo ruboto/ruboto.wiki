@@ -9,7 +9,8 @@ You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial
 This tutorial has been tested with the following setups
 
 |_.Platform|_.  JDK   |_.JRuby |_.ruboto|_.Device  |_.API level|
-|  OS X    | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator |>.    7    |
+| OS X        | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator  |>.    7    |
+| Ubuntu 10.4 | 1.6.0_24 |  1.6.3 |  0.2.0 | Nexus One |>.    10   |
 
 h2. Create the app and install it
 
