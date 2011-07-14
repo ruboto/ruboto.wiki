@@ -148,7 +148,7 @@ end
 Here's a more complete script sample:
 ```
 require "ruboto.rb"
-ruboto_import_widgets :EditText, :TextView, :Button
+ruboto_import_widgets :EditText, :TextView, :Button, :LinearLayout
 
 $activity.start_ruboto_activity "$ruboto_demo" do
   setup_content do
