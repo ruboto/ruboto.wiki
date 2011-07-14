@@ -29,7 +29,7 @@ You should see the standard "What hath Matz wrought?" screen.
 h2. Add 
 
 ```
-ruboto gen subclass android.location.LocationListener --name LocationListener --method_base all
+ruboto gen interface android.location.LocationListener --name LocationListener
 ```
 
 Edit *assets/scripts/gps_activity.rb* to this:
