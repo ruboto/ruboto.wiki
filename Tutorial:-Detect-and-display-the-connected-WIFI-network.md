@@ -123,6 +123,7 @@ import 'android.app.PendingIntent'
 import 'android.content.Context'
 import 'android.view.View'
 import 'android.widget.Toast'
+import 'android.util.Log'
 
 Log.v "WifiDetector", "Woohoo!  Network event!"
 Log.v "WifiDetector", $broadcast_intent.getExtras.to_s
