@@ -5,7 +5,7 @@ ruboto-core is released as a RubyGem.
 Issues in the issue tracker should be marked with the upcoming version as "Milestone".  This will help in writing the release doc.
 
 ### Automated tests
-All the automated tests should be green.  Tests are run with `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
+All the automated tests should be green.  Tests are run with `./run_tests.sh` or `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
 
 ### Release Candidate
 To enable testing of the release, we should create a release candidate.  This can be a proper gem marked as a pre-release, or just a gem uploaded to the GitHub download area.
