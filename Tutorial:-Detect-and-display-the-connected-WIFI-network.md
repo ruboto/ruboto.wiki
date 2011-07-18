@@ -128,7 +128,7 @@ import 'android.util.Log'
 
 Log.v "WifiDetector", "Woohoo!  Network event!"
 Log.v "WifiDetector", $broadcast_intent.getExtras.to_s
-wifi_service = $broadcast_context.getSystemService(Content.Context::WIFI_SERVICE)
+wifi_service = $broadcast_context.getSystemService(Context::WIFI_SERVICE)
 ssid         = wifi_service.connection_info.getSSID
 if ssid
   Toast.makeText($broadcast_context, "Connected to #{ssid}", 5000).show
