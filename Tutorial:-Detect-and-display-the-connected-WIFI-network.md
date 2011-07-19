@@ -121,7 +121,10 @@ $activity.handle_create do |bundle|
 end
 ```
 
-* build and install the app with **jruby -S rake install** and verify that WIFI connection state is displayed correctly when you press the button.
+* build and install the app and verify that WIFI connection state is displayed correctly when you press the button.
+```
+rake install:clean:restart
+```
 
 
 # Notify of WIFI changes
