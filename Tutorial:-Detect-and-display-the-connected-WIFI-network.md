@@ -73,7 +73,7 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
  
 * build and install the app and verify that the application name, screen title, and application icons have changed.
 ```
-rake install
+rake install:clean
 ```
 
 # Display WIFI state
