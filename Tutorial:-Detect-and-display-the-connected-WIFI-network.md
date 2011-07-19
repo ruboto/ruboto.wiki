@@ -206,14 +206,14 @@ ruboto gen class Service --name WifiDetectorService
 
 * Register the service in AndroidManifest.xml. Insert the following line inside the application tag
 ```xml
-      <service android:name="org.ruboto.examples.wifidetector.WifiDetectorService" />
+      <service android:name="org.ruboto.examples.wifi_detector.WifiDetectorService" />
 ```
 
 * Change the content of **assets/scripts/wifi_detector_service.rb** to this
 ```ruby
 $service.handle_start_command do |intent, flags, startId|
   Log.i("WifiDetector", "Service command started")
-  @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
+  @receiver = $package.WifiReceiver.new
   filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
   $service.registerReceiver(@receiver, filter)
   Java::android.app.Service::START_STICKY
@@ -228,7 +228,7 @@ end
 
 * start the service by adding the following line to the end of the **handle_create** block in **assets/scripts/wifi_detector_activity.rb**
 ```ruby
-  startService(Intent.new($activity.application_context, org.ruboto.examples.wifidetector.WifiDetectorService.java_class))
+  startService(Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
 ```
 
 * Rebuild and install the application
