@@ -24,7 +24,7 @@ Platform |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | A
 * Generate the application
 
 ```
-jruby -S ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
+ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
 ```
 
   * If you are on windows, you may experience problems with the application generation.  If you have any trouble, download and unpack this **[prepared package](https://github.com/ruboto/ruboto-core/raw/master/examples/wifi_detector_base.zip)**.
@@ -37,7 +37,7 @@ sdk.dir=c:/Program Files/Android/android-sdk-windows
 * Install the apk into your emulator
 ```
 cd wifi_detector
-jruby -S rake install
+rake install
 ```
 
 You should see an application called WifiDetector in your application list on the emulator.
@@ -121,7 +121,10 @@ end
 # Notify of WIFI changes
 
 * Generate the broadcast receiver
-  > jruby -S ruboto gen class BroadcastReceiver --name WifiReceiver
+```
+jruby -S ruboto gen class BroadcastReceiver --name WifiReceiver
+```
+
 * Change the generated file assets/scripts/wifi_receiver.rb to
 
 ```ruby
@@ -183,7 +186,9 @@ end
 # Detect changes in the background
 
 * Generate a service
-> jruby -S ruboto gen class Service --name WifiDetectorService
+```
+ruboto gen class Service --name WifiDetectorService
+```
 
   This will generate the files **src/org/ruboto/examples/wifidetector/WifiDetectorService.java** and **assets/scripts/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
 
