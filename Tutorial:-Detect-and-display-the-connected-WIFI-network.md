@@ -189,6 +189,9 @@ end
 ```
 
 * Rebuild and install the application.
+```
+rake install:restart:clean
+```
 * You should now see a toast whenever your application is running and the WIFI connection state changes.
 
 
