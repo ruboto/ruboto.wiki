@@ -49,9 +49,11 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 
 * Change the name of the application
   * Edit the application name in res/values/strings.xml
-    Change "WifiDetectorActivity" to "WifiDetector".
+    Change "Wifi Detector" to "My Wifi Detector".
 ```xml
-    <string name="app_name">WifiDetector</string>
+    <string name="app_name">
+        My Wifi Detector
+    </string>
 ```
 
 * Change the title of the generated screen
