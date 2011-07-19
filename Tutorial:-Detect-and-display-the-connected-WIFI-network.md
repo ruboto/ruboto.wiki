@@ -25,6 +25,7 @@ This tutorial has been tested with the following setups
 
   * If you are on windows, you may experience problems with the application generation.  If you have any trouble, download and unpack this **[prepared package](https://github.com/ruboto/ruboto-core/raw/master/examples/wifi_detector_base.zip)**.
     Edit the file **local.properties**, and make sure the **sdk.dir** property points to your Android SDK location.
+    Make sure you use *forward* slashes.
 ```
 sdk.dir=c:/Program Files/Android/android-sdk-windows
 ```
@@ -34,10 +35,11 @@ jruby -S ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_d
 ```
 
 * Install the apk into your emulator
-  > cd wifi_detector
+```
+cd wifi_detector
+jruby -S rake install
+```
 
-  > jruby -S rake install
-  
 You should see an application called WifiDetector in your application list on the emulator.
 Try starting it.  You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
