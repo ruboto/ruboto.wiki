@@ -11,9 +11,9 @@ We want to detect and display the currently connected WIFI network.
 
 This tutorial has been tested with the following setups
 
- Platform |    JDK   |  ant  |    Ruby    | ruboto | jruby-jars | Device        | API level | Tester |
-----------|----------|-------|------------|--------|------------|:-------------:|-----------|--------|
-  OS X    | 1.6.0_26 | 1.8.1 | ruby 1.8.7 | 0.2.0  |   1.6.3    | HTC Desire HD | android-7 |[donv](https://github.com/donv)|
+Platform |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | API level | Tester |
+---------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
+ OS X    | 1.6.0_26 | 1.8.1 |ruby 1.8.7| 0.2.0  |   1.6.3    | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 
 # Setup
 
@@ -23,15 +23,15 @@ This tutorial has been tested with the following setups
 
 * Generate the application
 
+```
+jruby -S ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
+```
+
   * If you are on windows, you may experience problems with the application generation.  If you have any trouble, download and unpack this **[prepared package](https://github.com/ruboto/ruboto-core/raw/master/examples/wifi_detector_base.zip)**.
     Edit the file **local.properties**, and make sure the **sdk.dir** property points to your Android SDK location.
     Make sure you use *forward* slashes.
 ```
 sdk.dir=c:/Program Files/Android/android-sdk-windows
-```
-
-```
-jruby -S ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
 ```
 
 * Install the apk into your emulator
