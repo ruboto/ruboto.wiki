@@ -154,14 +154,14 @@ ssid         = wifi_service.connection_info.getSSID
 if ssid
   Toast.makeText($broadcast_context, "Connected to #{ssid}", 5000).show
   @notification_manager = $broadcast_context.getSystemService(Context::NOTIFICATION_SERVICE)
-  icon                  = org.ruboto.examples.wifidetector.R::drawable::icon
+  icon                  = $package.R::drawable::icon
   tickerText            = "In the right place!"
   notify_when           = java.lang.System.currentTimeMillis
   notification          = Notification.new(icon, tickerText, notify_when)
   context               = $broadcast_context
   contentTitle          = "You are in the right place!"
   contentText           = "You are connected to #{ssid}."
-  notificationIntent    = Intent.new(context, org.ruboto.examples.wifidetector.WifiDetectorActivity.java_class)
+  notificationIntent    = Intent.new(context, $package.WifiDetectorActivity.java_class)
   contentIntent         = PendingIntent.getActivity($broadcast_context, 0, notificationIntent, 0)
   notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
 
@@ -177,7 +177,7 @@ end
 
 ```ruby
   handle_resume do
-    @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
+    @receiver = $package.WifiReceiver.new
     filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
     registerReceiver(@receiver, filter)
   end
