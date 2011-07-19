@@ -176,16 +176,16 @@ end
 * Insert the following code into assets/scripts/wifi_detector_activity.rb inside the **handle_create** block, just before the last **end**.  
 
 ```ruby
-handle_resume do
-  @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
-  filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
-  registerReceiver(@receiver, filter)
-end
+  handle_resume do
+    @receiver = org.ruboto.examples.wifidetector.WifiReceiver.new
+    filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
+    registerReceiver(@receiver, filter)
+  end
 
-handle_pause do
-  unregisterReceiver(@receiver)
-  @receiver = nil
-end
+  handle_pause do
+    unregisterReceiver(@receiver)
+    @receiver = nil
+  end
 ```
 
 * Rebuild and install the application.
