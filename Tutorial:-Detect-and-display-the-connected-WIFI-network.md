@@ -91,8 +91,6 @@ require 'ruboto.rb'
 
 include Ruboto
 
-import android.content.Intent
-
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 def show_wifi_state
@@ -230,7 +228,7 @@ end
 
 * start the service by adding the following line to the end of the **handle_create** block in **assets/scripts/wifi_detector_activity.rb**
 ```ruby
-  startService(Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
+  startService(android.content.Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
 ```
 
 * Rebuild, install, and restart the application
