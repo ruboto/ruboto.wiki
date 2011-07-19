@@ -1,8 +1,13 @@
 ruboto-core is released as a RubyGem.
+
 ## Before release
 
+### Check contributions
+
+Check the GitHub Fork Queue to see if there are changes to pull from forks.
+
 ### Issues
-Issues in the issue tracker should be marked with the upcoming version as "Milestone".  This will help in writing the release doc.
+Issues in the issue tracker should be marked with the upcoming version as "Milestone".  This will help in writing the release doc.  Add a dummy issue called "Release M.m.p gem" as a placeholder to keep the milestone open until the gem is released.  All issues for the upcoming version should be closed or moved to a later version before release is performed.
 
 ### Automated tests
 All the automated tests should be green.  Tests are run with `./run_tests.sh` or `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
@@ -27,3 +32,42 @@ Release announcement should be posted on
 * ruboto mailing list
 * JRuby mailing list?
 * Ruby lang mailing list?
+
+The release announcement should include the short description of ruboto and ruboto-core, the list of features and bugfixes in this release, and how to install and use ruboto-core.
+
+```
+Subject: [ANN] ruboto-core M.m.p released!
+
+The Ruboto team is proud to announce the release of ruboto-core M.m.p.
+
+ruboto-core is a framework for writing full Android apps in Ruby. It includes support libraries and generators for creating projects, classes, tests, and more.
+
+New in this version:
+
+Features:
+
+* Support for Android 3.1 api level 12
+
+Bugfixes:
+
+You can find a complete list of issues here:
+
+https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=1
+
+Installation:
+
+To use ruboto-core, you need to install the android sdk and a ruby implementation.  Then do (possibly as root)
+
+gem install ruboto-core
+
+To create a project do
+
+ruboto gen app --package <your.package.name>
+
+If you have any problems, come see us at
+
+http://ruboto.org/
+
+Enjoy!
+
+```
