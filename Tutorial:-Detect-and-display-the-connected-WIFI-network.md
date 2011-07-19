@@ -213,6 +213,8 @@ ruboto gen class Service --name WifiDetectorService
 ```ruby
 require	'ruboto'
 
+import android.util.Log
+
 $service.handle_start_command do |intent, flags, startId|
   Log.i("WifiDetector", "Service command started")
   @receiver = $package.WifiReceiver.new
