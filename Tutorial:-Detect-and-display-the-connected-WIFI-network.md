@@ -123,7 +123,7 @@ end
 
 * build and install the app and verify that WIFI connection state is displayed correctly when you press the button.
 ```
-rake install:clean:restart
+rake install:restart:clean
 ```
 
 
