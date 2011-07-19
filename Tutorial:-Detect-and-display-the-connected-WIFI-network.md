@@ -139,13 +139,13 @@ ruboto gen class BroadcastReceiver --name WifiReceiver
 ```ruby
 HELLO_ID = 1;
 
-import 'android.app.Notification'
-import 'android.app.PendingIntent'
-import 'android.content.Intent'
-import 'android.content.Context'
-import 'android.view.View'
-import 'android.widget.Toast'
-import 'android.util.Log'
+import android.app.Notification
+import android.app.PendingIntent
+import android.content.Intent
+import android.content.Context
+import android.view.View
+import android.widget.Toast
+import android.util.Log
 
 Log.v "WifiDetector", "Woohoo!  Network event!"
 Log.v "WifiDetector", $broadcast_intent.getExtras.to_s
