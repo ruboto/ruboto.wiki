@@ -57,21 +57,24 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 ```
 
 * Change the title of the generated screen
-  * Edit the file assets/scripts/wifi_detector_activity.rb
+  * Edit the file ```assets/scripts/wifi_detector_activity.rb```
   * Change the line
-
+```Ruby
     setTitle 'This is the Title'
-
+```
     to
-
+```Ruby
     setTitle 'WIFI Detector'
-
+```
 * Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and res/drawable-ldpi .
   * ![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/icon.png
   * ![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/icon.png
   * ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
  
-* build and install the app with **jruby -S rake install** and verify that the application name, screen title, and application icons have changed.
+* build and install the app and verify that the application name, screen title, and application icons have changed.
+```
+rake install
+```
 
 # Display WIFI state
 
