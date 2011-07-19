@@ -24,7 +24,7 @@ Platform |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | A
 * Generate the application
 
 ```
-ruboto gen app --package org.ruboto.examples.wifidetector --path wifi_detector --name WifiDetector --target android-8 --min_sdk android-8 --activity WifiDetectorActivity
+ruboto gen app --package org.ruboto.examples.wifi_detector --min_sdk android-8
 ```
 
   * If you are on windows, you may experience problems with the application generation.  If you have any trouble, download and unpack this **[prepared package](https://github.com/ruboto/ruboto-core/raw/master/examples/wifi_detector_base.zip)**.
