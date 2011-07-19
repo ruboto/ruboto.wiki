@@ -211,6 +211,8 @@ ruboto gen class Service --name WifiDetectorService
 
 * Change the content of **assets/scripts/wifi_detector_service.rb** to this
 ```ruby
+require	'ruboto'
+
 $service.handle_start_command do |intent, flags, startId|
   Log.i("WifiDetector", "Service command started")
   @receiver = $package.WifiReceiver.new
