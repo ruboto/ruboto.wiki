@@ -64,7 +64,7 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 ```
     to
 ```Ruby
-    setTitle 'WIFI Detector'
+    setTitle 'My WIFI Detector'
 ```
 * Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and res/drawable-ldpi .
   * ![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/icon.png
