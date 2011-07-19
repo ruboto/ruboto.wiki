@@ -231,7 +231,10 @@ end
   startService(Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
 ```
 
-* Rebuild and install the application
+* Rebuild, install, and restart the application
+```
+rake install:restart:clean
+```
 * You should now see a toast whenever the WIFI connection state changes, regardless of if your application is showing.
 
 # TODO
