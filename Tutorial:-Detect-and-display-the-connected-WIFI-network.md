@@ -94,7 +94,7 @@ include Ruboto
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 def show_wifi_state
-  wifi_service = $activity.getSystemService(Java::android.content.Context::WIFI_SERVICE)
+  wifi_service = $activity.getSystemService(android.content.Context::WIFI_SERVICE)
   ssid = wifi_service.connection_info.getSSID
   if ssid
     toast "Connected to #{ssid}"
@@ -178,7 +178,7 @@ end
 ```ruby
   handle_resume do
     @receiver = $package.WifiReceiver.new
-    filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
+    filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
     registerReceiver(@receiver, filter)
   end
 
@@ -214,9 +214,9 @@ ruboto gen class Service --name WifiDetectorService
 $service.handle_start_command do |intent, flags, startId|
   Log.i("WifiDetector", "Service command started")
   @receiver = $package.WifiReceiver.new
-  filter = Java::android.content.IntentFilter.new(Java::android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
+  filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
   $service.registerReceiver(@receiver, filter)
-  Java::android.app.Service::START_STICKY
+  android.app.Service::START_STICKY
 end
 
 $service.handle_destroy do
