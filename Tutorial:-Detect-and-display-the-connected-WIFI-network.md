@@ -91,7 +91,7 @@ require 'ruboto.rb'
 
 include Ruboto
 
-ruboto_import_widgets :TextView, :LinearLayout, :Button
+ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 def show_wifi_state
   wifi_service = $activity.getSystemService(Java::android.content.Context::WIFI_SERVICE)
