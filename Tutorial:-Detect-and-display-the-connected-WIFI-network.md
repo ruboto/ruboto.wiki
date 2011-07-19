@@ -91,6 +91,8 @@ require 'ruboto.rb'
 
 include Ruboto
 
+import android.content.Intent
+
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 def show_wifi_state
