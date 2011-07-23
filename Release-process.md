@@ -1,4 +1,4 @@
-ruboto-core is released as a RubyGem.
+ruboto-core is released as a RubyGem.  We plan to release minor level versions when JRuby or Android have minor a release, or we have a new killer feature, and patch level versions whenever JRuby or Android have a patch level release or we have important bug fixes.
 
 ## Before release
 
