@@ -3,6 +3,7 @@
 Take a look at the [[list of pages|_pages]]
 
 ## Using ruboto-core
+* [[ruboto-core 0.2.0 release doc]]
 * [[FAQ]]
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [[Tutorial: Getting started with Ruboto]]
