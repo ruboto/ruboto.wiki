@@ -9,6 +9,9 @@ Check the GitHub Fork Queue to see if there are changes to pull from forks.
 ### Issues
 Issues in the issue tracker should be marked with the upcoming version as "Milestone".  This will help in writing the release doc.  Add a dummy issue called "Release M.m.p gem" as a placeholder to keep the milestone open until the gem is released.  All issues for the upcoming version should be closed or moved to a later version before release is performed.
 
+### TODO/FIXME markers
+All TODO/FIXME should be reviewed and either removed, fixed, or postponed.
+
 ### Automated tests
 All the automated tests should be green.  Tests are run with `./run_tests.sh` or `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
 
