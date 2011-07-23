@@ -135,7 +135,7 @@ Add the following lines to you *AndroidManifest.xml* file, just after the *uses_
 ```
 
 
-h2. Try the web server
+h2. Activate the web server
 
 Edit *assets/scripts/spycam_activity.rb* to this:
 
@@ -174,22 +174,6 @@ $activity.handle_create do |bundle|
 
 end
 ```
-
-Redeploy the application with new scripts
-
-```
-rake install:restart:clean
-```
-
-The app should restart and show two lines of information:
-
-```
-Server: WEBrick started on http://xxx.xxx.xxx.xxx:4567/
-Picture: 
-```
-
-
-Point a web browser to the given URL.  You should get a web page with an error message.
 
 h2. Take a picture
 
@@ -247,12 +231,19 @@ class CameraHelper
 end
 ```
 
-Redeploy and refresh your web browser.
+Redeploy the application with new scripts
 
 ```
-rake update_scripts:restart
+rake install:restart:clean
 ```
 
-You should now see a picture taken by the camera.
+The app should restart and show two lines of information:
+
+```
+Server: WEBrick started on http://xxx.xxx.xxx.xxx:4567/
+Picture: 
+```
+
+Point a web browser to the given URL.  You should get a web page with a picture from the camera.  Click the camera to update the picture.
 
 Enjoy!
