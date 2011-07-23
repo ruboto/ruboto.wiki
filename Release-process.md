@@ -45,6 +45,7 @@ The Ruboto team is proud to announce the release of ruboto-core M.m.p.
 
 ruboto-core is a framework for writing full Android apps in Ruby. It includes support libraries and generators for creating projects, classes, tests, and more.
 
+---- INSERT RELEASE DOC BELOW HERE ----
 New in this version:
 
 Features:
@@ -57,6 +58,8 @@ You can find a complete list of issues here:
 
 https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=1
 
+---- INSERT RELEASE DOC ABOVE HERE ----
+
 Installation:
 
 To use ruboto-core, you need to install the android sdk and a ruby implementation.  Then do (possibly as root)
@@ -67,7 +70,7 @@ To create a project do
 
 ruboto gen app --package <your.package.name>
 
-If you have any problems, come see us at
+If you have any problems or questions, come see us at
 
 http://ruboto.org/
 
