@@ -5,6 +5,7 @@
 
 ## Using ruboto-core
 * [[FAQ]]
+* [API Docs](http://rubydoc.info/gems/ruboto-core/)
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
