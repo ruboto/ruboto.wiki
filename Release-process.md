@@ -35,6 +35,7 @@ Release announcement should be posted on
 * ruboto mailing list
 * JRuby mailing list?
 * Ruby lang mailing list?
+* http://www.reddit.com/r/ruby/
 
 The release announcement should include the short description of ruboto and ruboto-core, the list of features and bugfixes in this release, and how to install and use ruboto-core.
 
