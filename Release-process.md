@@ -18,6 +18,8 @@ All the automated tests should be green.  Tests are run with `./run_tests.sh` or
 ### Release Candidate
 To enable testing of the release, we should create a release candidate.  This is a proper gem marked as a pre-release with version M.m.p.rc.x where x starts at 1.
 
+Example: 0.3.0.rc.1
+
 ### Tutorials
 All the tutorials should be tested with the release candidate before final release.  At the top of each tutorial, the tester should make a note of the version with which the tutorial has been tested.
 
