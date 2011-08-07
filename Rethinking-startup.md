@@ -47,7 +47,7 @@ start_ruboto_activity and handle_create.
 
 
 
-# Part 2
+# Ideas
 
 A solution is easiest for generated subclasses of Ruboto classes 
 (mainly RubotoActivity). They can load their own class code on the 
