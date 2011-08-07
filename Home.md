@@ -23,4 +23,5 @@
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
 * [[Release Process]]
+* [[Rethinking startup]]
 * [[Adding stack helper methods]]
