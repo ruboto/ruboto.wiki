@@ -44,3 +44,58 @@ to have other handle methods called inside of a handle_create block
 (but accurate in that handle_create is called from onCreate). 
 * We have a mixture of code samples/examples/tutorials using both 
 start_ruboto_activity and handle_create. 
+
+
+
+# Part 2
+
+A solution is easiest for generated subclasses of Ruboto classes 
+(mainly RubotoActivity). They can load their own class code on the 
+ruby side. All that is needed is an additional call to set up the 
+callbacks. I can't think of an easy way to get the unique list of 
+methods defined in the subclass (since all callbacks are already 
+defined in the superclass), but if we can't determine it 
+automatically, then it can just be specified in the code. 
+
+```ruby
+class RubotoActivity 
+  def ruboto_callback_methods 
+    (singleton_methods - ["on_create"]).select{|i| i =~ /^on_/} 
+  end 
+  def setup_ruboto_callbacks 
+    ruboto_callback_methods.each do |i| 
+      # TODO: Confirm existance of constant and method 
+      const = i.sub(/^on_/, "CB_").upcase 
+      setCallbackProc(self.class.const_get(const), method(i)) 
+    end 
+  end 
+end 
+```
+```ruby
+class MyGeneratedActivity 
+  def ruboto_callback_methods 
+    ["on_create_options_menu"] 
+  end 
+  def on_create_options_menu(menu) 
+    puts "menu pressed" 
+  end 
+end 
+```
+We might want to modify script loading for generated subclasses to 
+perform a require on the script file instead of evaluating it each 
+time. 
+For script generated instances of RubotoActivity, we can use a similar 
+method to the current start_ruboto_activity, but remove the handle_* 
+code and directly define the on_* methods. 
+
+## Using the RubotoActivity defined above 
+```ruby
+$activity.start_ruboto_activity("$ruboto_test_1") do 
+  def on_create_options_menu(menu) 
+    puts "menu pressed" 
+  end 
+end 
+```
+Again, all that is needed is a call to setup_ruboto_callbacks, but 
+that should be easy to do from the Java instance. singleton_methods 
+gives easy access to the locally defined methods in this case.
