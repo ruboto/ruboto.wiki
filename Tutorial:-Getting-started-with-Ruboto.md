@@ -14,17 +14,22 @@ Ubuntu 11.04|1.6.0_22| 1.6.2 |  0.1.0 | 1.8.1 | emulator | android-7 |
 
 ## Clean Environment Setup (Ubuntu)
 
-* This is a basic environment from a clean build of Ubuntu (tested on 10.04 LTS and 11.04). First install Java and Ant:
+This is a basic environment from a clean build of Ubuntu (tested on 10.04 LTS and 11.04). 
+
+* First install Java and Ant:
+
 ```
 sudo apt-get -y install default-jdk ant
 ```
 
 * Then install Ruby, Rubygems, and Rake:
+
 ```
 sudo apt-get -y install default-jdk ant ruby rubygems rake
 ```
 
 * Determine the current Android SDK revision and install location, then install Android:
+
 ```
 ANDROID_REVISION=12
 ANDROID_LOCATION=/usr/local/lib
@@ -38,6 +43,7 @@ sudo $ANDROID_LOCATION/android-sdk-linux_x86/tools/android update sdk -u -t plat
 ```
 
 * Finally, add binary locations to PATH for Android and Rubygems:
+
 ```
 cd ~
 echo -e "\n##############################################\n#\n# PATH Additions\n#\n\n"  >> .bashrc
