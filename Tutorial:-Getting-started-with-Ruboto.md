@@ -25,7 +25,7 @@ sudo apt-get -y install default-jdk ant
 * Then install Ruby, Rubygems, and Rake:
 
 ```
-sudo apt-get -y install default-jdk ant ruby rubygems rake
+sudo apt-get -y install ruby rubygems rake
 ```
 
 * Determine the current Android SDK revision and install location, then install Android:
