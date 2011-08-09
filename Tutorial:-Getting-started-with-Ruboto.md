@@ -14,7 +14,7 @@ Ubuntu 11.04|1.6.0_22| 1.6.2 |  0.1.0 | 1.8.1 | emulator | android-7 |
 
 ## Clean Environment Setup (Ubuntu)
 
-This is a basic environment from a clean build of Ubuntu (tested on 10.04 LTS and 11.04). 
+This is a basic environment set up from a clean build of Ubuntu (tested on 10.04 LTS and 11.04). 
 
 * First install Java and Ant:
 
@@ -55,17 +55,17 @@ source .bashrc
 
 ## Environment Check
 
-* If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].  Try running
+* If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].  See what version you have installed:
+
 ```
 javac -version
 ```
-to see what version you have installed.
 
-* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed.  Run
+* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed.  See what version you have installed:
+
 ```
 ant -version
 ```
-to see what version you have installed.
 
 * Install [jruby](http://jruby.org/) if you don't already have it. JRuby has a [very easy install process](http://jruby.org/#2), or you can use [rvm](http://rvm.beginrescueend.com/) to install it.  Try running
 ```
@@ -75,6 +75,7 @@ to display your JRuby version.
 
 * Install [the Android SDK](http://developer.android.com/sdk/index.html), including SDK platforms (Android versions) that you want your app to run on.
 * In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 5 tells you how to optionally add the sdk's `tools/` and `platform-tools/` directory to your `$PATH`. Do that.  Make sure you have the *android*, *adb*, and *dx* commands on your path:
+
 ```
 android list
 adb devices
@@ -83,20 +84,22 @@ dx --version
 
 * Edit ```<Android SDK HOME>/platform-tools/dx```
   Increase the heap size to allow big jars:
+
 ```
 defaultMx="-Xmx2G"
 ```
 
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
+
 ```
 android -s create avd -f -n Android_2.1 -t android-7 --sdcard 64M
 ```
 
-* Start your emulator unless you want to develop using your actual device.
+* Start your emulator unless you want to develop using your actual device. (The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
+
 ```
 emulator -avd Android_2.1
 ```
-(The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
 ## Install ruboto-core and jruby-jars
 
