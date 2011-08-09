@@ -12,7 +12,38 @@ WinXP SP3 | 1.6.0_24 | 1.6.1 |  0.1.1 | 1.8.2 | emulator | android-7 |
 Ubuntu 10.10|1.6.0_24| 1.6.0 |  0.1.0 | 1.8.0 | emulator | android-7 |
 Ubuntu 11.04|1.6.0_22| 1.6.2 |  0.1.0 | 1.8.1 | emulator | android-7 |
 
-## Pre-Install
+## Clean Environment Setup (Ubuntu)
+
+* This is a basic environment from a clean build of Ubuntu (tested on 10.04 LTS and 11.04):
+```
+# Install Java and Ant
+sudo apt-get -y install default-jdk ant
+
+# Install Ruby, Rubygems, and Rake
+sudo apt-get -y install default-jdk ant ruby rubygems rake
+
+# Determine the current Android SDK revision and install location
+ANDROID_REVISION=12
+ANDROID_LOCATION=/usr/local/lib
+
+# Install Android
+cd $ANDROID_LOCATION 
+sudo wget http://dl.google.com/android/android-sdk_$ANDROID_REVISION-linux_x86.tgz
+sudo tar -xzvf android-sdk_$ANDROID_REVISION-linux_x86.tgz
+sudo rm android-sdk_$ANDROID_REVISION-linux_x86.tgz
+sudo $ANDROID_LOCATION/android-sdk-linux_x86/tools/android update sdk -u -t platform-tool
+sudo $ANDROID_LOCATION/android-sdk-linux_x86/tools/android update sdk -u -t platform
+
+# Add binary locations to PATH for Android and Rubygems
+cd ~
+echo -e "\n##############################################\n#\n# PATH Additions\n#\n\n"  >> .bashrc
+echo "ANDROID_HOME=$ANDROID_LOCATION/android-sdk-linux_x86" >> .bashrc
+echo "RUBY_GEM_HOME=/var/lib/gems/1.8" >> .bashrc
+echo -e "PATH=$""PATH:$""ANDROID_HOME/tools:$""ANDROID_HOME/platform-tools:$""RUBY_GEM_HOME/bin\n" >> .bashrc
+source .bashrc
+```
+
+## Environment Check
 
 * If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].  Try running
 ```
@@ -57,13 +88,13 @@ emulator -avd Android_2.1
 ```
 (The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
-## Install
+## Install ruboto-core and jruby-jars
 
-    gem install ruboto-core
+    gem install ruboto-core jruby-jars
 
 Or if you want to install it with JRuby
 
-    jruby -S gem install ruboto-core
+    jruby -S gem install ruboto-core jruby-jars
 
 ## First app
 
