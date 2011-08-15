@@ -1,6 +1,7 @@
 This is an example of how to use Intents with a ruboto application.  We will use an Intent to drive the Android's camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
 
 This tutorial assumes you have a new ruboto project generated called example.
+
 ```
 ruboto gen app --name=example --target=android-8 --path=example --package=org.myname.example --activity=Example --min_sdk=android-8
 ```
@@ -8,6 +9,7 @@ ruboto gen app --name=example --target=android-8 --path=example --package=org.my
 Our main activity will be called Example.
 
 example.rb
+
 ```ruby
 require 'ruboto.rb'
 ruboto_import_widgets :TextView, :LinearLayout, :Button
@@ -52,12 +54,14 @@ end
 We have setup this main activity to call two other activities.  One is the Android provided MediaStore::ACTION_IMAGE_CAPTURE.  The second is our generated EDITPIC activity.
 
 Now we will generate the code needed for our Edit Activity code.  We need a GraphicsView, and the Edit activity itself.
+
 ```
 ruboto gen subclass android.view.View --name GraphicsView --method_base on
 ruboto gen class Activity --name Edit
 ```
 
 Now put some code in edit.rb
+
 ```ruby
 require 'ruboto.rb'
 ruboto_import_widgets :TextView, :LinearLayout, :Button
@@ -93,6 +97,7 @@ end
 ```
 
 Final Step.  Modify your AndroidManifest.xml file to add your EDITPIC activity.  In the <application> section:
+
 ```xml
         <activity android:name='Edit' android:label='Edit'>
           <intent-filter>
@@ -103,6 +108,7 @@ Final Step.  Modify your AndroidManifest.xml file to add your EDITPIC activity. 
 ```
 
 That's all!  Install the application and try it out.  
+
 ```
 ant install
 ```
