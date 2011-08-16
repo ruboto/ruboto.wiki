@@ -6,6 +6,7 @@ Features:
 * Configuration file ruboto.yml to support excluding Ruby stdlib parts to reduce app size
 * Allow setting a name on a stack-expanded block or thread
 * Added link to the generated API docs.
+* Increase max heap size for Android 3 devices
 
 Bugfixes:
 
