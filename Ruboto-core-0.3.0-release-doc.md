@@ -11,6 +11,7 @@ Features:
 Bugfixes:
 
 * Application generation fails on windows
+* The ruboto command should return an error code when argument validation fails
 
 You can find a complete list of issues here:
 
