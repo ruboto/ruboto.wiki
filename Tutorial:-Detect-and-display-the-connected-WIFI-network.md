@@ -79,7 +79,7 @@ Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and r
  
 ### Activate script updates
 
-Add the following permission to AndroidManifest.xml just below the **uses-sdk** tag.
+Add the following permission to **AndroidManifest.xml** just below the **uses-sdk** tag.
 
 ```xml
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -93,7 +93,7 @@ rake install:clean
 
 # Display WIFI state
 
-Add the following permissions to AndroidManifest.xml just below the **uses-sdk** tag.
+Add the following permissions to **AndroidManifest.xml** just below the **uses-sdk** tag.
 
 ```xml
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
