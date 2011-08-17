@@ -80,7 +80,7 @@ Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and r
 Build and install the app and verify that the application name, screen title, and application icons have changed.
 
 ```
-rake install:clean
+rake update_scripts
 ```
 
 # Display WIFI state
@@ -133,7 +133,7 @@ end
 Build and install the app and verify that WIFI connection state is displayed correctly when you press the button.
 
 ```
-rake install:restart:clean
+rake update_scripts:restart
 ```
 
 
@@ -202,7 +202,7 @@ Insert the following code into assets/scripts/wifi_detector_activity.rb inside t
 Rebuild and install the application.
 
 ```
-rake install:restart:clean
+rake update_scripts:restart
 ```
 
 You should now see a toast whenever your application is running and the WIFI connection state changes.
@@ -249,7 +249,7 @@ Start the service by adding the following line to the end of the **handle_create
 Rebuild, install, and restart the application
 
 ```
-rake install:restart:clean
+rake update_scripts:restart
 ```
 
 You should now see a toast whenever the WIFI connection state changes, regardless of if your application is showing.
