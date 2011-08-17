@@ -88,7 +88,7 @@ Add the following permission to AndroidManifest.xml just below the **uses-sdk** 
 Build and install the app and verify that the application name, screen title, and application icons have changed.
 
 ```
-rake install:restart:clean
+rake install:clean
 ```
 
 # Display WIFI state
