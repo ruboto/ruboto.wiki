@@ -88,9 +88,9 @@ rake install:clean
 Add the following permissions to AndroidManifest.xml just below the **uses-sdk** tag.
 
 ```xml
-  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 ```
 
 Edit the file assets/scripts/wifi_detector_activity.rb
