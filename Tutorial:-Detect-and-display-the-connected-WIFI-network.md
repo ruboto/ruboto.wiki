@@ -77,6 +77,14 @@ Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and r
   
 ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
  
+### Activate script updates
+
+Add the following permission to AndroidManifest.xml just below the **uses-sdk** tag.
+
+```xml
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+```
+
 Build and install the app and verify that the application name, screen title, and application icons have changed.
 
 ```
