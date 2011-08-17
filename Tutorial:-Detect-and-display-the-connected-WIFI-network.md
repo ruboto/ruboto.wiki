@@ -37,6 +37,7 @@ rake install
 You should see an application called "Wifi Detector" in your application list on the device.
 Try starting it.  You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
+!https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 # Do some small changes
 
