@@ -71,11 +71,11 @@ to
 
 Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and res/drawable-ldpi .
   
-![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon2.png) => res/drawable-hdpi/icon2.png
+![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon2.png) => res/drawable-hdpi/icon.png
   
-![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon2.png) => res/drawable-mdpi/icon2.png
+![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon2.png) => res/drawable-mdpi/icon.png
   
-![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon2.png) => res/drawable-ldpi/icon2.png
+![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon2.png) => res/drawable-ldpi/icon.png
  
 Build and install the app and verify that the application name, screen title, and application icons have changed.
 
