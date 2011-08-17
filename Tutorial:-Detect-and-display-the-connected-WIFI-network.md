@@ -23,23 +23,16 @@ OS X 10.7| 1.6.0_26 | 1.8.2 |MRI 1.8.7 | 0.2.0  |   1.6.3    | HTC Desire HD | a
 
 * Generate the application
 
-```
-ruboto gen app --package org.ruboto.examples.wifi_detector --min_sdk android-8
-```
-
-  If you are on windows, you may experience problems with the application generation.  If you have any trouble, download and unpack this **[prepared package](https://github.com/ruboto/ruboto-core/raw/master/examples/wifi_detector_base.zip)**.
-  Edit the file **local.properties**, and make sure the **sdk.dir** property points to your Android SDK location.
-  Make sure you use *forward* slashes.
-```
-sdk.dir=c:/Program Files/Android/android-sdk-windows
-```
-
+    ```
+    ruboto gen app --package org.ruboto.examples.wifi_detector --target android-8
+    ```
 
 * Install the apk into your device
-```
-cd wifi_detector
-rake install
-```
+
+    ```
+    cd wifi_detector
+    rake install
+    ```
 
 You should see an application called "Wifi Detector" in your application list on the device.
 Try starting it.  You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
@@ -50,42 +43,52 @@ Try starting it.  You should eventually get "What hath Matz wrought?" and a butt
 * Change the name of the application
   * Edit the application name in res/values/strings.xml
     Change "Wifi Detector" to "My Wifi Detector".
-```xml
+
+        ```xml
     <string name="app_name">
-        My Wifi Detector
+            My Wifi Detector
     </string>
 ```
 
 * Change the title of the generated screen
   * Edit the file ```assets/scripts/wifi_detector_activity.rb```
   * Change the line
-```Ruby
+
+        ```Ruby
     setTitle 'This is the Title'
 ```
     to
-```Ruby
+
+        ```Ruby
     setTitle 'My WIFI Detector'
 ```
+
 * Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and res/drawable-ldpi .
-  * ![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon2.png) => res/drawable-hdpi/icon2.png
-  * ![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon2.png) => res/drawable-mdpi/icon2.png
-  * ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon2.png) => res/drawable-ldpi/icon2.png
+  
+    ![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon2.png) => res/drawable-hdpi/icon2.png
+  
+    ![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon2.png) => res/drawable-mdpi/icon2.png
+  
+    ![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon2.png) => res/drawable-ldpi/icon2.png
  
 * build and install the app and verify that the application name, screen title, and application icons have changed.
-```
-rake install:clean
-```
+
+    ```
+    rake install:clean
+    ```
 
 # Display WIFI state
 
 * Add the following permissions to AndroidManifest.xml just below the **uses-sdk** tag.
-```xml
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-```
+
+    ```xml
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    ```
 
 * Edit the file assets/scripts/wifi_detector_activity.rb
+
 ```ruby
 require 'ruboto.rb'
 
@@ -122,7 +125,8 @@ end
 ```
 
 * build and install the app and verify that WIFI connection state is displayed correctly when you press the button.
-```
+
+    ```
 rake install:restart:clean
 ```
 
@@ -130,7 +134,8 @@ rake install:restart:clean
 # Notify of WIFI changes
 
 * Generate the broadcast receiver
-```
+
+    ```
 ruboto gen class BroadcastReceiver --name WifiReceiver
 ```
 
@@ -175,7 +180,7 @@ end
 
 * Insert the following code into assets/scripts/wifi_detector_activity.rb inside the **handle_create** block, just before the last **end**.  
 
-```ruby
+    ```ruby
   handle_resume do
     @receiver = $package.WifiReceiver.new
     filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
@@ -189,22 +194,26 @@ end
 ```
 
 * Rebuild and install the application.
-```
+
+    ```
 rake install:restart:clean
 ```
+
 * You should now see a toast whenever your application is running and the WIFI connection state changes.
 
 
 # Detect changes in the background
 
 * Generate a service
-```
+
+    ```
 ruboto gen class Service --name WifiDetectorService
 ```
 
   This will generate the files **src/org/ruboto/examples/wifidetector/WifiDetectorService.java** and **assets/scripts/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
 
 * Change the content of **assets/scripts/wifi_detector_service.rb** to this
+
 ```ruby
 require	'ruboto'
 
@@ -226,14 +235,17 @@ end
 ```
 
 * start the service by adding the following line to the end of the **handle_create** block in **assets/scripts/wifi_detector_activity.rb**
-```ruby
+
+    ```ruby
   startService(android.content.Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
 ```
 
 * Rebuild, install, and restart the application
-```
+
+    ```
 rake install:restart:clean
 ```
+
 * You should now see a toast whenever the WIFI connection state changes, regardless of if your application is showing.
 
 # TODO
