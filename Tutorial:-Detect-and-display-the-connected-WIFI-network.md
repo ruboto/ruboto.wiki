@@ -101,7 +101,7 @@ Add the following permissions to **AndroidManifest.xml** just below the **uses-s
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 ```
 
-Edit the file assets/scripts/wifi_detector_activity.rb
+Edit the file **assets/scripts/wifi_detector_activity.rb**
 
 ```ruby
 require 'ruboto.rb'
