@@ -101,7 +101,7 @@ Add the following permissions to **AndroidManifest.xml** just below the **uses-s
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 ```
 
-Edit the file **assets/scripts/wifi_detector_activity.rb**
+Edit the file **assets/scripts/wifi_detector_activity.rb** to
 
 ```ruby
 require 'ruboto.rb'
@@ -153,7 +153,7 @@ Generate the broadcast receiver
 ruboto gen class BroadcastReceiver --name WifiReceiver
 ```
 
-Change the generated file assets/scripts/wifi_receiver.rb to
+Change the generated file **assets/scripts/wifi_receiver.rb** to
 
 ```ruby
 HELLO_ID = 1;
@@ -192,7 +192,7 @@ else
 end
 ```
 
-Insert the following code into assets/scripts/wifi_detector_activity.rb inside the **handle_create** block, just before the last **end**.  
+Insert the following code into **assets/scripts/wifi_detector_activity.rb** inside the **handle_create** block, just before the last **end**.  
 
 ```ruby
   handle_resume do
