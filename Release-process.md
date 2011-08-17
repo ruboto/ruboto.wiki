@@ -65,7 +65,7 @@ https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=1
 
 Installation:
 
-To use ruboto-core, you need to install a JDK, the android SDK, Apache ANT, and a ruby implementation.  Then do (possibly as root)
+To use ruboto-core, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
 
 gem install ruboto-core
 
