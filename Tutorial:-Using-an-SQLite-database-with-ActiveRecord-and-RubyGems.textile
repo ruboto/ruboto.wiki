@@ -5,8 +5,7 @@ We want to access an SQLite database using ActiveRecord.
 h2. Prerequisites
 
 * You should have completed the [[Tutorial: Getting started with Ruboto]].
-* You need Java and JRuby installed
-* Internet access
+* Internet access to download gems.
 
 This tutorial has been tested with the following setups:
 
