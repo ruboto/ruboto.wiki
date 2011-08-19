@@ -58,7 +58,7 @@ Generate a gemfile
 bundle init
 ```
 
-Edit the Gemfile to this
+Rename **Gemfile** to **Gemfile.apk** and edit it to this
 
 ```
 source "http://rubygems.org"
