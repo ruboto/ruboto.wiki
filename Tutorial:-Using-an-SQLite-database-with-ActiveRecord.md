@@ -62,6 +62,7 @@ source "http://rubygems.org"
 
 gem 'activerecord'
 gem 'activerecord-jdbc-adapter'
+gem 'activerecord-jdbcsqlite3-adapter'
 gem 'sqldroid'
 ```
 
