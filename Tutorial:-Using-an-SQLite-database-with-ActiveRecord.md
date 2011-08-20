@@ -5,13 +5,14 @@ We want to access an SQLite database using ActiveRecord.
 ## Prerequisites
 
 * You should have completed the [[Tutorial: Getting started with Ruboto]].
+* Have an emulator running or a device with USB debugging connected.
 * Internet access to download gems.
 
 This tutorial has been tested with the following setups:
 
-ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
-------|----------|--------------|--------|-----------------|--------|
-0.3.3 |   1.6.3  |    3.0.10    |  1.1.3 | Acer Iconia 500 |[donv](https://github.com/donv)|
+ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Android| Tester |
+------|----------|--------------|--------|-----------------|--------|--------|
+0.3.3 |   1.6.3  |    3.0.10    |  1.1.3 | Acer Iconia 500 |   3.1  |[donv](https://github.com/donv)|
 
 
 ## Create your project
@@ -19,22 +20,6 @@ ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
 ```
 ruboto gen app --package org.ruboto.example.sqlite_ar
 cd sqlite_ar
-```
-
-## Setup emulator
-
-Skip this if you already have an emulator running or a device connected.
-
-Create an emulator image called "Android_3.0".
-
-```
-android -s create avd -f -n Android_3.0 -t android-11
-```
-
-Now start your emulator with
-
-```
-rake emulator
 ```
 
 ## Enable script updates
