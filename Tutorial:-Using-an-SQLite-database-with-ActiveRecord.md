@@ -9,12 +9,9 @@ We want to access an SQLite database using ActiveRecord.
 
 This tutorial has been tested with the following setups:
 
-ruboto|jruby-jars| ActiveRecord | Device              | Tester |
-------|----------|--------------|---------------------|--------|
-0.0.4 |   1.6.0  |     3.0.5    |emulator api-level 11|[donv](https://github.com/donv)|
-0.0.4 |   1.6.0  |    2.3.11    |emulator api-level 11|
-0.0.4 |   1.6.0  |    2.3.11    |Motorola XOOM        |
-
+ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
+------|----------|--------------|--------------------------|--------|
+0.3.3 |   1.6.3  |     3.0.8    |  1.1.1 | Acer Iconia 500 |[donv](https://github.com/donv)|
 
 
 ## Create your project
