@@ -11,7 +11,7 @@ This tutorial has been tested with the following setups:
 
 ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
 ------|----------|--------------|--------|-----------------|--------|
-0.3.3 |   1.6.3  |     3.0.8    |  1.1.1 | Acer Iconia 500 |[donv](https://github.com/donv)|
+0.3.3 |   1.6.3  |    3.0.10    |  1.1.3 | Acer Iconia 500 |[donv](https://github.com/donv)|
 
 
 ## Create your project
