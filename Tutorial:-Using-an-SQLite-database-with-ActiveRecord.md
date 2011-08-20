@@ -10,7 +10,7 @@ We want to access an SQLite database using ActiveRecord.
 This tutorial has been tested with the following setups:
 
 ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
-------|----------|--------------|--------------------------|--------|
+------|----------|--------------|--------|-----------------|--------|
 0.3.3 |   1.6.3  |     3.0.8    |  1.1.1 | Acer Iconia 500 |[donv](https://github.com/donv)|
 
 
@@ -85,7 +85,7 @@ DATA_DIR = "#{PROJECT_DIR}/data"
 
 FileUtils.mkdir_p(DATA_DIR)
 
-with_large_stack{require 'active_support'}
+with_large_stack(:name => 'load active support'){require 'active_support'}
 with_large_stack{require 'active_support/dependencies'}
 $: << SRC_DIR
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
@@ -216,7 +216,7 @@ Do a full build and install the application:
 rake update_scripts:restart
 ```
 
-This will take many minutes.
+This will take a while.
 
 
 
@@ -260,3 +260,11 @@ $activity.handle_create do |bundle|
   end
 end
 ```
+
+Update the scripts and restart the application:
+
+```
+rake update_scripts:restart
+```
+
+You should now see a list of people on your screen.
