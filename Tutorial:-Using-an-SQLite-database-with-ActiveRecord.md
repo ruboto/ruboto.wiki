@@ -17,7 +17,7 @@ ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
 ## Create your project
 
 ```
-ruboto gen app --package org.ruboto.example.sqlite_ar --target android-11
+ruboto gen app --package org.ruboto.example.sqlite_ar
 cd sqlite_ar
 ```
 
