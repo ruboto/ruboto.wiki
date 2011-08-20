@@ -17,7 +17,7 @@ ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Tester |
 ## Create your project
 
 ```
-ruboto gen app --package org.ruboto.example.sqlite_ar
+ruboto gen app --package org.ruboto.example.sqlite_ar --target android-11
 cd sqlite_ar
 ```
 
@@ -62,7 +62,6 @@ source "http://rubygems.org"
 
 gem 'activerecord'
 gem 'activerecord-jdbc-adapter'
-gem 'activerecord-jdbcsqlite3-adapter'
 gem 'sqldroid'
 ```
 
