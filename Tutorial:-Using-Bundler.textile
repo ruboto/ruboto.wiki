@@ -39,9 +39,11 @@ h2. Generate the bundler environment
 bundle init
 ```
 
+Rename **Gemfile** to **Gemfile.apk**.
+
 h2. Add the json gem to your environment
 
-Edit *Gemfile* to this:
+Edit *Gemfile.apk* to this:
 
 ```ruby
 source "http://rubygems.org"
