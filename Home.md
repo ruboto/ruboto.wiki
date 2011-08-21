@@ -1,5 +1,6 @@
 # Welcome to the ruboto-core wiki!
 
+* [[ruboto-core 0.3.3 release doc]]
 * [[ruboto-core 0.3.0 release doc]]
 * [[ruboto-core 0.2.0 release doc]]
 * Take a look at the [[list of pages|_pages]]
