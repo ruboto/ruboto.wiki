@@ -1,4 +1,8 @@
-Register as an Android developer at http://market.android.com/publish
+## Register as an Android developer
+
+http://market.android.com/publish
+
+## Get informed
 
 Read and follow
 
@@ -19,7 +23,7 @@ key.store=/home/uwe/android_market.keystore
 key.alias=android_market
 ```
 
-## Release
+## Make the release package
 
 ```
 rake release
