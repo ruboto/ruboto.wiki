@@ -20,6 +20,7 @@
 * [[Source Code hacking]]
 * [[Tutorial: Using Bundler]]
 * [[Tutorial: Making a Spycam]] - *NEW!*
+* [[Publishing to the Market]] - *NEW!*
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
