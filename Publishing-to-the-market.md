@@ -4,6 +4,7 @@ Read and follow
 
 * http://developer.android.com/guide/publishing/preparing.html
 * http://developer.android.com/guide/publishing/app-signing.html
+* http://developer.android.com/guide/publishing/publishing.html
 
 ## Generate a signing key
 
