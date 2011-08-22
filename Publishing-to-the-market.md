@@ -19,6 +19,8 @@ key.store=/home/uwe/android_market.keystore
 key.alias=android_market
 ```
 
+## Release
+
 ```
 rake release
 ```
