@@ -8,7 +8,6 @@
 ## Using ruboto-core
 * [[FAQ]]
 * [API Docs](http://rubydoc.info/gems/ruboto-core/)
-* [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
 * [[Tutorial: Multiple Activity Switching]]
@@ -21,6 +20,9 @@
 * [[Tutorial: Using Bundler]]
 * [[Tutorial: Making a Spycam]] - *NEW!*
 * [[Publishing to the Market]] - *NEW!*
+
+## Articles and Demos
+* [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
