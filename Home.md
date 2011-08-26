@@ -7,7 +7,6 @@
 
 ## Using ruboto-core
 * [[FAQ]]
-* [API Docs](http://rubydoc.info/gems/ruboto-core/)
 * [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
 * [[Tutorial: Multiple Activity Switching]]
@@ -16,12 +15,13 @@
 * [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]]
 * [[Troubleshooting|troubleshooting]]
-* [[Source Code hacking]]
 * [[Tutorial: Using Bundler]]
 * [[Tutorial: Making a Spycam]] - *NEW!*
 * [[Publishing to the Market]] - *NEW!*
+* [API Docs (auto-generated internals of ruboto-core gem)](http://rubydoc.info/gems/ruboto-core/)
+* [[Source Code hacking]]
 
-## Articles and Demos
+## Articles and Talks
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 
 ## Contributing
