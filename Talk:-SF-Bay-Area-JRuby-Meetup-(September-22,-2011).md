@@ -1,0 +1,1 @@
+This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
