@@ -6,12 +6,28 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 * Introduce Ruboto and Android
     * 3 ways to do Ruby on Android
     * Goals of Ruboto
-    * Basics of Android
-    * Basics of Ruboto
+    * Basics of Android (Activity/Service, Intent, manifest, also mention broadcast receivers and content providers)
+    * Basics of Ruboto (ruboto-irb/ruboto-core, callbacks, ruboto.rb, development environment)
 * Demo, Demo, Demo
-* Key outstanding issues
-* How to get involved
+    * Ruboto IRB
+        * Webrick server (allow device interaction from remote machine)
+        * Use server to demo several components of Android
+    * Ruboto Core
+        * Build and run a basic app
+        * Expand and run app
+        * Build release version of app 
+        * Publish app to market 
+* To infinity and beyond
+    * Key outstanding issues
+    * How to get involved
+    * Links
 * Q&A
 
 ## Introduce Ruboto and Android
+To do
 
+## Demo, Demo, Demo
+To do
+
+## To infinity and beyond
+To do
