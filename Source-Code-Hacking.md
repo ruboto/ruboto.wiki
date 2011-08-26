@@ -150,3 +150,32 @@ end
 
 Q: where is the generated_libs task??
 A: ...
+
+
+
+Base on 0.3.3
+
+```ruby
+desc 'build debug package'
+task :debug => APK_FILE
+
+
+file APK_FILE => [MANIFEST_FILE, RUBOTO_CONFIG_FILE, BUNDLE_JAR] + JRUBY_JARS + JAVA_SOURCE_FILES + RESOURCE_FILES do |t|
+  if File.exist?(APK_FILE)
+    changed_prereqs = t.prerequisites.select do |p|
+      File.exist?(p) && !Dir[p].empty? && Dir[p].map{|f| File.mtime(f)}.max > File.mtime(APK_FILE)
+    end
+
+    if changed_prereqs.empty?
+      puts
+      puts 'skipping'
+      puts
+      next
+    end
+    changed_prereqs.each{|f| puts "#{f} changed."}
+    puts "Forcing rebuild of #{APK_FILE}."
+  end
+  sh 'ant debug'
+end
+```
+when you type rake, it will run ant debug in shell.
