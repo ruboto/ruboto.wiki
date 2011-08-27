@@ -23,7 +23,7 @@
 
 ## Articles and Talks
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
-* [[Talk: SF Bay Area JRuby Meetup (September 22, 2011)]] - *NEW!*
+* [[Talk: SF Bay Area JRuby Meetup (September 22, 2011)]] - *IN DEVELOPMENT!*
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
