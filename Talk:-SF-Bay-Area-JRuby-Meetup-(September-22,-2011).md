@@ -18,10 +18,10 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         * Expand and run app
         * Build release version of app 
         * Publish app to market 
-* To infinity and beyond
+* Getting Involved
+    * Links
     * Key outstanding issues
     * How to get involved
-    * Links
 * Q&A
 
 ## Introduce Ruboto and Android
@@ -33,17 +33,25 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 * Goal of Ruboto
     * Make JRuby a first-class development language for Android
 
+* Basics of Android
+    * Linux kernel, Dalvik VM
+    * Activity - Visual component, roughly one screen
+    * Service - Background process
+    * Others - broadcast receivers and content providers)
+    * Intent - 
+    * Manifest - Informs system about activities, services, permissions, etc.
+
 * Challenges
     * Mobile hardware limitations
     * Dalvik VM - different byte code, stack limits
     * Passing control for callbacks to scripts
-    * Resource framework
     * Excess components of JRuby
+    * Android resource framework
 
 To do
 
 ## Demo, Demo, Demo
 To do
 
-## To infinity and beyond
+## Getting Involved
 To do
