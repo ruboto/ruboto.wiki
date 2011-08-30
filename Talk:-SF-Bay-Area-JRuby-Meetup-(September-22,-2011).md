@@ -6,8 +6,8 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 * Introduce Ruboto and Android
     * 3 ways to do Ruby on Android
     * Goals of Ruboto
+    * Basics of Android
     * Challenges
-    * Basics of Android (Activity/Service, Intent, manifest, dalvik; also mention broadcast receivers and content providers)
     * Basics of Ruboto (ruboto-irb/ruboto-core, callbacks, ruboto.rb, development environment)
 * Demo, Demo, Demo
     * Ruboto IRB
