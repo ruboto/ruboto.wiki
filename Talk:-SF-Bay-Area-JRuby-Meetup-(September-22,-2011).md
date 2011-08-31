@@ -37,7 +37,7 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
     * Linux kernel, Dalvik VM
     * Activity - Visual component, roughly one screen
     * Service - Background process
-    * Others - broadcast receivers and content providers)
+    * Others - BroadcastReceiver and ContentProvider
     * Intent - 
     * Manifest - Informs system about activities, services, permissions, etc.
 
@@ -48,10 +48,25 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
     * Excess components of JRuby
     * Android resource framework
 
-To do
+* Basics of Ruboto
+    * Ruboto IRB - App for running scripts
+    * Ruboto Core - Generates apps (set up callbacks)
+    * Shared
+        * Core package shared on device
+        * ruboto.rb - Device script encapsulating JRuby/Android intaraction
 
 ## Demo, Demo, Demo
 To do
+
+* Ruboto IRB
+
+* Ruboto Core
+    * Development requirements
+        * JDK & Ant
+        * Ruby, Rubygems, Rake
+        * Android SDK & Platforms
+        * Gems: ruboto-core & jruby-jars
+        * Path: JDK, Ant, Andorid, Gems bin
 
 ## Getting Involved
 To do
