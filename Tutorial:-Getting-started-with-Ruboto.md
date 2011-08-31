@@ -120,7 +120,7 @@ android update sdk -u -t platform
 javac -version
 ```
 
-* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed.  See what version you have installed:
+* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed, version >=1.8.1 is required. See what version you have installed:
 
 ```
 ant -version
