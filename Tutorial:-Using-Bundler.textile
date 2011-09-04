@@ -9,7 +9,7 @@ You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial
 This tutorial has been tested with the following setups
 
 | Platform |   JDK    | Ruby |Ruboto Core|  ruboto  | Bundler |   Device    | API level |         Tester                 |
-|OS X 10.7 | 1.6.0_26 |  MRI |   0.4.1   |0.4.0.rc.1|  1.0.18 |HTC Desire HD|     10    | "donv":https://github.com/donv |
+|OS X 10.7 | 1.6.0_26 |  MRI |   0.4.1   |0.4.0.rc.1|  1.0.15 |HTC Desire HD|     10    | "donv":https://github.com/donv |
 
 h2. Create the app and install it
 
