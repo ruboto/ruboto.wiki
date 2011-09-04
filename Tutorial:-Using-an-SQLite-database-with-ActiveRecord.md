@@ -12,7 +12,7 @@ This tutorial has been tested with the following setups:
 
   ruboto  |ruboto-core| ActiveRecord | ARJDBC | Device          | Android| Tester |
 ----------|-----------|--------------|--------|-----------------|--------|--------|
-0.4.0.rc.1|    0.4.1  |    3.0.10    |  1.1.3 | HTC Desire HD   |  2.3.3 |[donv](https://github.com/donv)|
+0.4.0.rc.1|    0.4.1  |    3.1.0    |  1.1.3 | HTC Desire HD   |  2.3.3 |[donv](https://github.com/donv)|
 
 
 ## Create your project
