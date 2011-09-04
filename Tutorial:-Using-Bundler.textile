@@ -18,7 +18,7 @@ Connect your device or start the emulator.
 ```
 ruboto gen app --package org.ruboto.example.using_bundler
 cd using_bundler
-rake install:restart
+rake install restart
 ```
 
 You should see the standard "What hath Matz wrought?" screen.
@@ -51,7 +51,7 @@ gem 'json'
 
 h2. Use the gem to encode and decode JSON strings
 
-Edit *assets/scripts/using_bundler_activity.rb* to this:
+Edit *src/using_bundler_activity.rb* to this:
 
 ```ruby
 require 'ruboto'
@@ -91,7 +91,7 @@ h2. Try it!
 Redeploy the application with new scripts
 
 ```
-rake update_scripts:restart
+rake update_scripts restart
 ```
 
 You should now be able to encode Ruby data structures to JSON when you click the "Encode" button, and decode JSON strings to Ruby structures when you click the "Decode" button.
