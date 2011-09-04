@@ -10,9 +10,9 @@ We want to access an SQLite database using ActiveRecord.
 
 This tutorial has been tested with the following setups:
 
-ruboto|jruby-jars| ActiveRecord | ARJDBC | Device          | Android| Tester |
-------|----------|--------------|--------|-----------------|--------|--------|
-0.3.3 |   1.6.3  |    3.0.10    |  1.1.3 | Acer Iconia 500 |   3.1  |[donv](https://github.com/donv)|
+  ruboto  |ruboto-core| ActiveRecord | ARJDBC | Device          | Android| Tester |
+----------|-----------|--------------|--------|-----------------|--------|--------|
+0.4.0.rc.1|    0.4.1  |    3.0.10    |  1.1.3 | HTC Desire HD   |  2.3.3 |[donv](https://github.com/donv)|
 
 
 ## Create your project
@@ -54,12 +54,12 @@ gem 'sqldroid'
 Build, install, and start the application:
 
 ```
-rake update_scripts:restart
+rake update_scripts restart
 ```
 
 ## Configure load path
 
-Create a new file **assets/scripts/config.rb**, and add the following:
+Create a new file **src/config.rb**, and add the following:
 
 ```ruby
 require 'fileutils'
@@ -76,7 +76,7 @@ $: << SRC_DIR
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
 ```
 
-Then add this line just below the top of **assets/scripts/sqlite_ar_activity.rb**:
+Then add this line just below the top of **src/sqlite_ar_activity.rb**:
 
 ```
 require File.expand_path('config', File.dirname(__FILE__))
@@ -91,7 +91,7 @@ rake update_scripts:restart
 
 ## Configure database
 
-Create a new file **assets/scripts/android_logger.rb**
+Create a new file **src/android_logger.rb**
 
 ```ruby
 class AndroidLogger
@@ -127,7 +127,7 @@ class AndroidLogger
 end
 ```
 
-Create a new file **assets/scripts/database.rb**
+Create a new file **src/database.rb**
 
 ```ruby
 require 'active_record'
@@ -152,7 +152,7 @@ ActiveRecord::Base.configurations = {
 ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[ENVIRONMENT])
 ```
 
-Load the file at the end of **assets/scripts/config.rb**
+Load the file at the end of **src/config.rb**
 
 ```ruby
 with_large_stack{require 'database'}
@@ -160,7 +160,7 @@ with_large_stack{require 'database'}
 
 ## Add migrations
 
-Create a new file **assets/scripts/migrate.rb**
+Create a new file **src/migrate.rb**
 
 ```ruby
 MIGRATION_PATH = File.expand_path("#{SRC_DIR}/migrate")
@@ -170,13 +170,13 @@ if migrator.pending_migrations.size > 0
 end
 ```
 
-Load the file at the end of **assets/scripts/config.rb**
+Load the file at the end of **src/config.rb**
 
 ```ruby
 with_large_stack{require 'migrate'}
 ```
 
-Create a new file in **assets/scripts/migrate/001_create_people.rb**
+Create a new file in **src/migrate/001_create_people.rb**
 
 ```ruby
 class CreatePeople < ActiveRecord::Migration
@@ -207,7 +207,7 @@ This will take a while.
 
 ## Add data and display table
 
-Create a new file **assets/scripts/person.rb**
+Create a new file **src/person.rb**
 
 ```ruby
 class Person < ActiveRecord::Base
@@ -216,7 +216,7 @@ class Person < ActiveRecord::Base
 end
 ```
 
-Edit **assets/scripts/sqlite_ar_activity.rb** to
+Edit **src/sqlite_ar_activity.rb** to
 
 ```ruby
 require 'ruboto'
