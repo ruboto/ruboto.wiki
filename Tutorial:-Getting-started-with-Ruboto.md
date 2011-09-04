@@ -142,13 +142,6 @@ adb devices
 dx --version
 ```
 
-* Edit ```<Android SDK HOME>/platform-tools/dx```
-  Increase the heap size to allow big jars:
-
-```
-defaultMx="-Xmx2G"
-```
-
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
 
 ```
