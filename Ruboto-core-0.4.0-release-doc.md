@@ -13,7 +13,7 @@ Features:
 
 Bugfixes:
 
-* Issue start_ruboto_activity broken on start up
+* Issue #88 start_ruboto_activity broken on start up
 
 You can find a complete list of issues here:
 
