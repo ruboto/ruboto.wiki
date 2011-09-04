@@ -9,6 +9,7 @@ Features:
 * Issue #71 "ruboto update app" should update generated Java entry classes
 * Issue #77 Make RubotoBroadcastReceiver follow the same pattern as RubotoActivity and RubotoService
 * Issue #81 Make startup progress dialog cancelable
+* Issue #89 Add support for rubygems >= 1.8.0
 
 Bugfixes:
 
