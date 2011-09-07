@@ -55,7 +55,7 @@ Edit *src/using_bundler_activity.rb* to this:
 
 ```ruby
 require 'ruboto'
-with_large_stack{require 'json'}
+require 'json'
 
 ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
 
