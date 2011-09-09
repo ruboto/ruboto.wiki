@@ -26,16 +26,16 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 
 ## Introduce Ruboto and Android
 * 3 ways to do Ruby on Android
-    * Rhodes - open source Ruby-based framework for cross-platform app development
-    * Scripting Layer 4 Android - simplified API for various scripting languages (including JRuby)
-    * Ruboto - Goal: Make JRuby a first-class development language for Android
+    * Rhodes: Open source Ruby-based framework for cross-platform app development
+    * Scripting Layer 4 Android: Simplified API for various scripting languages (including JRuby)
+    * Ruboto: Goal - Make JRuby a first-class development language for Android
 
 * Basics of Android
     * Linux kernel, Dalvik VM
     * Activity - Visual component, roughly one screen
     * Service - Background process
     * Others - BroadcastReceiver and ContentProvider
-    * Intent - 
+    * Intent - "I want to do something" abstraction layer
     * Manifest - Informs system about activities, services, permissions, etc.
 
 * Challenges
