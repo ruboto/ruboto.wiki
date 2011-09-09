@@ -28,10 +28,7 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 * 3 ways to do Ruby on Android
     * Rhodes - open source Ruby-based framework for cross-platform app development
     * Scripting Layer 4 Android - simplified API for various scripting languages (including JRuby)
-    * Ruboto
-
-* Goal of Ruboto
-    * Make JRuby a first-class development language for Android
+    * Ruboto - Goal: Make JRuby a first-class development language for Android
 
 * Basics of Android
     * Linux kernel, Dalvik VM
@@ -59,6 +56,10 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 To do
 
 * Ruboto IRB
+    * Webrick server (use of stdlib and remote access)
+    * Intents
+        * Opening 3rd-party apps
+        * 
 
 * Ruboto Core
     * Development requirements
@@ -67,6 +68,8 @@ To do
         * Android SDK & Platforms
         * Gems: ruboto-core & jruby-jars
         * Path: JDK, Ant, Andorid, Gems bin
-
+    * Generating the basic app
+    * TODO: Pick a script package for market
+    *
 ## Getting Involved
 To do
