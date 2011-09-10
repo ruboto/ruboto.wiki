@@ -24,6 +24,7 @@
 
 ## Articles and Talks
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
+* [IBM developerWorks: Rapid Android development with JRuby](http://www.ibm.com/developerworks/offers/lp/demos/summary/j-rubyandandroid.html) - *NEW!*
 * [[Talk: SF Bay Area JRuby Meetup (September 22, 2011)]] - *IN DEVELOPMENT!*
 
 ## Contributing
