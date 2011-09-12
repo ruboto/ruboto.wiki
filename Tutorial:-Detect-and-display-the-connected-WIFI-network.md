@@ -160,29 +160,30 @@ import android.view.View
 import android.widget.Toast
 import android.util.Log
 
-Log.v "WifiDetector", "Woohoo!  Network event!"
-Log.v "WifiDetector", $broadcast_intent.getExtras.to_s
-wifi_service = $broadcast_context.getSystemService(Context::WIFI_SERVICE)
-ssid         = wifi_service.connection_info.getSSID
-if ssid
-  Toast.makeText($broadcast_context, "Connected to #{ssid}", 5000).show
-  @notification_manager = $broadcast_context.getSystemService(Context::NOTIFICATION_SERVICE)
-  icon                  = $package.R::drawable::icon
-  tickerText            = "In the right place!"
-  notify_when           = java.lang.System.currentTimeMillis
-  notification          = Notification.new(icon, tickerText, notify_when)
-  context               = $broadcast_context
-  contentTitle          = "You are in the right place!"
-  contentText           = "You are connected to #{ssid}."
-  notificationIntent    = Intent.new(context, $package.WifiDetectorActivity.java_class)
-  contentIntent         = PendingIntent.getActivity($broadcast_context, 0, notificationIntent, 0)
-  notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
+$broadcast_receiver.handle_receive do |context, intent|
+  Log.v "WifiDetector", "Woohoo!  Network event!"
+  Log.v "WifiDetector", intent.extras.to_s
+  wifi_service = context.getSystemService(Context::WIFI_SERVICE)
+  ssid         = wifi_service.connection_info.getSSID
+  if ssid
+    Toast.makeText(context, "Connected to #{ssid}", 5000).show
+    @notification_manager = context.getSystemService(Context::NOTIFICATION_SERVICE)
+    icon                  = $package.R::drawable::icon
+    tickerText            = "In the right place!"
+    notify_when           = java.lang.System.currentTimeMillis
+    notification          = Notification.new(icon, tickerText, notify_when)
+    contentTitle          = "You are in the right place!"
+    contentText           = "You are connected to #{ssid}."
+    notificationIntent    = Intent.new(context, $package.WifiDetectorActivity.java_class)
+    contentIntent         = PendingIntent.getActivity(context, 0, notificationIntent, 0)
+    notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
 
-  @notification_manager.notify(HELLO_ID, notification);
-else
-  Log.v "WifiDetector", "Removing notification."
-  Toast.makeText($broadcast_context, "Not connected to any WIFI network", 5000).show
-  @notification_manager.cancel(HELLO_ID)
+    @notification_manager.notify(HELLO_ID, notification);
+  else
+    Log.v "WifiDetector", "Removing notification."
+    Toast.makeText(context, "Not connected to any WIFI network", 5000).show
+    @notification_manager.cancel(HELLO_ID)
+  end
 end
 ```
 
