@@ -18,7 +18,7 @@
 
 * How fast does a ruboto app start up?
 
-> A progress dialog or splash screen is within a second.  The full app is available within a few seconds.  Work is being done on improving ruboto app startup time.  We are tracking typical startup time on different devices at http://ruboto-startup.heroku.com/
+> A progress dialog or splash screen is displayed within a second.  The full app is available within a few seconds.  Work is being done on improving ruboto app startup time.  We are tracking typical startup time on different devices at http://ruboto-startup.heroku.com/
 
 * How big is the footprint of the Ruboto runtime?
 
