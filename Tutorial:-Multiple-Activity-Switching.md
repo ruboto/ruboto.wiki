@@ -73,6 +73,7 @@ java_import 'android.net.Uri'
 java_import 'android.graphics.BitmapFactory'
 java_import 'android.graphics.Bitmap'
 java_import 'android.graphics.Canvas'
+java_import 'android.graphics.Paint'
 java_import 'android.util.Log'
 java_import 'android.content.Intent'
 
