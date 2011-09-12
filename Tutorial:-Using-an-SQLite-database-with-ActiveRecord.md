@@ -56,7 +56,7 @@ require 'fileutils'
 
 SRC_DIR       = $activity.package_manager.getApplicationInfo($package_name, 0).sourceDir
 EXTRA_SRC_DIR = $activity.get_external_files_dir('scripts').path
-DATA_DIR      = $activity.files_dir.path + '/db.sqlite'
+DATA_DIR      = $activity.files_dir.path
 
 with_large_stack(:name => 'load active support'){require 'active_support'}
 with_large_stack{require 'active_support/dependencies'}
