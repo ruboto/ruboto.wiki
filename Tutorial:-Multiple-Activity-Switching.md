@@ -2,11 +2,14 @@ This is an example of how to use Intents with a ruboto application.  We will use
 
 ## Prerequisites
 
-You should be familiar with the command line of your system.  This tutorial has been tested with the following setups
+* You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.
+* A connected Android device with display and camera.
 
- Platform |    JDK   | JRuby | ruboto |  ant  |  Device  | API level | Tester |
-----------|----------|-------|--------|-------|----------|:---------:|--------|
-  OS X    | 1.6.0_26 | 1.6.3|0.4.0.rc.4|1.8.2 | emulator | android-10|[donv](https://github.com/donv)|
+This tutorial has been tested with the following setups
+
+ Platform  |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | API level | Tester |
+-----------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
+OS X 10.7.1| 1.6.0_26 | 1.8.2 |MRI 1.8.7 |0.4.0.rc.4|  1.6.3   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 
 ## Generate the project
 
