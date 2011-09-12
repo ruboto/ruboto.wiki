@@ -6,6 +6,7 @@ You should be familiar with the command line of your system.  This tutorial has 
 
  Platform |    JDK   | JRuby | ruboto |  ant  |  Device  | API level | Tester |
 ----------|----------|-------|--------|-------|----------|:---------:|--------|
+  OS X    | 1.6.0_26 | 1.6.4|0.4.0.rc.4|1.8.2 | emulator | android-10|[donv](https://github.com/donv)|
   OS X    | 1.6.0_24 | 1.6.2 |  0.2.0 | 1.8.1 | emulator | android-7 |[donv](https://github.com/donv)|
 WinXP SP3 | 1.6.0_24 | 1.6.1 |  0.1.1 | 1.8.2 | emulator | android-7 |
   OS X    | 1.6.0_24 | 1.6.0 |  0.1.0 |   ?   | emulator | android-7 |
@@ -174,7 +175,7 @@ Your project is created in the *quick_start* directory below your current direct
 
 ### Edit the main activity
 
-The Ruby script powering the main Activity will be in your project at `assets/scripts/quick_start_activity.rb`. Open that file in your favorite text editor and make it do whatever you want. The README has a good rundown of how the scripts work, including links to examples.
+The Ruby script powering the main Activity will be in your project at `src/quick_start_activity.rb`. Open that file in your favorite text editor and make it do whatever you want. The README has a good rundown of how the scripts work, including links to examples.
 
 ### Build an .apk
 
