@@ -22,16 +22,6 @@ ruboto gen app --package org.ruboto.example.sqlite_ar
 cd sqlite_ar
 ```
 
-## Enable script updates
-
-Skip this if you use the emulator.  It is only needed when developing on an actual device.
-
-Edit **AndroidManifest.xml**.  Add the following line just after the **uses-sdk** tag:
-
-```
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-```
-
 ## Add the gems to your Gemfile
 
 Generate a gemfile
