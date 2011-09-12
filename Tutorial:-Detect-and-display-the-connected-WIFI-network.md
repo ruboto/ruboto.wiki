@@ -219,7 +219,7 @@ Generate a service
 ruboto gen class Service --name WifiDetectorService
 ```
 
-This will generate the files **src/org/ruboto/examples/wifidetector/WifiDetectorService.java** and **src/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
+This will generate the files **src/org/ruboto/examples/wifi_detector/WifiDetectorService.java** and **src/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
 
 Change the content of **src/wifi_detector_service.rb** to this
 
