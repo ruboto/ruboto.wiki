@@ -68,7 +68,7 @@ ActiveSupport::Dependencies.autoload_paths << EXTRA_SRC_DIR
 Then add this line just below the top of **src/sqlite_ar_activity.rb**:
 
 ```
-require File.expand_path('config', File.dirname(__FILE__))
+require 'config'
 ```
 
 Do a full build and install the application:
