@@ -197,11 +197,11 @@ when your emulator is running/device is connected.  The two preceeding actions a
 
 and we can even automatically start the app for you:
 
-    rake install:restart
+    rake install start
 
 If you want the application completely reinstalled use:
 
-    rake install:restart:clean
+    rake install:clean start
 
 ### Updating scripts in development
 When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is one of:
