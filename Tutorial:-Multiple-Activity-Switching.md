@@ -110,7 +110,7 @@ Final Step.  Modify your AndroidManifest.xml file to add your EDITPIC activity. 
 That's all!  Install the application and try it out.  
 
 ```
-ant install start
+rake install start
 ```
 
 NOTE: You may have difficulty running this on an Emulator because of bugs with the Emulator VS. the Android API's MediaStore::ACTION_IMAGE_CAPTURE.  Run this on a real device and it won't crash.
