@@ -3,7 +3,7 @@ This is an example of how to use Intents with a ruboto application.  We will use
 This tutorial assumes you have a new ruboto project generated called example.
 
 ```
-ruboto gen app --name=example --target=android-8 --path=example --package=org.myname.example --activity=Example --min_sdk=android-8
+ruboto gen app --name=example --target=android-8 --package=org.myname.example --activity=Example
 ```
 
 Our main activity will be called Example.
