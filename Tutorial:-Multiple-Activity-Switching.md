@@ -1,6 +1,16 @@
 This is an example of how to use Intents with a ruboto application.  We will use an Intent to drive the Android's camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
 
-This tutorial assumes you have a new ruboto project generated called example.
+## Prerequisites
+
+You should be familiar with the command line of your system.  This tutorial has been tested with the following setups
+
+ Platform |    JDK   | JRuby | ruboto |  ant  |  Device  | API level | Tester |
+----------|----------|-------|--------|-------|----------|:---------:|--------|
+  OS X    | 1.6.0_26 | 1.6.3|0.4.0.rc.4|1.8.2 | emulator | android-10|[donv](https://github.com/donv)|
+
+## Generate the project
+
+For this tutorial generate a new ruboto project generated called example:
 
 ```
 ruboto gen app --name=example --target=android-8 --package=org.myname.example --activity=Example
