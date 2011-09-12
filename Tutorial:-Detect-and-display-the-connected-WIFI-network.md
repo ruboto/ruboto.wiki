@@ -11,10 +11,11 @@ We want to detect and display the currently connected WIFI network.  On the way 
 
 This tutorial has been tested with the following setups
 
-Platform |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | API level | Tester |
----------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
-OS X 10.7| 1.6.0_26 | 1.8.2 |MRI 1.8.7 | 0.3.2  |   1.6.3    | HTC Desire HD | android-10|[donv](https://github.com/donv)|
-OS X 10.7| 1.6.0_26 | 1.8.2 |MRI 1.8.7 | 0.2.0  |   1.6.3    | HTC Desire HD | android-10|[donv](https://github.com/donv)|
+ Platform  |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | API level | Tester |
+-----------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
+OS X 10.7.1| 1.6.0_26 | 1.8.2 |MRI 1.8.7 |0.4.0.rc.4| 1.6.4    | HTC Desire HD | android-10|[donv](https://github.com/donv)|
+OS X 10.7  | 1.6.0_26 | 1.8.2 |MRI 1.8.7 | 0.3.2  |   1.6.3    | HTC Desire HD | android-10|[donv](https://github.com/donv)|
+OS X 10.7  | 1.6.0_26 | 1.8.2 |MRI 1.8.7 | 0.2.0  |   1.6.3    | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 
 # Setup
 
@@ -55,7 +56,7 @@ Change "Wifi Detector" to "My Wifi Detector".
 
 ### Change the title of the generated screen
 
-Edit the file ```assets/scripts/wifi_detector_activity.rb```
+Edit the file ```src/wifi_detector_activity.rb```
 Change the line
 
 ```Ruby
@@ -102,7 +103,7 @@ Add the following permissions to **AndroidManifest.xml** just below the **uses-s
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 ```
 
-Edit the file **assets/scripts/wifi_detector_activity.rb** to
+Edit the file **src/wifi_detector_activity.rb** to
 
 ```ruby
 require 'ruboto.rb'
@@ -154,7 +155,7 @@ Generate the broadcast receiver
 ruboto gen class BroadcastReceiver --name WifiReceiver
 ```
 
-Change the generated file **assets/scripts/wifi_receiver.rb** to
+Change the generated file **src/wifi_receiver.rb** to
 
 ```ruby
 HELLO_ID = 1;
@@ -193,7 +194,7 @@ else
 end
 ```
 
-Insert the following code into **assets/scripts/wifi_detector_activity.rb** inside the **handle_create** block, just before the last **end**.  
+Insert the following code into **src/wifi_detector_activity.rb** inside the **handle_create** block, just before the last **end**.  
 
 ```ruby
   handle_resume do
@@ -225,9 +226,9 @@ Generate a service
 ruboto gen class Service --name WifiDetectorService
 ```
 
-This will generate the files **src/org/ruboto/examples/wifidetector/WifiDetectorService.java** and **assets/scripts/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
+This will generate the files **src/org/ruboto/examples/wifidetector/WifiDetectorService.java** and **src/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
 
-Change the content of **assets/scripts/wifi_detector_service.rb** to this
+Change the content of **src/wifi_detector_service.rb** to this
 
 ```ruby
 require	'ruboto'
@@ -249,7 +250,7 @@ $service.handle_destroy do
 end
 ```
 
-Start the service by adding the following line to the end of the **handle_create** block in **assets/scripts/wifi_detector_activity.rb**
+Start the service by adding the following line to the end of the **handle_create** block in **src/wifi_detector_activity.rb**
 
 ```ruby
   startService(android.content.Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
