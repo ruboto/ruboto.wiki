@@ -67,15 +67,17 @@ require 'ruboto.rb'
 ruboto_import_widgets :TextView, :LinearLayout, :Button
 ruboto_import "org.myname.example.GraphicsView"
 
-java_import 'java.io.File'
-java_import 'java.io.FileNotFoundException'
-java_import 'android.net.Uri'
+java_import 'android.content.Intent'
 java_import 'android.graphics.BitmapFactory'
 java_import 'android.graphics.Bitmap'
 java_import 'android.graphics.Canvas'
 java_import 'android.graphics.Paint'
+java_import 'android.graphics.Rect'
+java_import 'android.net.Uri'
 java_import 'android.util.Log'
-java_import 'android.content.Intent'
+java_import 'java.io.File'
+java_import 'java.io.FileNotFoundException'
+
 
 $activity.handle_create do |bundle|
   setTitle 'Edit'
