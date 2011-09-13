@@ -26,6 +26,7 @@
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [IBM developerWorks: Rapid Android development with JRuby](http://www.ibm.com/developerworks/offers/lp/demos/summary/j-rubyandandroid.html) - *NEW!*
 * [[Talk: SF Bay Area JRuby Meetup (September 22, 2011)]] - *IN DEVELOPMENT!*
+* [Interview with Andy Glover](http://www.app47.com/2011/09/08/app47-cto-andy-glover-interviewed-for-ibm-developerworks/) Ruboto mentioned after 15 minutes
 
 ## Contributing
 * [[Testing Ruboto Core|Testing-ruboto-core]]
