@@ -123,6 +123,7 @@ Create a new file **src/database.rb**
 
 ```ruby
 require 'active_record'
+require	'android_logger'
 
 ENVIRONMENT = 'production'
 DB_DIR = "#{DATA_DIR}/sqlite-#{ENVIRONMENT}"
