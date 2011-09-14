@@ -54,18 +54,18 @@ Create a new file **src/config.rb**, and add the following:
 ```ruby
 require 'fileutils'
 
-SRC_DIR       = $activity.package_manager.getApplicationInfo($package_name, 0).sourceDir
+SRC_DIR       = 'file:' + $activity.package_manager.getApplicationInfo($package_name, 0).sourceDir + '!'
 SDCARD        = $activity.get_external_files_dir(nil)
 EXTRA_SRC_DIR = "#{SDCARD.path}/scripts" if SDCARD
 DATA_DIR      = $activity.files_dir.path
 
 with_large_stack(:name => 'load active support'){require 'active_support'}
-with_large_stack{require 'active_support/dependencies'}
+with_large_stack(:name => 'load dependecies'){require 'active_support/dependencies'}
 
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
-ActiveSupport::Dependencies.autoload_paths << EXTRA_SRC_DIR if EXTRA_SRC_DIR
+ActiveSupport::Dependencies.autoload_paths << EXTRA_SRC_DIR if defined? EXTRA_SRC_DIR
 
-with_large_stack{require 'database'}
+with_large_stack(:name => 'load database config', :size => 256){require 'database'}
 ```
 
 Then add this line just below the top of **src/sqlite_ar_activity.rb**:
