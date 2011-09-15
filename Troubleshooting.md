@@ -35,3 +35,10 @@ To fix this problem I had to manually specify the JAVA_HOME and CLASSPATH.
 export JAVA_HOME=/usr/lib/jvm/java-6-sun
 
 export CLASSPATH=${JAVA_HOME}/lib/tools.jar
+
+## I get an error "command not found: adb" when I'm trying to run "adb"
+To fix this problem, you should add the sdk/platform-tools to your PATH.
+Try:
+export PATH=$PATH:/home/USER/android-sdk-linux_x86/tools/:/home/USER/android-sdk-linux_x86/platform-tools
+Instead of:
+export PATH=$PATH:/home/USER/android-sdk-linux_x86/tools/
