@@ -55,15 +55,15 @@ Create a new file **src/config.rb**, and add the following:
 require 'fileutils'
 
 SRC_DIR       = 'file:' + $activity.package_manager.getApplicationInfo($package_name, 0).sourceDir + '!'
-SDCARD        = $activity.get_external_files_dir(nil)
-EXTRA_SRC_DIR = "#{SDCARD.path}/scripts" if SDCARD
 DATA_DIR      = $activity.files_dir.path
 
 with_large_stack(:name => 'load active support'){require 'active_support'}
 with_large_stack(:name => 'load dependecies'){require 'active_support/dependencies'}
 
+sdcard = $activity.get_external_files_dir(nil)
+ActiveSupport::Dependencies.autoload_paths << "#{sdcard.path}/scripts" if sdcard
+
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
-ActiveSupport::Dependencies.autoload_paths << EXTRA_SRC_DIR if defined? EXTRA_SRC_DIR
 
 with_large_stack(:name => 'load database config', :size => 256){require 'database'}
 ```
