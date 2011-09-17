@@ -44,7 +44,7 @@ gem 'sqldroid'
 Build, install, and start the application:
 
 ```
-rake update_scripts restart
+rake install start
 ```
 
 ## Configure load path
