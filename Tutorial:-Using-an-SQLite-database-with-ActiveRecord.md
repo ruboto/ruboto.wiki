@@ -67,8 +67,6 @@ end
 
 $: << SRC_DIR
 ActiveSupport::Dependencies.autoload_paths << SRC_DIR
-
-with_large_stack(:name => 'load database config', :size => 256){require 'database'}
 ```
 
 Then add this line just below the top of **src/sqlite_ar_activity.rb**:
