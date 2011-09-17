@@ -56,11 +56,25 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 To do
 
 * Ruboto IRB
-    * Webrick server (use of stdlib and remote access)
-    * Intents
-        * Opening 3rd-party apps
-        * 
-
+    * Webrick server
+        * Use of stdlib
+        * Use of notification
+        * Use of service
+        * Remote access
+    * Intents: Opening 3rd-party apps
+        * Camera
+        * Map
+        * Browser
+    * Activity:
+        * Domo Arigato, Mr. Ruboto
+        * Slightly more complex 
+        * Camera/Picture
+        * Open GL
+        * Multiple Activities
+    * Accessing device features
+        * Sensors
+        * Receiving broadcasts
+        * Voice input
 * Ruboto Core
     * Development requirements
         * JDK & Ant
