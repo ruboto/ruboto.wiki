@@ -65,9 +65,9 @@ To do
         * Camera
 
 ```ruby
-$activity.startActivity(
-    Java::android.content.Intent.new(
-        Java::android.provider.MediaStore::ACTION_IMAGE_CAPTURE))
+            $activity.startActivity(
+                Java::android.content.Intent.new(
+                    Java::android.provider.MediaStore::ACTION_IMAGE_CAPTURE))
 ```
 
 
