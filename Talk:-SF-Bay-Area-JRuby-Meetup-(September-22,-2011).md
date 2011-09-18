@@ -70,6 +70,7 @@ $activity.startActivity(
         Java::android.provider.MediaStore::ACTION_IMAGE_CAPTURE))
 ```
 
+
         * Map
         * Browser
     * Activity:
