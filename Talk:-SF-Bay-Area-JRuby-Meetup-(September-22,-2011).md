@@ -64,15 +64,33 @@ To do
     * Intents: Opening 3rd-party apps
         * Camera
 
-```ruby
+            ```ruby
             $activity.startActivity(
                 Java::android.content.Intent.new(
                     Java::android.provider.MediaStore::ACTION_IMAGE_CAPTURE))
-```
+            ```
 
+        * Browser
+
+            ```ruby
+java_import "android.content.Intent"
+java_import "android.net.Uri"
+$activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto.org")))
+            ```
 
         * Map
-        * Browser
+
+            ```ruby
+            java_import "android.content.Intent"
+            java_import "android.net.Uri"
+            $activity.startActivity(
+              Intent.new(
+                Intent::ACTION_VIEW, 
+                Uri.parse("geo:0,0?q=engine+yard+san+francisco")
+              )
+            )
+            ```
+
     * Activity:
         * Domo Arigato, Mr. Ruboto
         * Slightly more complex 
@@ -83,6 +101,33 @@ To do
         * Sensors
         * Receiving broadcasts
         * Voice input
+
+            ```ruby
+            require 'ruboto/activity'
+            require 'ruboto/util/toast'
+
+            java_import "android.speech.RecognizerIntent"
+            java_import "android.content.Intent"
+            java_import "android.net.Uri"
+
+            $activity.start_ruboto_activity "$speech_demo" do
+              def on_activity_result(requestCode, resultCode, data)
+                if resultCode == Activity::RESULT_OK
+                  result = data.get_string_array_list_extra(RecognizerIntent::EXTRA_RESULTS)[0]
+                  startActivity(Intent.new(Intent::ACTION_VIEW, 
+                      Uri.parse("geo:0,0?q=" + result.gsub(" ", "+"))))
+                end
+                finish
+              end
+
+              intent = Intent.new(RecognizerIntent::ACTION_RECOGNIZE_SPEECH)
+              intent.putExtra(RecognizerIntent::EXTRA_LANGUAGE_MODEL,
+                              RecognizerIntent::LANGUAGE_MODEL_FREE_FORM)
+              intent.putExtra(RecognizerIntent::EXTRA_PROMPT, "Speech recognition demo")
+              startActivityForResult(intent, 1)
+            end
+            ```
+
 * Ruboto Core
     * Development requirements
         * JDK & Ant
