@@ -63,6 +63,7 @@ To do
         * Remote access
     * Intents: Opening 3rd-party apps
         * Camera
+
 ```ruby
 $activity.startActivity(
     Java::android.content.Intent.new(
