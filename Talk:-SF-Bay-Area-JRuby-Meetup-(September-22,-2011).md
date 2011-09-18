@@ -61,6 +61,10 @@ To do
         * Use of notification
         * Use of service
         * Remote access
+
+        ```
+        ```
+
     * Intents: Opening 3rd-party apps
         * Camera
 
@@ -73,9 +77,9 @@ To do
         * Browser
 
             ```ruby
-java_import "android.content.Intent"
-java_import "android.net.Uri"
-$activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto.org")))
+            java_import "android.content.Intent"
+            java_import "android.net.Uri"
+            $activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto.org")))
             ```
 
         * Map
@@ -93,13 +97,50 @@ $activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto
 
     * Activity:
         * Domo Arigato, Mr. Ruboto
+
+            ```ruby
+            ```
+
         * Slightly more complex 
+
+            ```ruby
+            ```
+
         * Camera/Picture
+
+            ```ruby
+            ```
+
         * Open GL
+
+            ```ruby
+            ```
+
         * Multiple Activities
+
+            ```ruby
+            ```
+
     * Accessing device features
         * Sensors
-        * Receiving broadcasts
+
+            ```ruby
+            java_import "android.content.Intent"
+            java_import "android.net.Uri"
+            java_import "android.location.LocationManager"
+            java_import "android.content.Context"
+
+            l = $activity.getSystemService(Context::LOCATION_SERVICE).
+                             getLastKnownLocation(LocationManager::NETWORK_PROVIDER)
+
+            $activity.startActivity(
+              Intent.new(
+                Intent::ACTION_VIEW, 
+                Uri.parse("geo:#{l.latitude},#{l.longitude}")
+              )
+            )
+            ```
+
         * Voice input
 
             ```ruby
@@ -128,6 +169,11 @@ $activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto
             end
             ```
 
+        * Receiving broadcasts
+
+            ```ruby
+            ```
+
 * Ruboto Core
     * Development requirements
         * JDK & Ant
@@ -138,5 +184,6 @@ $activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto
     * Generating the basic app
     * TODO: Pick a script package for market
     *
+
 ## Getting Involved
 To do
