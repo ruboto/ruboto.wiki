@@ -18,7 +18,7 @@ This tutorial has been tested with the following setups:
 ## Create your project
 
 ```
-ruboto gen app --package org.ruboto.example.sqlite_ar
+ruboto gen app --package org.ruboto.example.sqlite_ar --target android-11
 cd sqlite_ar
 ```
 
