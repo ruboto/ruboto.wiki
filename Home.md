@@ -1,6 +1,6 @@
 # Welcome to the ruboto-core wiki!
 
-* [[ruboto-core 0.4.0 release doc]] *DRAFT*
+* [[ruboto-core 0.4.0 release doc]]
 * [[ruboto-core 0.3.3 release doc]]
 * [[ruboto-core 0.3.0 release doc]]
 * [[ruboto-core 0.2.0 release doc]]
