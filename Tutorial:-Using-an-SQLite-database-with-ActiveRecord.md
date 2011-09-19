@@ -1,3 +1,6 @@
+## <font color="red">This tutorial is currently failing</font>
+See http://jira.codehaus.org/browse/JRUBY-5775 for more information.
+
 ## Our goal
 
 We want to access an SQLite database using ActiveRecord.
