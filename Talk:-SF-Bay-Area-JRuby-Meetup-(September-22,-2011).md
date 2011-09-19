@@ -79,6 +79,7 @@ To do
             ```ruby
             java_import "android.content.Intent"
             java_import "android.net.Uri"
+
             $activity.startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto.org")))
             ```
 
@@ -87,6 +88,7 @@ To do
             ```ruby
             java_import "android.content.Intent"
             java_import "android.net.Uri"
+
             $activity.startActivity(
               Intent.new(
                 Intent::ACTION_VIEW, 
@@ -99,6 +101,24 @@ To do
         * Domo Arigato, Mr. Ruboto
 
             ```ruby
+            require 'ruboto/activity'
+
+            java_import "android.view.Gravity"
+            java_import "android.widget.TextView"
+
+            $activity.start_ruboto_activity "$hello_world" do
+              setTitle "Domo Arigato"
+  
+              def on_create(bundle)
+                tv = TextView.new(self)
+                tv.text = "Domo Arigato"
+                tv.text_size = 64
+                tv.gravity = (Gravity::CENTER_HORIZONTAL | Gravity::CENTER_VERTICAL)
+                tv.on_click_listener = proc{|view| view.text = "Mr. Ruboto"}
+  
+                self.content_view = tv
+              end
+            end
             ```
 
         * Slightly more complex 
