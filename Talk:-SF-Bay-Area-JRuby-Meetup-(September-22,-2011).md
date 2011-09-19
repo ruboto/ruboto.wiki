@@ -172,20 +172,21 @@ To do
             java_import "android.net.Uri"
 
             $activity.start_ruboto_activity "$speech_demo" do
-              def on_activity_result(requestCode, resultCode, data)
-                if resultCode == Activity::RESULT_OK
-                  result = data.get_string_array_list_extra(RecognizerIntent::EXTRA_RESULTS)[0]
-                  startActivity(Intent.new(Intent::ACTION_VIEW, 
-                      Uri.parse("geo:0,0?q=" + result.gsub(" ", "+"))))
-                end
-                finish
-              end
-
               intent = Intent.new(RecognizerIntent::ACTION_RECOGNIZE_SPEECH)
               intent.putExtra(RecognizerIntent::EXTRA_LANGUAGE_MODEL,
                               RecognizerIntent::LANGUAGE_MODEL_FREE_FORM)
               intent.putExtra(RecognizerIntent::EXTRA_PROMPT, "Speech recognition demo")
               startActivityForResult(intent, 1)
+
+              def on_activity_result(requestCode, resultCode, data)
+                if resultCode == Activity::RESULT_OK
+                  results = data.get_string_array_list_extra(RecognizerIntent::EXTRA_RESULTS)
+                  puts results.join("\n")
+                  startActivity(Intent.new(Intent::ACTION_VIEW, 
+                      Uri.parse("geo:0,0?q=" + results[0].gsub(" ", "+"))))
+                end
+                finish
+              end
             end
             ```
 
