@@ -143,6 +143,9 @@ ActiveRecord::Base.configurations = {
   ENVIRONMENT => connection_options,
 }
 
+require 'jruby'
+Java::arjdbc.jdbc.AdapterJavaService.new.basicLoad(JRuby.runtime)
+
 ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[ENVIRONMENT])
 ```
 
