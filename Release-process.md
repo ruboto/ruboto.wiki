@@ -35,7 +35,7 @@ The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto-core ) wi
 Release announcement should be posted on
 
 * [ruboto mailing list](http://groups.google.com/group/ruboto)
-* [JRuby mailing list](http://groups.google.com/group/jruby-users)
+* [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] ruboto-core M.m.p released!)
 * Ruby lang mailing list?
 * http://www.reddit.com/r/ruby/
 * Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) 
