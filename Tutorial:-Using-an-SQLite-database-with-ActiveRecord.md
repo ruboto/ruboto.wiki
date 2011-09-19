@@ -219,7 +219,7 @@ Edit **src/sqlite_ar_activity.rb** to
 
 ```ruby
 require 'ruboto'
-require 'config.rb'
+require 'config'
 
 ruboto_import_widgets :LinearLayout, :ListView
 
