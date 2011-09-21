@@ -121,9 +121,43 @@ To do
             end
             ```
 
-        * Slightly more complex 
+        * Domo Arigato, Mr. Ruboto (version 2)
 
             ```ruby
+            require 'ruboto/activity'
+            require 'ruboto/widget'
+
+            java_import "android.view.Gravity"
+
+            ruboto_import_widgets :TextView, :LinearLayout
+
+            $activity.start_ruboto_activity "$hello_world" do
+              setTitle "Domo Arigato"
+
+              def domo_text_view
+                text_view:layout => {:width= => :fill_parent, :height= => :fill_parent, :weight= => 1.0},
+                          :text => "Domo Arigato",
+                          :text_size => 48,
+                          :gravity => (Gravity::CENTER_HORIZONTAL | Gravity::CENTER_VERTICAL),
+                          :on_click_listener => (proc do |view| 
+                            view.text = ("Mr. Ruboto" == view.text ? "Domo Arigato" : "Mr. Ruboto")
+                          end)
+              end
+
+              def on_create(bundle)
+                self.content_view =
+                  linear_layout(:orientation => :vertical) do
+                    linear_layout(:layout => {:width= => :fill_parent, :height= => :fill_parent, :weight= => 1.0}) do
+                      domo_text_view
+                      domo_text_view
+                    end
+                    linear_layout(:layout => {:width= => :fill_parent, :height= => :fill_parent, :weight= => 1.0}) do
+                      domo_text_view
+                      domo_text_view
+                    end
+                  end
+              end
+            end
             ```
 
         * Camera/Picture
