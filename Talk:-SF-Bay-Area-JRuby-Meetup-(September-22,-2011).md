@@ -466,18 +466,18 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         ```
 
 ## Where From Here?
-    * Key outstanding issues
-        * Start up speed
-        * Stack limitations
-        * Size (managed some now)
-        * Compiling ruby
-        * Generating byte code on the device
-        * Handling callbacks from libraries outside of core Android
-    * Links
-        * [ruboto.org](http://ruboto.org)
-        * [Google Group](http://groups.google.com/group/ruboto)
-        * [Github](https://github.com/ruboto)
-    * Getting involved
-        * Use it and let us know what is needed
-        * Create demo scripts/tutorials (features, gems)
-        * Work on the outstanding problems
+* Key outstanding issues
+    * Start up speed
+    * Stack limitations
+    * Size (managed some now)
+    * Compiling ruby
+    * Generating byte code on the device
+    * Handling callbacks from libraries outside of core Android
+* Links
+    * [ruboto.org](http://ruboto.org)
+    * [Google Group](http://groups.google.com/group/ruboto)
+    * [Github](https://github.com/ruboto)
+* Getting involved
+    * Use it and let us know what is needed
+    * Create demo scripts/tutorials (features, gems)
+    * Work on the outstanding problems
