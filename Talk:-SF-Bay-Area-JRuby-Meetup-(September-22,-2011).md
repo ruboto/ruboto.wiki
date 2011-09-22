@@ -472,7 +472,19 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
     * Create keystore to sign the app for release onto the Market
 
         ```
-        keytool -genkey -v -keystore jruby_meetup_demo.keystore  -alias jruby_meetup -keyalg RSA -keysize 2048 -validity 10000
+        keytool -genkey -v -keystore meetup.keystore  -alias meetup -keyalg RSA -keysize 2048 -validity 10000
+        ```
+
+    * Create a build.properties file to specify the keystore for signing
+
+        ```
+        key.store=meetup.keystore
+        key.alias=meetup
+        ```
+
+    * Build release
+
+        ```
         rake release
         ```
 
