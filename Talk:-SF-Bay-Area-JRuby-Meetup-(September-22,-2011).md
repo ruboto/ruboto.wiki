@@ -3,7 +3,7 @@
 This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
 
 ## Plan
-* Introduce Ruboto and Android
+* Introduction to Ruboto and Android
     * 3 ways to do Ruby on Android
     * Goals of Ruboto
     * Basics of Android
@@ -25,7 +25,7 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
     * How to get involved
 * Q&A
 
-## Introduce Ruboto and Android
+## Introduction to Ruboto and Android
 * 3 ways to do Ruby on Android
     * Rhodes: Open source Ruby-based framework for cross-platform app development
     * Scripting Layer 4 Android: Simplified API for various scripting languages (including JRuby)
@@ -228,12 +228,20 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 
         * Camera/Picture (implements interface), standard [demo-camera.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-camera.rb)
 
+            * Adding camera click mount to server
+
+                ```ruby
+                if $server
+                  $server.mount_proc('/click') do |req, resp| 
+                    f = $activity.take_picture
+                    sleep 2 # wait for picture to be written to the file 
+                    resp.content_type = "image/jpg"
+                    resp.body = IO.read f
+                  end
+                end
+                ```
+
         * Open GL (implements interface, shows open GL) [demo-opengl.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-opengl.rb)
-
-        * Multiple Activities
-
-            ```ruby
-            ```
 
     * Accessing device features
         * Sensors
@@ -284,10 +292,10 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
             end
             ```
 
-        * Receiving broadcasts
+    * Multiple Activities
 
-            ```ruby
-            ```
+        ```ruby
+        ```
 
 * Ruboto Core
     * Development requirements
@@ -297,8 +305,43 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         * Gems: ruboto-core & jruby-jars
         * Path: JDK, Ant, Andorid, Gems bin
     * Generating the basic app
-    * TODO: Pick a script package for market
-    *
 
-## Getting Involved
+        ```
+        ruboto gen app --package org.rubyandroid.demo.jruby_meetup_demo --target=android-12  --min-sdk=android-7
+        cd jruby_meetup_demo 
+        rake debug
+        ```
+
+    * Modify to hold our demo app
+        * Copy demo scripts to assets
+        * Generate callback interfaces
+
+            ```
+            ruboto gen interface android.view.SurfaceHolder.Callback --name RubotoSurfaceHolderCallback
+            ruboto gen interface android.opengl.GLSurfaceView.Renderer --name RubotoGLSurfaceViewRenderer
+            ```
+
+        * Request permissions through AndroidManifes.xml
+
+            ```xml
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+            <uses-permission android:name="android.permission.CAMERA"/>
+            ```
+
+        * Tell the activities to manage their own orientation changes in AndroidManifes.xml
+
+            ```
+            android:configChanges="orientation"
+            ```
+
+    * Create keystore to sign the app for release onto the Market
+
+        ```
+        keytool -genkey -v -keystore jruby_meetup_demo.keystore  -alias jruby_meetup -keyalg RSA -keysize 2048 -validity 10000
+        rake release
+        ```
+
+## Where From Here?
 To do
