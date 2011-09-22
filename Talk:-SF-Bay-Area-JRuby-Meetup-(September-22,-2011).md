@@ -292,9 +292,101 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
             end
             ```
 
-    * Multiple Activities
+    * Multiple Activities (create a script to list and run our demos)
 
         ```ruby
+        require "ruboto.rb"
+        java_import "android.app.AlertDialog"
+
+        $main_binding = self.instance_eval{binding}
+
+        def launch_list(context, title, list, &block)
+          ruboto_import_widgets :ListView
+
+          context.start_ruboto_activity "$list" do
+            setTitle title
+            @list = list
+            @block = block
+            def on_create(bundle)
+                self.content_view = list_view :list => @list, 
+                                      :on_item_click_listener => proc{|av, v, p, i| @block.call(@list, p)}
+            end
+          end
+        end
+
+        def show_demo(context, file, name)
+          java_import "android.view.Gravity"
+          ruboto_import_widgets :EditText, :LinearLayout, :Button
+
+          context.start_ruboto_activity "$demo" do
+            getWindow.setSoftInputMode(
+                 android.view.WindowManager::LayoutParams::SOFT_INPUT_STATE_VISIBLE | 
+                 android.view.WindowManager::LayoutParams::SOFT_INPUT_ADJUST_RESIZE)
+
+            setTitle name
+            @file = file
+            def on_create(bundle)
+                self.content_view = 
+                    linear_layout(:orientation => :vertical) do
+                        button :text => "Eval", :layout => {:width= => :fill_parent},
+                               :on_click_listener => proc{eval_code @tv.text.to_s}
+                        @tv = edit_text :layout => {:height= => :fill_parent},
+                                        :text => load_demo(@file),
+                                        :gravity => Gravity::TOP, 
+                                        :horizontally_scrolling => true,
+                                        :text_size => 24
+                    end
+            end
+          end
+        end
+
+        def eval_code(code)
+          begin
+            $main_binding.eval(code)
+          rescue => e
+              AlertDialog::Builder.new($activity).
+                setTitle("Error").
+                setMessage(e.backtrace.join("\n")).
+                setPositiveButton("Ok", nil).
+                create.
+                show
+          end
+        end
+
+        def load_demo(name)
+            rv = ""
+
+            if File.exists?(name)
+                rv = IO.read(name)
+            else
+                buff_size = 0x2000
+                buff = Java::byte[buff_size].new
+
+                i = $activity.getAssets.open(name)
+                i = java.io.BufferedInputStream.new(i, buff_size)
+                x = i.read(buff, 0, buff_size)
+
+                while x != -1
+                  rv += String.from_java_bytes(x == buff_size ? buff : buff[0..(x-1)])
+                  x = i.read(buff, 0, buff_size)
+                end
+            end
+
+            rv
+        end
+
+        # Check file system or read from assets
+        demo_files = nil
+        if File.directory?("demo")
+          demo_files = Dir.glob("demo/*.rb").sort
+        else
+          demo_files = $activity.getAssets.list("demo").select{|i| i[-3..-1] == ".rb"}.sort.map{|i| "demo/#{i}"}
+        end
+        demo_names = demo_files.map{|i| i.split('.')[1].split('-').map(&:capitalize).join(' ')}
+
+        launch_list($activity, "Please pick a demo", demo_names) do |list, pos|
+          show_demo $list, demo_files[pos], demo_names[pos]
+        end
         ```
 
 * Ruboto Core
