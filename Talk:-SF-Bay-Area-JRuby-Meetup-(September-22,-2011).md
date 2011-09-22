@@ -372,7 +372,7 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         * Ruby, Rubygems, Rake
         * Android SDK & Platforms
         * Gems: ruboto-core & jruby-jars
-        * Path: JDK, Ant, Andorid, Gems bin
+        * Path: JDK, Ant, Android, Gems bin
     * Generating the basic app
 
         ```
