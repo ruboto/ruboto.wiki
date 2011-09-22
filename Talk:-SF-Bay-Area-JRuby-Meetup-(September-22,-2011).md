@@ -1,6 +1,6 @@
 # Talk for the SF Bay Area JRuby Meetup
 
-This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
+[Event Link](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
 
 ## Introduction to Ruboto and Android
 * 3 ways to do Ruby on Android
