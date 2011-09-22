@@ -314,6 +314,47 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 
     * Modify to hold our demo app
         * Copy demo scripts to assets
+        * Add About Dialog as first demo
+
+            ```ruby
+            require 'ruboto/activity'
+            require 'ruboto/widget'
+
+            ruboto_import_widgets :ScrollView, :TextView
+
+            $activity.start_ruboto_dialog "$about" do
+              setTitle "About The JRuby Meetup Demo"
+
+              def on_create(bundle)
+                self.content_view =
+                  scroll_view do
+                    tv = $activity.text_view :padding => [5,5,5,5],
+                                             :text => @message,
+                                             :text_size => 18,
+                                             :text_color => Java::android.graphics.Color::WHITE
+                    Java::android.text.util::Linkify.addLinks(tv, Java::android.text.util::Linkify::ALL)
+                  end
+              end
+
+            @message = %Q[This is a demo of Ruboto (JRuby on Android) created by Scott Moyer for the SF Bay Area JRuby Meetup (September 22, 2011). It consists of a series of demo scripts that you can view and run. For more information:
+
+            Wiki of demo:
+            https://github.com/ruboto/ruboto-core/wiki/Talk%3A-SF-Bay-Area-JRuby-Meetup-%28September-22%2C-2011%29
+
+            Meetup:
+            http://www.meetup.com/SF-Bay-Area-JRuby-Meetup
+
+            Ruboto Community:
+            http://www.ruboto.org
+
+            JRuby:
+            http://jruby.org
+
+            Android Development:
+            http://developer.android.com]
+            end
+            ```
+
         * Generate callback interfaces
 
             ```
