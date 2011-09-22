@@ -8,12 +8,13 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
     * Goals of Ruboto
     * Basics of Android
     * Challenges
-    * Basics of Ruboto (ruboto-irb/ruboto-core, callbacks, ruboto.rb, development environment)
+    * Basics of Ruboto (ruboto-irb/ruboto-core, callbacks, ruboto.rb)
 * Demo, Demo, Demo
     * Ruboto IRB
         * Webrick server (allow device interaction from remote machine)
         * Use server to demo several components of Android
     * Ruboto Core
+        * Setting up your environment
         * Build and run a basic app
         * Expand and run app
         * Build release version of app 
@@ -55,14 +56,12 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
 ## Demo, Demo, Demo
 * Ruboto IRB
     * Webrick server (demos use of stdlib, notification, service)
-        * Standard demo script to obtain remote access
-
-            [demo-irb-server.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-irb-server.rb)
+        * Standard demo script to obtain remote access: [demo-irb-server.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-irb-server.rb)
 
         * Extend demo to get access to demo scripts, uses [SyntaxHighlighter 3.0.83](http://alexgorbatchev.com/SyntaxHighlighter)
 
             ```ruby
-if $server
+            if $server
               class DemoListServlet < HTTPServlet::AbstractServlet
                 def list_page
                   %Q[
@@ -165,7 +164,7 @@ if $server
             ```
 
     * Activity:
-        * Domo Arigato, Mr. Ruboto
+        * Domo Arigato, Mr. Ruboto (basic ruboto activity)
 
             ```ruby
             require 'ruboto/activity'
@@ -188,7 +187,7 @@ if $server
             end
             ```
 
-        * Domo Arigato, Mr. Ruboto (version 2)
+        * Domo Arigato, Mr. Ruboto version 2 (use of widgets)
 
             ```ruby
             require 'ruboto/activity'
@@ -227,15 +226,9 @@ if $server
             end
             ```
 
-        * Camera/Picture
+        * Camera/Picture (implements interface), standard [demo-camera.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-camera.rb)
 
-            ```ruby
-            ```
-
-        * Open GL
-
-            ```ruby
-            ```
+        * Open GL (implements interface, shows open GL) [demo-opengl.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-opengl.rb)
 
         * Multiple Activities
 
