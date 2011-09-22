@@ -2,29 +2,6 @@
 
 This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
 
-## Plan
-* Introduction to Ruboto and Android
-    * 3 ways to do Ruby on Android
-    * Goals of Ruboto
-    * Basics of Android
-    * Challenges
-    * Basics of Ruboto (ruboto-irb/ruboto-core, callbacks, ruboto.rb)
-* Demo, Demo, Demo
-    * Ruboto IRB
-        * Webrick server (allow device interaction from remote machine)
-        * Use server to demo several components of Android
-    * Ruboto Core
-        * Setting up your environment
-        * Build and run a basic app
-        * Expand and run app
-        * Build release version of app 
-        * Publish app to market 
-* Where From Here?
-    * Links
-    * Key outstanding issues
-    * How to get involved
-* Q&A
-
 ## Introduction to Ruboto and Android
 * 3 ways to do Ruby on Android
     * Rhodes: Open source Ruby-based framework for cross-platform app development
@@ -489,4 +466,18 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         ```
 
 ## Where From Here?
-To do
+    * Key outstanding issues
+        * Start up speed
+        * Stack limitations
+        * Size (managed some now)
+        * Compiling ruby
+        * Generating byte code on the device
+        * Handling callbacks from libraries outside of core Android
+    * Links
+        * [ruboto.org](http://ruboto.org)
+        * [Google Group](http://groups.google.com/group/ruboto)
+        * [Github](https://github.com/ruboto)
+    * Getting involved
+        * Use it and let us know what is needed
+        * Create demo scripts/tutorials (features, gems)
+        * Work on the outstanding problems
