@@ -1,7 +1,7 @@
 # Talk for the SF Bay Area JRuby Meetup
 
-[Event Link](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
-[Prezi](http://prezi.com/3ioje-pb5fvv/domo-arigato-mr-ruboto/)
+* [Event Link](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
+* [Prezi](http://prezi.com/3ioje-pb5fvv/domo-arigato-mr-ruboto/)
 
 ## Introduction to Ruboto and Android
 * 3 ways to do Ruby on Android
