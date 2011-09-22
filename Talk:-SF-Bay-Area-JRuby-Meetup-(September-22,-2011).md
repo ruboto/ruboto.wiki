@@ -18,7 +18,7 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         * Expand and run app
         * Build release version of app 
         * Publish app to market 
-* Getting Involved
+* Where From Here?
     * Links
     * Key outstanding issues
     * How to get involved
@@ -53,17 +53,84 @@ This is a working document for an upcoming talk: [SF Bay Area JRuby Meetup](http
         * ruboto.rb - Device script encapsulating JRuby/Android intaraction
 
 ## Demo, Demo, Demo
-To do
-
 * Ruboto IRB
-    * Webrick server
-        * Use of stdlib
-        * Use of notification
-        * Use of service
-        * Remote access
+    * Webrick server (demos use of stdlib, notification, service)
+        * Standard demo script to obtain remote access
 
-        ```
-        ```
+            [demo-irb-server.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-irb-server.rb)
+
+        * Extend demo to get access to demo scripts, uses [SyntaxHighlighter 3.0.83](http://alexgorbatchev.com/SyntaxHighlighter)
+
+            ```ruby
+if $server
+              class DemoListServlet < HTTPServlet::AbstractServlet
+                def list_page
+                  %Q[
+                    <html>
+                      <body>
+                        <h2>Demos</h2>
+                        #{yield}
+                      </body>
+                    </html>
+                  ]
+                end
+
+                def do_GET(req, resp)
+                  resp.content_type = "text/html"
+                  resp.body = list_page do
+                    Dir.glob("demo/*.rb").sort.map do |i|
+                      unless File.directory?(i)
+                        $server.mount("/#{i}", DemoServlet, i)
+                        "<a href='/#{i}'>#{i.split('.')[1].split('-').map(&:capitalize).join(' ')}</a><br/>"
+                      end
+                    end.join
+                  end
+                end
+
+                def do_POST(req, resp)
+                  do_GET(req, resp)
+                end
+              end
+
+              class DemoServlet < HTTPServlet::AbstractServlet
+                def body(name="untitled.rb", script="")
+                  %Q[
+                    <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+                    <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+                      <head>
+                        <script type="text/javascript" src="/demo/shCore.js"></script>
+                        <script type="text/javascript" src="/demo/shBrushRuby.js"></script>
+                        <link type="text/css" rel="stylesheet" href="/demo/shCoreDefault.css"/>
+                        <script type="text/javascript">SyntaxHighlighter.all();</script>
+                      </head>
+                      <body style="background: white; font-family: Helvetica">
+                        <h1>#{name.split('.')[1].split('-').map(&:capitalize).join(' ')}</h1>
+
+                        <pre class="brush: ruby; toolbar: false; auto-links: false #{name.split('.').length > 3 ? ('; highlight: ' + name.split('.')[2].split('-').map(&:to_i).inspect) : ''}">#{HTMLUtils.escape(script)}</pre>
+                        <form action='/' method='post'>
+                          <input type='submit' value='Eval' />
+                          <br/>
+                          <textarea id='code' name='code' rows='1' cols='1'>#{HTMLUtils.escape(script)}</textarea>
+                        </form>
+                      </body>
+                    </html>
+                  ]
+                end
+
+                def do_GET(req, resp)
+                  resp.content_type = "text/html"
+                  name = @options[0] || "untitled.rb"
+                  script = File.exists?(name) ? IO.read(name) : ""
+                  resp.body = body(name, script)
+                end
+              end
+
+              $server.mount("/demos", DemoListServlet, nil)
+              puts "Demos mounted: http://#{ip_address}:#{SERVER_PORT}/demos"
+            else
+              puts "Mount failed: No server running"
+            end
+            ```
 
     * Intents: Opening 3rd-party apps
         * Camera
