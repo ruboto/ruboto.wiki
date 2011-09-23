@@ -36,7 +36,7 @@
     * Webrick server (demos use of stdlib, notification, service)
         * Standard demo script to obtain remote access: [demo-irb-server.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-irb-server.rb)
 
-        * Extend demo to get access to demo scripts, uses [SyntaxHighlighter 3.0.83](http://alexgorbatchev.com/SyntaxHighlighter)
+        * Extend demo to get access to demo scripts. Note: this assumes a subdirectory called "demo" that I added to contain the demo scripts, also uses [SyntaxHighlighter 3.0.83](http://alexgorbatchev.com/SyntaxHighlighter).
 
             ```ruby
             if $server
@@ -374,6 +374,7 @@
         * Android SDK & Platforms
         * Gems: ruboto-core & jruby-jars
         * Path: JDK, Ant, Android, Gems bin
+    * Note: To match the version of ruboto.rb in Ruboto IRB v0.6 I have created a fork of ruboto-core. Use this [gem](https://github.com/downloads/rscottm/ruboto-core/ruboto-core-0.4.1.dev.gem).
     * Generating the basic app
 
         ```
@@ -465,6 +466,14 @@
         ```
         rake release
         ```
+
+    * Getting to Market
+        * Requires a market account (one time $25)
+        * Will need:
+            * Screen shots (can use emulator)
+            * 512x512 image
+            * Description
+    * [Here's our app](https://market.android.com/details?id=org.rubyandroid.demo.jruby_meetup_demo)
 
 ## Where From Here?
 * Key outstanding issues
