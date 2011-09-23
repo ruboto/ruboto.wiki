@@ -270,7 +270,7 @@
             end
             ```
 
-    * Multiple Activities (create a script to list and run our demos)
+    * Multiple Activities: "One Script to Rule Them All" (create a script to list and run our demos)
 
         ```ruby
         require "ruboto.rb"
@@ -385,7 +385,7 @@
 
     * Modify to hold our demo app
         * Copy demo scripts to assets
-        * Add About Dialog as first demo
+        * Add About Dialog script as first demo
 
             ```ruby
             require 'ruboto/activity'
