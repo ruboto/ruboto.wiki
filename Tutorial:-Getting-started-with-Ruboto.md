@@ -4,14 +4,15 @@
 
 You should be familiar with the command line of your system.  This tutorial has been tested with the following setups
 
- Platform |    JDK   | JRuby | ruboto |  ant  |  Device  | API level | Tester |
-----------|----------|-------|--------|-------|----------|:---------:|--------|
-  OS X    | 1.6.0_26 | 1.6.4|0.4.0.rc.4|1.8.2 | emulator | android-10|[donv](https://github.com/donv)|
-  OS X    | 1.6.0_24 | 1.6.2 |  0.2.0 | 1.8.1 | emulator | android-7 |[donv](https://github.com/donv)|
-WinXP SP3 | 1.6.0_24 | 1.6.1 |  0.1.1 | 1.8.2 | emulator | android-7 |
-  OS X    | 1.6.0_24 | 1.6.0 |  0.1.0 |   ?   | emulator | android-7 |
-Ubuntu 10.10|1.6.0_24| 1.6.0 |  0.1.0 | 1.8.0 | emulator | android-7 |
-Ubuntu 11.04|1.6.0_22| 1.6.2 |  0.1.0 | 1.8.1 | emulator | android-7 |
+ Platform    |   JDK    | JRuby |  ruboto   |  ant  |  Device  | API level | Tester |
+------------ |----------|-------|-----------|-------|----------|-----------|--------|
+Ubuntu 10.04 | 1.6.0_20 | 1.6.4 | 0.4.0     | 1.8.2 | ZTE Blade| android-10|[Demizide](https://github.com/demizide)|
+  OS X       | 1.6.0_26 | 1.6.4 | 0.4.0.rc.4| 1.8.2 | emulator | android-10|[donv](https://github.com/donv)|
+  OS X       | 1.6.0_24 | 1.6.2 | 0.2.0     | 1.8.1 | emulator | android-7 |[donv](https://github.com/donv)|
+WinXP SP3    | 1.6.0_24 | 1.6.1 | 0.1.1     | 1.8.2 | emulator | android-7 |
+  OS X       | 1.6.0_24 | 1.6.0 | 0.1.0     |   ?   | emulator | android-7 |
+Ubuntu 10.10 | 1.6.0_24 | 1.6.0 | 0.1.0     | 1.8.0 | emulator | android-7 |
+Ubuntu 11.04 | 1.6.0_22 | 1.6.2 | 0.1.0     | 1.8.1 | emulator | android-7 |
 
 ## Clean Environment Setup (Ubuntu)
 
