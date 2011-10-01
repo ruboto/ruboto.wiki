@@ -23,3 +23,7 @@
 * How big is the footprint of the Ruboto runtime?
 
 > For ruboto core 0.4.0 a "Hello World" type application (apk) is less than 40KB. The application installed on the device is less than 100KB.  In addition you need the Ruboto Core platform app installed, which adds just above 9MB of installed disk space.  The Ruboto Core platform app is movable to the SDCARD.  Adding the dx library for JIT compilation would add up to 747KB.
+
+* Can apps developed with ruboto be sold on the Android Market?
+
+> Yes, like any other Android app.
