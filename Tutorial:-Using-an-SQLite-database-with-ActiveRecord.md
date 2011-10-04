@@ -251,7 +251,7 @@ end
 Update the scripts and restart the application:
 
 ```
-rake update_scripts:restart
+rake install start
 ```
 
 You should now see a list of people on your screen.
