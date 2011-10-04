@@ -255,3 +255,7 @@ rake update_scripts:restart
 ```
 
 You should now see a list of people on your screen.
+
+### TODO
+
+* Make the tutorial work with the Ruboto Core platform apk.  Currently, the AdapterJavaService cannot be loaded when JRuby is loaded from the platform apk.  The workaround is the --with-jruby switch on the "ruboto gen app" command.
