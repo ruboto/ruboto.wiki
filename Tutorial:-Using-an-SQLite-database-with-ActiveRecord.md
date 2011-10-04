@@ -81,7 +81,7 @@ require 'config'
 Do a full build and install the application:
 
 ```
-rake update_scripts:restart
+rake install start
 ```
 
 
