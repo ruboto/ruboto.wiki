@@ -3,6 +3,8 @@
 * [Event Link](http://www.meetup.com/SF-Bay-Area-JRuby-Meetup/events/30784761/)
 * [Prezi](http://prezi.com/3ioje-pb5fvv/domo-arigato-mr-ruboto/)
 * [Video](http://marakana.com/forums/android/general/492.html)
+* [App generated from this demo](https://market.android.com/details?id=org.rubyandroid.demo.jruby_meetup_demo)
+
 
 ## Introduction to Ruboto and Android
 * 3 ways to do Ruby on Android
