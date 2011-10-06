@@ -1,6 +1,3 @@
-## <font color="red">This tutorial is currently failing</font>
-See http://jira.codehaus.org/browse/JRUBY-5775 for more information.
-
 ## Our goal
 
 We want to access an SQLite database using ActiveRecord.
@@ -64,7 +61,7 @@ with_large_stack(:name => 'load active support'){require 'active_support'}
 with_large_stack(:name => 'load dependecies'){require 'active_support/dependencies'}
 
 if sdcard = $activity.get_external_files_dir(nil)
-  $: << SRC_DIR
+  $: << "#{sdcard.path}/scripts"
   ActiveSupport::Dependencies.autoload_paths << "#{sdcard.path}/scripts"
 end
 
