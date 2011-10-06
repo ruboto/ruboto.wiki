@@ -228,7 +228,7 @@ $activity.handle_create do |bundle|
 
   setup_content do
     linear_layout :orientation => LinearLayout::VERTICAL do
-      with_large_stack{@people = Person.all}
+      with_large_stack{@people = Person.order(:name).all}
       @list_view = list_view :list => @people.map{|s| s.name}
     end
   end
