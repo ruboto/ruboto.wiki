@@ -12,7 +12,7 @@ This tutorial has been tested with the following setups:
 
   ruboto  |ruboto-core| ActiveRecord | ARJDBC | Device     | Android| Tester |
 ----------|-----------|--------------|--------|------------|--------|--------|
-   0.4.0  |    0.4.3  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
+0.4.1.rc.1|   0.4.4   |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
 
 
 ## Create your project
@@ -142,9 +142,6 @@ connection_options = {
 ActiveRecord::Base.configurations = {
   ENVIRONMENT => connection_options,
 }
-
-require 'jruby'
-Java::arjdbc.jdbc.AdapterJavaService.new.basicLoad(JRuby.runtime)
 
 ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[ENVIRONMENT])
 ```
