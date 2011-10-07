@@ -12,7 +12,7 @@ This tutorial has been tested with the following setups:
 
   ruboto  |RubotoCore| ActiveRecord | ARJDBC | Device     | Android| Tester |
 ----------|----------|--------------|--------|------------|--------|--------|
-0.4.1.rc.2|   0.4.4  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
+0.4.1.rc.3|   0.4.5  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
 
 
 ## Create your project
