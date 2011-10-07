@@ -1,0 +1,17 @@
+New in version 0.4.1:
+
+Features:
+
+* Issue #74 Support JRuby 1.6.4
+* Issue #76 Update Ruboto Core to JRuby to 1.6.4
+* Issue #116 Direct installation of ruboto-core from GitHub
+* Issue #122 Make "rake update_scripts:restart" fall back to "rake install start" on non-rooted devices.
+
+Bugfixes:
+
+* Issue #115 Cannot list files in subdirectories in apk
+* Issue #120 NameError: cannot load Java class arjdbc.jdbc.AdapterJavaService when using RubotoCore
+
+You can find a complete list of issues here:
+
+https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=7
