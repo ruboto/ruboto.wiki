@@ -12,7 +12,7 @@ This tutorial has been tested with the following setups:
 
   ruboto  |RubotoCore| ActiveRecord | ARJDBC | Device     | Android| Tester |
 ----------|----------|--------------|--------|------------|--------|--------|
-0.4.1.rc.1|   0.4.4  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
+0.4.1.rc.2|   0.4.4  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
 
 
 ## Create your project
@@ -44,7 +44,7 @@ gem 'sqldroid'
 Build, install, and start the application:
 
 ```
-rake install start
+rake update_scripts:restart
 ```
 
 ## Configure load path
@@ -78,7 +78,7 @@ require 'config'
 Do a full build and install the application:
 
 ```
-rake install start
+rake update_scripts:restart
 ```
 
 
@@ -194,7 +194,7 @@ end
 Do a full build and install the application:
 
 ```
-rake install start
+rake update_scripts:restart
 ```
 
 This will take a while.
@@ -245,7 +245,7 @@ end
 Update the scripts and restart the application:
 
 ```
-rake install start
+rake update_scripts:restart
 ```
 
 You should now see a list of people on your screen.
