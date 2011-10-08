@@ -33,6 +33,6 @@
 * [Matz's Keynote at RubyConf2011](http://confreaks.net/videos/654-rubyconf2011-keynote-ruby-everywhere) - Ruboto mentioned at 23 minutes
 
 ## Contributing
+* [[Ruboto API Goals and Design]]
 * [[Testing Ruboto Core|Testing-ruboto-core]]
 * [[Release Process]]
-* [[Rethinking startup]]
