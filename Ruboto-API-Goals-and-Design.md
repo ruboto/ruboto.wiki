@@ -11,8 +11,10 @@ Place to discuss the goals and design options of the Ruboto API.
 # Specific Issues to Explore
 * Standard Callbacks
 * Intent Fired Contexts: Activity and Service
+* Special Case: BroadcastReceiver
 * Start Up
 * Building UIs
+* Preferences
 
 # Standard Callbacks 
 ### Problem
@@ -21,9 +23,6 @@ There are many situations where we need Java code to pass control over to Ruby. 
 * Most "on" methods in classes like Activity, Service, and View
 * All methods for interfaces (JRuby handles interfaces with a single method with a simple Proc)
 * Abstract methods in classes and abstract classes
-
-
-More soon
 
 ### Example
 For this example we'll use the android.opengl.GLSurfaceView.Renderer interface. A full demo using this interface can be found in [Ruboto IRB's demo-opengl.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-opengl.rb).
@@ -69,6 +68,13 @@ end
 
 ### Proposed Solution
 
+* Create a new_with_callbacks class method that takes a block with callback method definitions
+    * Create a new instance and evaluate the block on the instance 
+    * Use standard ruby def to define methods
+    * Call a method to configure the callback methods (i.e., let the Java instance know about them)
+* Problems:
+    * Using new_with_callbacks and instance_eval instead of the more standard "class <<" (but does accomplish everything in one call)
+
 ```ruby
 ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
 
@@ -88,13 +94,16 @@ end
 ```
 
 ### Other Options
-Todo
+
+* Define methods on a Ruby class instead of an instance
+    * Requires a unique Java class for each use
+    * May need to modify callback Java classes to load a script
+    * Need to tell the Java instance about the callback methods defined (or remove the need for this step) 
+    * Problem: Requires recompiling for each new class
+* Define callback methods on a Ruby module
+    * Include the module on an instance
+    * Set up callbacks during include
+    * Problem: still not very standard Ruby
 
 # Intent Fired Contexts: Activity and Service
-Todo
-
-# Start Up
-Todo
-
-# Building UIs
 Todo
