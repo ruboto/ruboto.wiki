@@ -17,8 +17,11 @@ Place to discuss the goals and design options of the Ruboto API.
 # Standard Callbacks 
 ### Problem
 There are many situations where we need the Java side to pass control over to Ruby. This is the primary problem that Ruboto needs to solve. Since we cannot generate Java classes on the fly, we must create Java classes that we can instruct to pass control back to Ruby. This includes:
+
 * Most "on" methods in classes like Activity, Service, and View
+
 * All methods for interfaces
+
 More soon
 
 
