@@ -45,10 +45,9 @@ This opens up the three methods in the interface for calling back into Ruby:
 * After handle_surface_changed is called, calls to the Java-side method onSurfaceChanged will execute the block passed to handle_surface_changed. 
 * You do not have to define block for all of the Java methods. If you do not call the handle, then Ruby will not be notified when the Java method is called. 
 * Note: the blocks are associated with a single instance of RubotoGLSurfaceViewRenderer. If you need a second instance, just create it and execute handle calls for that instance.
-
-Problems:
-
-
+* Problems:
+    * Using ruby method calls to set up methods instead of the more standard "def"
+    * The relationship between handle call and Java method is not clear (e.g., some callbacks do not start with "on")
 
 ```ruby
 ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
