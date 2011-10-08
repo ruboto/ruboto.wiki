@@ -8,7 +8,7 @@ Place to discuss the goals and design options of the Ruboto API.
 * Minimize Java code (i.e., not forced to recompile to expand app) 
 * Design code to work in both Ruboto IRB and Ruboto Core (as few changes as possible)
 
-# Specific Issues to Explore
+## Specific Issues to Explore
 * Standard Callbacks
 * Intent Fired Contexts: Activity and Service
 * Special Case: BroadcastReceiver
