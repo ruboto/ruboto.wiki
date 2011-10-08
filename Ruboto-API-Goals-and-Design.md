@@ -16,20 +16,77 @@ Place to discuss the goals and design options of the Ruboto API.
 
 # Standard Callbacks 
 ### Problem
-There are many situations where we need the Java side to pass control over to Ruby. This is the primary problem that Ruboto needs to solve. Since we cannot generate Java classes on the fly, we must create Java classes that we can instruct to pass control back to Ruby. This includes:
+There are many situations where we need Java code to pass control over to Ruby. This is the primary problem that Ruboto needs to solve. Since we cannot generate Java classes on the fly, we must create Java classes that we can instruct to pass control back to Ruby. This includes:
 
 * Most "on" methods in classes like Activity, Service, and View
+* All methods for interfaces (JRuby handles interfaces with a single method with a simple Proc)
+* Abstract methods in classes and abstract classes
 
-* All methods for interfaces
 
 More soon
 
+### Example
+For this example we'll use the android.opengl.GLSurfaceView.Renderer interface. A full demo using this interface can be found in [Ruboto IRB's demo-opengl.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-opengl.rb).
+
+```
+ruboto gen interface android.opengl.GLSurfaceView.Renderer --name RubotoGLSurfaceViewRenderer
+```
+
+This opens up the three methods in the interface for calling back into Ruby:
+
+* onDrawFrame
+* onSurfaceChanged
+* onSurfaceCreated
 
 ### Current Solution
-Todo
+
+* handle_<something> sets up the callback
+* Ruboto takes the block passed to the handle method and assigns it to the Java instance
+* After handle_surface_changed is called, calls to the Java-side method onSurfaceChanged will execute the block passed to handle_surface_changed. 
+* You do not have to define block for all of the Java methods. If you do not call the handle, then Ruby will not be notified when the Java method is called. 
+* Note: the blocks are associated with a single instance of RubotoGLSurfaceViewRenderer. If you need a second instance, just create it and execute handle calls for that instance.
+
+Problems:
+
+
+
+```ruby
+ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
+
+@renderer = RubotoGLSurfaceViewRenderer.new
+
+@renderer.handle_draw_frame do |gl|
+  # Some code
+end
+
+@renderer.handle_surface_changed do |gl, width, height|
+  # Some code
+end
+
+@renderer.handle_surface_created do |gl, config|
+  # Some code
+end
+```
 
 ### Proposed Solution
-Todo
+
+```ruby
+ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
+
+@renderer = RubotoGLSurfaceViewRenderer.new_with_callbacks do
+  def on_draw_frame(gl)
+    # Some code
+  end
+
+  def om_surface_changed(gl, width, height)
+    # Some code
+  end
+
+  def on_surface_created(gl, config)
+    # Some code
+  end
+end
+```
 
 ### Other Options
 Todo
