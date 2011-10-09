@@ -46,8 +46,8 @@ This opens up the three methods in the interface for calling back into Ruby:
 * You do not have to define block for all of the Java methods. If you do not call the handle, then Ruby will not be notified when the Java method is called. 
 * Note: the blocks are associated with a single instance of RubotoGLSurfaceViewRenderer. If you need a second instance, just create it and execute handle calls for that instance.
 * Problems:
-    * Using ruby method calls to set up methods instead of the more standard "def"
-    * The relationship between handle call and Java method is not clear (e.g., some callbacks do not start with "on")
+    * Violates Goal #3: Using ruby method calls to set up methods instead of the more standard "def"
+    * Violates Goal #2: The relationship between handle call and Java method is not clear (e.g., some callbacks do not start with "on")
 
 ```ruby
 ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
@@ -74,7 +74,7 @@ end
     * Use standard ruby def to define methods
     * Call a method to configure the callback methods (i.e., let the Java instance know about them)
 * Problems:
-    * Using new_with_callbacks and instance_eval instead of the more standard "class <<" (but does accomplish everything in one call)
+    * Violates Goal #3 (although much less the current approach):Using new_with_callbacks and instance_eval instead of the more standard "class <<" (but does accomplish everything in one call)
 
 ```ruby
 ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
@@ -100,7 +100,10 @@ end
     * Requires a unique Java class for each use
     * May need to modify callback Java classes to load a script
     * Need to tell the Java instance about the callback methods defined (or remove the need for this step) 
-    * Problem: Requires recompiling for each new class
+    * Problems:
+        * Violates Goal #4: Requires recompiling for each new class
+        * Violates Goal #5: Code will not run on both IRB and Core
+        * (?) Violates Goal #3: I don't know a good way to set up callbacks without creating messy Ruby
 * Define callback methods on a Ruby module
     * Include the module on an instance
     * Set up callbacks during include
