@@ -87,7 +87,7 @@ ruboto_import "<mypackage>.RubotoGLSurfaceViewRenderer"
   def on_surface_changed(gl, width, height)
     # Some code
   end
-
+    
   def on_surface_created(gl, config)
     # Some code
   end
