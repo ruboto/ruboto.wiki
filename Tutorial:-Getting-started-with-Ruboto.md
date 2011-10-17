@@ -205,6 +205,8 @@ If you want the application completely reinstalled use:
 
     rake install:clean start
 
+*Note:* Before the release of Ruboto-Core 0.4.1, an emulator was unable to download the Ruboto-Core platform apk from the Android Market. See the discussion thread [How does ruboto-core share its data with the ruboto apps?](http://groups.google.com/group/ruboto/browse_thread/thread/62637426f3b08846) for information on installing the Ruboto-Core platform apk manually.
+
 ### Updating scripts in development
 When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is one of:
 
