@@ -11,6 +11,7 @@ Bugfixes:
 
 * Issue #115 Cannot list files in subdirectories in apk
 * Issue #120 NameError: cannot load Java class arjdbc.jdbc.AdapterJavaService when using RubotoCore
+* Issue #123 Unable to load file from APK subdirectory by full path
 
 You can find a complete list of issues here:
 
