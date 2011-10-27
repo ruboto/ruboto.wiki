@@ -6,6 +6,7 @@ Features:
 * Issue #76 Update Ruboto Core to JRuby to 1.6.4
 * Issue #116 Direct installation of ruboto-core from GitHub
 * Issue #122 Make "rake update_scripts:restart" fall back to "rake install start" on non-rooted devices.
+* Support for Anroid SDK 14
 
 Bugfixes:
 
