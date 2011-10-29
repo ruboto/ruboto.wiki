@@ -97,7 +97,8 @@ end
 ### Other Options
 
 * Define methods on a Ruby class instead of an instance
-    * Requires a unique Java class for each use
+    * If we could just subclass a Java class in JRuby, then this would be a great solution. It seems to work outside of Android (need to experiment more), but I get an error when creating a new instance.
+    * Without this, we require a unique Java class for each use
     * May need to modify callback Java classes to load a script
     * Need to tell the Java instance about the callback methods defined (or remove the need for this step) 
     * Problems:
