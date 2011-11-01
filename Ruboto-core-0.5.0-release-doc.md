@@ -7,6 +7,7 @@ Features:
 * Issue #116 Direct installation of ruboto-core from GitHub
 * Issue #122 Make "rake update_scripts:restart" fall back to "rake install start" on non-rooted devices.
 * Issue #125 Support for Android SDK 14
+* Issue #127 Support for Android 4 api level 14
 
 Bugfixes:
 
