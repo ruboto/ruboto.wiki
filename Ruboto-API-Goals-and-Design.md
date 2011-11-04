@@ -97,9 +97,9 @@ end
 ### Other Options
 
 * Define methods on a Ruby class instead of an instance
-    * If we could just subclass a Java class in JRuby, then this would be a great solution. It seems to work outside of Android (need to experiment more), but I get an error when creating a new instance.
-    * Without this, we require a unique Java class for each use
-    * May need to modify callback Java classes to load a script
+    * If we could just subclass a Java class in JRuby, then this would be a great solution. It seems to work outside of Android (need to experiment more), but I get an error when creating the new instance on Android.
+    * Without this, we require a unique Java class for each use.
+    * May need to modify callback Java classes to load a script.
     * Need to tell the Java instance about the callback methods defined (or remove the need for this step) 
     * Problems:
         * Violates Goal #4: Requires recompiling for each new class
@@ -111,4 +111,22 @@ end
     * Problem: still not very standard Ruby
 
 # Intent Fired Contexts: Activity and Service
-Todo
+### Problem
+In one sense, Activities and Services are similar to other callback classes and need to be configured to call into the script engine when Java methods are called. Activities and Services pose a special challenge. though, because we do not instantiate them directly. Instead, we fire an Intent and Android takes care of creating an an instance for us. This means that, in addition to the standard callback problems above, we have the following problems:
+
+* Need to tie methods to instances that we may not yet have a pointer.
+* These are not classes that could be created on the fly because they need to be declared in the Manifest.
+* Note: BroadcastReceiver does not really fit with Activities and Services because we can instantiate them directly.
+
+### Current Solution
+
+* start_ruboto_activity was created for Ruboto IRB.
+    * Takes a block containing code that save to later be evaluated on the new instance
+    * Fires an Intent to create a new RubotoActivity
+    * The new RubotoActivity calls back (initialize_activity) so the instance is known
+    * The block is evaluated on the new instance
+* handle_create was created for ruboto core
+    * Evaluates a block on a new Activity or Service
+    * Assumes the instance exists before the code is loaded and evaluated (i.e., Activities or Services created by ruboto core)
+
+More soon...
