@@ -34,15 +34,15 @@ sudo apt-get -y install ruby rubygems rake
 * Determine the current Android SDK revision and install location, then install Android:
 
 ```
-ANDROID_REVISION=12
+ANDROID_REVISION=15
 ANDROID_LOCATION=/usr/local/lib
 
 cd $ANDROID_LOCATION 
-sudo wget http://dl.google.com/android/android-sdk_r$ANDROID_REVISION-linux_x86.tgz
-sudo tar -xzvf android-sdk_r$ANDROID_REVISION-linux_x86.tgz
-sudo rm android-sdk_r$ANDROID_REVISION-linux_x86.tgz
-sudo $ANDROID_LOCATION/android-sdk-linux_x86/tools/android update sdk -u -t platform-tool
-sudo $ANDROID_LOCATION/android-sdk-linux_x86/tools/android update sdk -u -t platform
+sudo wget http://dl.google.com/android/android-sdk_r$ANDROID_REVISION-linux.tgz
+sudo tar -xzvf android-sdk_r$ANDROID_REVISION-linux.tgz
+sudo rm android-sdk_r$ANDROID_REVISION-linux.tgz
+sudo $ANDROID_LOCATION/android-sdk-linux/tools/android update sdk -u -t platform-tool
+sudo $ANDROID_LOCATION/android-sdk-linux/tools/android update sdk -u -t platform
 ```
 
 * Finally, add binary locations to PATH for Android and Rubygems:
@@ -50,7 +50,7 @@ sudo $ANDROID_LOCATION/android-sdk-linux_x86/tools/android update sdk -u -t plat
 ```
 cd ~
 echo -e "\n##############################################\n#\n# PATH Additions\n#\n\n"  >> .bashrc
-echo "ANDROID_HOME=$ANDROID_LOCATION/android-sdk-linux_x86" >> .bashrc
+echo "ANDROID_HOME=$ANDROID_LOCATION/android-sdk-linux" >> .bashrc
 echo "RUBY_GEM_HOME=/var/lib/gems/1.8" >> .bashrc
 echo -e "PATH=$""PATH:$""ANDROID_HOME/tools:$""ANDROID_HOME/platform-tools:$""RUBY_GEM_HOME/bin\n" >> .bashrc
 source .bashrc
@@ -86,10 +86,10 @@ http://download.oracle.com/otn-pub/java/jdk/6u26-b03/jdk-6u26-windows-i586.exe
 http://www.eng.lsu.edu/mirrors/apache/ant/binaries/apache-ant-1.8.2-bin.zip
 ```
 
-* And now get [Android](http://developer.android.com/sdk/index.html). I ended up just using the archive. The installer failed to find the JDK I had installed (even when it was in the PATH), so I'm guessing it just checks the default installation location. Extract the archive into c:\dev. Open up the android-sdk_r12-windows directory and move the android-sdk-windows directory up into c:\dev, and then remove android-sdk_r12-windows.  I used the following archive:
+* And now get [Android](http://developer.android.com/sdk/index.html). I ended up just using the archive. The installer failed to find the JDK I had installed (even when it was in the PATH), so I'm guessing it just checks the default installation location. Extract the archive into c:\dev. Open up the android-sdk_r15-windows directory and move the android-sdk-windows directory up into c:\dev, and then remove android-sdk_r15-windows.  I used the following archive:
 
 ```
-http://dl.google.com/android/android-sdk_r12-windows.zip
+http://dl.google.com/android/android-sdk_r15-windows.zip
 ```
 
 * Add the following information to your Environment (Start -> Computer -> Properties -> Advanced system settings -> Environment Variables...):
