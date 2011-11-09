@@ -39,7 +39,8 @@ ANDROID_LOCATION=/usr/local/lib
 
 cd $ANDROID_LOCATION 
 sudo wget http://dl.google.com/android/android-sdk_r$ANDROID_REVISION-linux.tgz
-sudo tar -xzvf android-sdk_r$ANDROID_REVISION-linux.tgz
+sudo tar --no-same-owner -xzvf android-sdk_r$ANDROID_REVISION-linux.tgz
+sudo chmod -R a+xr android-sdk-linux
 sudo rm android-sdk_r$ANDROID_REVISION-linux.tgz
 sudo $ANDROID_LOCATION/android-sdk-linux/tools/android update sdk -u -t platform-tool
 sudo $ANDROID_LOCATION/android-sdk-linux/tools/android update sdk -u -t platform
