@@ -6,6 +6,7 @@ You should be familiar with the command line of your system.  This tutorial has 
 
 **Platform** | **JDK**  |**JRuby**| **ruboto**|**ant**|**Device**|**API level**|**Tester**|
 ------------ |----------|---------|-----------|-------|----------|-------------|----------|
+Ubuntu 11.10 | 1.6.23   |  1.6.5  | 0.5.1     | 1.8.2 |Chromebook| android-12  |rscottm|
 Ubuntu 10.04 | 1.6.0_20 |  1.6.4  | 0.4.0     | 1.8.2 | ZTE Blade| android-10  |[Demizide](https://github.com/demizide)|
   OS X       | 1.6.0_26 |  1.6.4  | 0.4.0.rc.4| 1.8.2 | emulator | android-10  |[donv](https://github.com/donv)|
   OS X       | 1.6.0_24 |  1.6.2  | 0.2.0     | 1.8.1 | emulator | android-7   |[donv](https://github.com/donv)|
@@ -56,6 +57,8 @@ echo "RUBY_GEM_HOME=/var/lib/gems/1.8" >> .bashrc
 echo -e "PATH=$""PATH:$""ANDROID_HOME/tools:$""ANDROID_HOME/platform-tools:$""RUBY_GEM_HOME/bin\n" >> .bashrc
 source .bashrc
 ```
+
+* Note: You run the android binary for multiple reasons (generate projects, create emulators, download platforms). If you're downloading platforms, run android as root. 
 
 ## Clean Environment Setup (Windows)
 
@@ -165,6 +168,16 @@ emulator -avd Android_2.1
 Or if you want to install it with JRuby
 
     jruby -S gem install ruboto-core jruby-jars
+
+Note: As of 11/9/2011, installing the ruboto-core gem will pull in the cronic gem (v 0.6.5). There is a bug in the date format in the gemspec. To get it to work you will need to edit the gemspec changing
+```ruby
+s.date = %q{2011-11-05 00:00:00.000000000Z} 
+```
+
+to 
+```ruby
+s.date = %q{2011-11-05} 
+```
 
 ## First app
 
