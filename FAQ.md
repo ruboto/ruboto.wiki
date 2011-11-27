@@ -27,3 +27,12 @@
 * Can apps developed with ruboto be sold on the Android Market?
 
 > Yes, like any other Android app.
+
+* Is it possible to include JRuby within my apk in order to remove the additional steps from a user using an app?
+
+> Yes. You can include JRuby in your app in two ways:
+>
+>   1. Include the **--with-jruby** flag when you create your app with **ruboto gen app**
+>   2. After generating an app you can type **ruboto update jruby --force** and the two jars will be included in your libs directory.
+>
+> If you would like to remove JRuby from your app, just delete *libs/jruby-*.jar* from your project.
