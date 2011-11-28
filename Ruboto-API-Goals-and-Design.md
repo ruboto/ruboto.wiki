@@ -128,5 +128,8 @@ In one sense, Activities and Services are similar to other callback classes and 
 * handle_create was created for ruboto core
     * Evaluates a block on a new Activity or Service
     * Assumes the instance exists before the code is loaded and evaluated (i.e., Activities or Services created by ruboto core)
+* Problems:
+    * Two similar but not equal way to set up callbacks
+    * Not ideal to use method/block to define callback methods instead of a class
 
 More soon...
