@@ -1,0 +1,14 @@
+New in version 0.5.2:
+
+Features:
+
+* Issue #31 Only re-dex class files if class files have changed
+* Issue #133 Support for Android 4.0.3 api level 15
+
+Bugfixes:
+
+* Issue #131 Fixed 'rake update_scripts' by adding external scripts dir to load path
+
+You can find a complete list of issues here:
+
+https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=8
