@@ -1,4 +1,4 @@
-ruboto-core is released as a RubyGem.  We plan to release minor level versions when JRuby or Android have a minor release, or we have a new killer feature, and patch level versions whenever JRuby or Android have a patch level release or we have important bug fixes.
+Ruboto is released as a RubyGem.  We plan to release minor level versions when JRuby or Android have a minor release, or we have a new killer feature, and patch level versions whenever JRuby or Android have a patch level release or we have important bug fixes.
 
 ## Before release
 
@@ -28,26 +28,26 @@ The gem is built with
 `rake gem` or simply `rake`.
 
 ## Release
-The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto-core ) with
+The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto ) with
 `rake release`
 
 ## Post release announcement
 Release announcement should be posted on
 
 * [ruboto mailing list](http://groups.google.com/group/ruboto)
-* [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] ruboto-core M.m.p released!)
+* [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] Ruboto M.m.p released!)
 * Ruby lang mailing list?
 * http://www.reddit.com/r/ruby/
 * Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) 
 
-The release announcement should include the short description of ruboto and ruboto-core, the list of features and bugfixes in this release, and how to install and use ruboto-core.
+The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
 
 ```
-Subject: [ANN] ruboto-core M.m.p released!
+Subject: [ANN] Ruboto M.m.p released!
 
-The Ruboto team is proud to announce the release of ruboto-core M.m.p.
+The Ruboto team is proud to announce the release of Ruboto M.m.p.
 
-ruboto-core is a framework for writing full Android apps in Ruby. It includes support libraries and generators for creating projects, classes, tests, and more.
+Ruboto is a framework for writing full Android apps in Ruby. It includes support libraries and generators for creating projects, classes, tests, and more.
 
 ---- INSERT RELEASE DOC BELOW HERE ----
 New in this version:
@@ -66,7 +66,7 @@ https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=1
 
 Installation:
 
-To use ruboto-core, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
+To use Ruboto, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
 
 gem install ruboto
 
