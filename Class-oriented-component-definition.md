@@ -1,12 +1,12 @@
 ## Utopia
-This page seeks to define the API for defining Activities, Services, BroadcastReceivers and other callback objects without regarding implementation limitations in the first phase.  That will come later.
-
+This page seeks to define the API for defining Activities, Services, BroadcastReceivers and other callback objects using concepts that are as close as possible to the Java way of doing it.  We will do this without regarding implementation limitations in the first phase.  That will come later.
 
 ## Activity
+
 ```ruby
 require 'ruboto/activity'
 
-class My Activity
+class MyActivity < RubotoActivity
   def on_create
     ...
   end
@@ -18,6 +18,15 @@ class My Activity
   ...
 end
 ```
+
+The activity can be started from the declaration in the AndroidManifest using Intent or by starting it programmatically:
+
+```ruby
+require 'ruboto/activity'
+require 'my_activity'
+start_ruboto_activity(MyActivity.new)
+```
+
 
 
 ## Service
