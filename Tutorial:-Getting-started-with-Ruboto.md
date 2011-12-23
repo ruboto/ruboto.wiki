@@ -161,15 +161,15 @@ android -s create avd -f -n Android_2.1 -t android-7 --sdcard 64M
 emulator -avd Android_2.1
 ```
 
-## Install ruboto-core and jruby-jars
+## Install ruboto and jruby-jars
 
-    gem install ruboto-core jruby-jars
+    gem install ruboto jruby-jars
 
 Or if you want to install it with JRuby
 
-    jruby -S gem install ruboto-core jruby-jars
+    jruby -S gem install ruboto jruby-jars
 
-Note: As of 11/9/2011, installing the ruboto-core gem will pull in the cronic gem (v 0.6.5). There is a bug in the date format in the gemspec. To get it to work you will need to edit the gemspec changing
+Note: As of 11/9/2011, installing the ruboto gem will pull in the cronic gem (v 0.6.5). There is a bug in the date format in the gemspec. To get it to work you will need to edit the gemspec changing
 ```ruby
 s.date = %q{2011-11-05 00:00:00.000000000Z} 
 ```
@@ -219,7 +219,7 @@ If you want the application completely reinstalled use:
 
     rake install:clean start
 
-*Note:* Before the release of Ruboto-Core 0.4.1, an emulator was unable to download the Ruboto-Core platform apk from the Android Market. See the discussion thread [Where is the ruboto-core.apk other than the market?](http://groups.google.com/group/ruboto/browse_thread/thread/35f7c3c357a94ff3) for information on installing the Ruboto-Core platform apk manually.
+*Note:* Before the release of ruboto-core 0.4.1, an emulator was unable to download the RubotoCore platform apk from the Android Market. See the discussion thread [Where is the RubotoCore.apk other than the market?](http://groups.google.com/group/ruboto/browse_thread/thread/35f7c3c357a94ff3) for information on installing the RubotoCore platform apk manually.
 
 ### Updating scripts in development
 When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is one of:
