@@ -4,6 +4,7 @@ Features:
 
 * Issue #31 Only re-dex class files if class files have changed
 * Issue #133 Support for Android 4.0.3 api level 15
+* Issue #136 Rename gem to "ruboto"
 
 Bugfixes:
 
