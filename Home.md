@@ -4,15 +4,6 @@
 
 Android SDK Release 16 has severe bugs that make it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.
 
-## Release Docs
-* [[ruboto-core 0.5.2 release doc]] - *DRAFT*
-* [[ruboto-core 0.5.0 release doc]]
-* [[ruboto-core 0.4.0 release doc]]
-* [[ruboto-core 0.3.3 release doc]]
-* [[ruboto-core 0.3.0 release doc]]
-* [[ruboto-core 0.2.0 release doc]]
-* Take a look at the [[list of pages|_pages]]
-
 ## Using ruboto-core
 * [[FAQ]]
 * [[Tutorial: Getting started with Ruboto]]
@@ -37,6 +28,15 @@ Android SDK Release 16 has severe bugs that make it unusable with Ruboto.  Postp
 ## Video Mentions
 * [Interview with Andy Glover](http://www.app47.com/2011/09/08/app47-cto-andy-glover-interviewed-for-ibm-developerworks/) - Ruboto mentioned after 15 minutes
 * [Matz's Keynote at RubyConf2011](http://confreaks.net/videos/654-rubyconf2011-keynote-ruby-everywhere) - Ruboto mentioned at 23 minutes
+
+## Release Docs
+* [[ruboto-core 0.5.2 release doc]] - *DRAFT*
+* [[ruboto-core 0.5.0 release doc]]
+* [[ruboto-core 0.4.0 release doc]]
+* [[ruboto-core 0.3.3 release doc]]
+* [[ruboto-core 0.3.0 release doc]]
+* [[ruboto-core 0.2.0 release doc]]
+* Take a look at the [[list of pages|_pages]]
 
 ## Contributing
 * [[Ruboto API Goals and Design]]
