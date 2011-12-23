@@ -2,7 +2,7 @@
 
 # Warning!
 
-Android SDK Release 16 has severe bugs that make it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.
+Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.
 
 ## Using ruboto-core
 * [[FAQ]]
