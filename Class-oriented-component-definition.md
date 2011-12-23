@@ -57,11 +57,12 @@ end
 
 
 ## Callbacks
+
 ```ruby
 require 'ruboto/callback'
 
-class MyCallBack
-  ruboto_callback_for SomeAndroidClass
+class MyCallBack < RubotoCallback
+  callbacks_for android.opengl.GLSurfaceView.Renderer
 
   def on_some_event
     ...
