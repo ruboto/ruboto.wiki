@@ -40,5 +40,5 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 
 ## Contributing
 * [[Ruboto API Goals and Design]]
-* [[Testing Ruboto Core|Testing-ruboto-core]]
+* [[Testing Ruboto|Testing-ruboto]]
 * [[Release Process]]
