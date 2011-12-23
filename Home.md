@@ -1,5 +1,10 @@
 # Welcome to the ruboto-core wiki!
 
+# Warning!
+
+Android SDK Release 16 has severe bugs that make it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.
+
+## Release Docs
 * [[ruboto-core 0.5.2 release doc]] - *DRAFT*
 * [[ruboto-core 0.5.0 release doc]]
 * [[ruboto-core 0.4.0 release doc]]
