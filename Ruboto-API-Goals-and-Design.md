@@ -204,4 +204,4 @@ end
 
 ### Class Oriented Solution
 
-[Class Oriented Component Definition] seeks to define the API for defining Activities, Services, BroadcastReceivers and other callback objects without regarding implementation limitations in the first phase.  That will come later.
+[[Class Oriented Component Definition]] seeks to define the API for defining Activities, Services, BroadcastReceivers and other callback objects without regarding implementation limitations in the first phase.  That will come later.
