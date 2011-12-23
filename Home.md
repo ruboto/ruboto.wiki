@@ -1,10 +1,10 @@
-# Welcome to the ruboto-core wiki!
+# Welcome to the Ruboto wiki!
 
 # Warning!
 
 Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.  The last OK version of the Android SDK i release 15.
 
-## Using ruboto-core
+## Using Ruboto
 * [[FAQ]]
 * [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
@@ -17,7 +17,7 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 * [[Tutorial: Using Bundler]]
 * [[Tutorial: Making a Spycam]] - *NEW!*
 * [[Publishing to the Market]] - *NEW!*
-* [API Docs (auto-generated internals of ruboto-core gem)](http://rubydoc.info/gems/ruboto-core/)
+* [API Docs (auto-generated internals of ruboto gem)](http://rubydoc.info/gems/ruboto/)
 * [[Source Code hacking]]
 
 ## Articles and Talks
@@ -30,7 +30,7 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 * [Matz's Keynote at RubyConf2011](http://confreaks.net/videos/654-rubyconf2011-keynote-ruby-everywhere) - Ruboto mentioned at 23 minutes
 
 ## Release Docs
-* [[ruboto-core 0.5.2 release doc]] - *DRAFT*
+* [[ruboto 0.5.2 release doc]] - *DRAFT*
 * [[ruboto-core 0.5.0 release doc]]
 * [[ruboto-core 0.4.0 release doc]]
 * [[ruboto-core 0.3.3 release doc]]
