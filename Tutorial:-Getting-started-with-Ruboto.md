@@ -163,7 +163,7 @@ emulator -avd Android_2.1
 
 ## Install ruboto and jruby-jars
 
-    gem install ruboto jruby-jars
+    gem install ruboto
 
 Or if you want to install it with JRuby
 
