@@ -17,4 +17,4 @@ Bugfixes:
 
 You can find a complete list of issues here:
 
-https://github.com/ruboto/ruboto-core/issues?state=closed&milestone=7
+https://github.com/ruboto/ruboto/issues?state=closed&milestone=7
