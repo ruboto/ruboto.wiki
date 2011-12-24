@@ -2,15 +2,15 @@
 
 Yes.
 
-### Does ruboto expose the complete Android API?
+### Does Ruboto expose the complete Android API?
 
 Yes, as far as we know.
 
-### Can I use Java source in a ruboto project? / Can I add ruby source to a Java Android project?
+### Can I use Java source in a Ruboto project? / Can I add ruby source to a Java Android project?
 
-Yes.  A ruboto project *IS* an Android Java project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
+Yes.  A Ruboto project *IS* an Android Java project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
 
-### Does ruboto support JIT compilation to Dalvik byte code?
+### Does Ruboto support JIT compilation to Dalvik byte code?
 
 headius: 
 
@@ -18,15 +18,15 @@ headius:
 
 Generation of Dalvik byte code is being tracked at [[http://code.google.com/p/android/issues/detail?id=6322]].
 
-### How fast does a ruboto app start up?
+### How fast does a Ruboto app start up?
 
-A progress dialog or splash screen is displayed within a second.  The full app is available within a few seconds.  Work is being done on improving ruboto app startup time.  We are tracking typical startup time on different devices at http://ruboto-startup.heroku.com/
+A progress dialog or splash screen is displayed within a second.  The full app is available within a few seconds.  Work is being done on improving Ruboto app startup time.  We are tracking typical startup time on different devices at http://ruboto-startup.heroku.com/
 
 ### How big is the footprint of the Ruboto runtime?
 
-For ruboto core 0.4.0 a "Hello World" type application (apk) is less than 40KB. The application installed on the device is less than 100KB.  In addition you need the Ruboto Core platform app installed, which adds just above 9MB of installed disk space.  The Ruboto Core platform app is movable to the SDCARD.  Adding the dx library for JIT compilation would add up to 747KB.
+For ruboto-core 0.4.0 a "Hello World" type application (apk) is less than 40KB. The application installed on the device is less than 100KB.  In addition you need the Ruboto Core platform app installed, which adds just above 9MB of installed disk space.  The Ruboto Core platform app is movable to the SDCARD.  Adding the dx library for JIT compilation would add up to 747KB.
 
-### Can apps developed with ruboto be sold on the Android Market?
+### Can apps developed with Ruboto be sold on the Android Market?
 
 Yes, like any other Android app.
 
