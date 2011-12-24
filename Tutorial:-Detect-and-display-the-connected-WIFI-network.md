@@ -37,7 +37,7 @@ rake install
 You should see an application called "Wifi Detector" in your application list on the device.
 Try starting it.  You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
-![A fresh app](https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png)
+![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 # Do some small changes
 
@@ -71,11 +71,11 @@ to
 
 Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and res/drawable-ldpi .
   
-![Ruboto Logo 72x72](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/icon.png
+![Ruboto Logo 72x72](https://github.com/ruboto/ruboto/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/icon.png
   
-![Ruboto Logo 48x48](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/icon.png
+![Ruboto Logo 48x48](https://github.com/ruboto/ruboto/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/icon.png
   
-![Ruboto Logo 36x36](https://github.com/ruboto/ruboto-core/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
+![Ruboto Logo 36x36](https://github.com/ruboto/ruboto/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
  
 ### Update and admire the changes
 
