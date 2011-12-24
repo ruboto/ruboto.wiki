@@ -6,6 +6,10 @@ Features:
 * Issue #133 Support for Android 4.0.3 api level 15
 * Issue #136 Rename gem to "ruboto"
 
+Documentation:
+
+* Issue #138 Update all wiki entries to match new gem name
+
 Bugfixes:
 
 * Issue #131 Fixed 'rake update_scripts' by adding external scripts dir to load path
