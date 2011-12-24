@@ -23,7 +23,7 @@ rake install restart
 
 You should see the standard "What hath Matz wrought?" screen.
 
-!https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
+!https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 
 h2. Install Bundler if it is not already present
