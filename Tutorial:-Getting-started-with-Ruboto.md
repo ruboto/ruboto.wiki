@@ -167,17 +167,7 @@ emulator -avd Android_2.1
 
 Or if you want to install it with JRuby
 
-    jruby -S gem install ruboto jruby-jars
-
-Note: As of 11/9/2011, installing the ruboto gem will pull in the cronic gem (v 0.6.5). There is a bug in the date format in the gemspec. To get it to work you will need to edit the gemspec changing
-```ruby
-s.date = %q{2011-11-05 00:00:00.000000000Z} 
-```
-
-to 
-```ruby
-s.date = %q{2011-11-05} 
-```
+    jruby -S gem install ruboto
 
 ## First app
 
