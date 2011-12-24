@@ -8,4 +8,4 @@ Features:
 
 You can find a complete list of issues here:
 
-https://github.com/ruboto/ruboto-core/issues?milestone=6&state=closed
+https://github.com/ruboto/ruboto/issues?milestone=6&state=closed
