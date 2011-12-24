@@ -1,4 +1,4 @@
-###  Is ruboto-core useable for making applications now?
+###  Is Ruboto useable for making applications now?
 
 Yes.
 
