@@ -245,6 +245,6 @@ If your app is already installed, and you only have Ruby script changes, you can
 
 ## More info
 
-For more information, see [the README](http://github.com/ruboto/ruboto-core#readme)
+For more information, see [the README](http://github.com/ruboto/ruboto#readme)
 
 For the file generated, please visit [QuickStart Ruboto Project](https://github.com/jinleileiking/ruboto-example)
