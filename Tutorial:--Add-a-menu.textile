@@ -8,7 +8,7 @@ You should have completed the [[Getting started with Ruboto|Tutorial: Getting st
 
 This tutorial has been tested on the following configurations
 
-|_.ruboto-core|_.jruby-jars|_.Device     |_.api-level|
+|_.ruboto     |_.jruby-jars|_.Device     |_.api-level|
 |    0.1.0    |    1.6.0   |HTC Desire HD|      8    |
 |    0.1.0    |    1.6.0   |Emulator     |      8    |
 
@@ -21,7 +21,7 @@ jruby -S rake install:restart
 ```
 You should now see the familiar "What hath Matz wrought?".
 
-!https://github.com/ruboto/ruboto-core/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
+!https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 
 h2. Add the menu
