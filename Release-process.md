@@ -37,8 +37,8 @@ Release announcement should be posted on
 * [ruboto mailing list](http://groups.google.com/group/ruboto)
 * [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] Ruboto M.m.p released!)
 * Ruby lang mailing list?
-* http://www.reddit.com/r/ruby/
-* Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) 
+* http://www.reddit.com/r/ruby/ (make sure you submit a **public** link like the wiki release doc)
+* Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) link to the wiki release doc
 
 The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
 
