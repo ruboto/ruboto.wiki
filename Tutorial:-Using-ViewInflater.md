@@ -20,7 +20,8 @@ However, there is an alternative, you can dynamically parse Android XML using th
 
 **Write the ruby code**
 
-`require 'ruboto'
+```ruby
+require 'ruboto'
 
 java_import "org.droiddraw.android.ViewInflater"
 ruboto_import_widgets :Button, :LinearLayout, :TextView
@@ -41,9 +42,8 @@ $activity.handle_create do |bundle|
 
   $activity.setContentView view
 end
-`
+```
 
 **Compile and Run **
 `rake`
 `adb install ...`
-
