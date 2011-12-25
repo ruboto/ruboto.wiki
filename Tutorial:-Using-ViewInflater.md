@@ -44,6 +44,6 @@ $activity.handle_create do |bundle|
 end
 ```
 
-**Compile and Run **
+**Compile and Run**
 `rake`
 `adb install ...`
