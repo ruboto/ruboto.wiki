@@ -17,7 +17,7 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 * [[Tutorial: Using Bundler]]
 * [[Tutorial: Making a Spycam]] - *NEW!*
 * [[Publishing to the Market]] - *NEW!*
-* [[Tutorial: Using ViewInflater for XML GUIs]] - *NEW!*
+* [[Tutorial: Using ViewInflater]] for XML GUIs - *NEW!*
 * [API Docs (auto-generated internals of ruboto gem)](http://rubydoc.info/gems/ruboto/)
 * [[Source Code hacking]]
 
