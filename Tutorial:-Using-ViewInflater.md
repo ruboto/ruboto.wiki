@@ -15,6 +15,7 @@ However, there is an alternative, you can dynamically parse Android XML using th
 **Install ViewInflater.java**
 
 `mkdir -p src/org/droiddraw/android`
+
 `cp ViewInflater.java src/org/droiddraw/android`
 
 **Write the ruby code**
@@ -42,7 +43,7 @@ $activity.handle_create do |bundle|
 end
 `
 
-** Compile and Run **
+**Compile and Run **
 `rake`
 `adb install ...`
 
