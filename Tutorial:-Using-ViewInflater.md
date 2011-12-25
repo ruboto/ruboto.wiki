@@ -45,5 +45,7 @@ end
 ```
 
 **Compile and Run**
+
 `rake`
+
 `adb install ...`
