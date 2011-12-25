@@ -10,12 +10,12 @@ However, there is an alternative, you can dynamically parse Android XML using th
 **Download ViewInflater.java**
 [ViewInflater.java on Google Code](http://code.google.com/p/droiddraw/source/browse/trunk/AnDroidDraw/src/org/droiddraw/android/ViewInflater.java?spec=svn161&r=161)
 
-** Install ViewInflater.java**
+**Install ViewInflater.java**
 `mkdir -p src/org/droiddraw/android`
 `cp ViewInflater.java src/org/droiddraw/android`
 
-** Write the ruby code**
-`equire 'ruboto'
+**Write the ruby code**
+`require 'ruboto'
 
 java_import "org.droiddraw.android.ViewInflater"
 ruboto_import_widgets :Button, :LinearLayout, :TextView
