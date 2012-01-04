@@ -2,7 +2,7 @@
 
 # Warning!
 
-Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.  The last OK version of the Android SDK i release 15.
+Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.  The last OK version of the Android SDK is release 15.
 
 ## Using Ruboto
 * [[FAQ]]
