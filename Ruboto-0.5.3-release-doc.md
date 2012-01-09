@@ -10,10 +10,6 @@ Features:
 * Issue #137 Split ruboto.rb into separate components to require
 * Issue #139 Add new startup that is closer to the Java API
 
-Documentation:
-
-* Issue #
-
 Bugfixes:
 
 * Issue #129 Make ruboto gen app fail with more information
