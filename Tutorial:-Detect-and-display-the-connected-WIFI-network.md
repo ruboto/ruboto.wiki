@@ -224,22 +224,26 @@ This will generate the files ```src/org/ruboto/examples/wifi_detector/WifiDetect
 Change the content of ```src/wifi_detector_service.rb``` to this
 
 ```ruby
-require	'ruboto'
+require 'ruboto/service'
 
 import android.util.Log
 
-$service.handle_start_command do |intent, flags, startId|
-  Log.i("WifiDetector", "Service command started")
-  @receiver = $package.WifiReceiver.new
-  filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
-  $service.registerReceiver(@receiver, filter)
-  android.app.Service::START_STICKY
-end
+$context.start_ruboto_service do
+  def on_start_command(intent, flags, startId)
+    Log.i("WifiDetector", "Service command started")
+    @receiver = $package.WifiReceiver.new
+    filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
+    $service.registerReceiver(@receiver, filter)
+    android.app.Service::START_STICKY
+    self.class::START_NOT_STICKY
+  end
 
-$service.handle_destroy do
-  Log.i("WifiDetector", "Service destroyed")
-  $service.unregisterReceiver(@receiver)
-  @receiver = nil
+  def on_destroy
+    Log.i("WifiDetector", "Service destroyed")
+    $service.unregisterReceiver(@receiver)
+    @receiver = nil
+  end
+
 end
 ```
 
