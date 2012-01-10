@@ -171,7 +171,7 @@ RubotoBroadcastReceiver.new_with_callbacks do
     if intent.action == WifiManager::NETWORK_STATE_CHANGED_ACTION
       wifi_service = context.getSystemService(Context::WIFI_SERVICE)
       ssid         = wifi_service.connection_info.getSSID
-      if ssid
+      if ssid && said != @ssid
         Toast.makeText(context, "Connected to #{ssid}", 5000).show
         @notification_manager = context.getSystemService(Context::NOTIFICATION_SERVICE)
         icon                  = $package.R::drawable::icon
@@ -184,7 +184,8 @@ RubotoBroadcastReceiver.new_with_callbacks do
         contentIntent         = PendingIntent.getActivity(context, 0, notificationIntent, 0)
         notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
 
-        @notification_manager.notify(HELLO_ID, notification);
+        @notification_manager.notify(HELLO_ID, notification)
+        @ssid = ssid
       else
         remove_notification(context)
       end
@@ -197,7 +198,9 @@ RubotoBroadcastReceiver.new_with_callbacks do
 
   def remove_notification(context)
     return unless @notification_manager
+    return unless @ssid
     Log.v "WifiDetector", "Removing notification."
+    @ssid = nil
     Toast.makeText(context, "Not connected to any WIFI network", 5000).show
     @notification_manager.cancel(HELLO_ID)
   end
