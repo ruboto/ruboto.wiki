@@ -87,7 +87,7 @@ rake install start
 
 # Display WIFI state
 
-Add the following permissions to **AndroidManifest.xml** just below the **uses-sdk** tag.
+Add the following permissions to ```AndroidManifest.xml``` just below the ```uses-sdk``` tag.
 
 ```xml
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -95,7 +95,7 @@ Add the following permissions to **AndroidManifest.xml** just below the **uses-s
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
 ```
 
-Edit the file **src/wifi_detector_activity.rb** to
+Edit the file ```src/wifi_detector_activity.rb``` to
 
 ```ruby
 require 'ruboto.rb'
@@ -147,7 +147,7 @@ Generate the broadcast receiver
 ruboto gen class BroadcastReceiver --name WifiReceiver
 ```
 
-Change the generated file **src/wifi_receiver.rb** to
+Change the generated file ```src/wifi_receiver.rb``` to
 
 ```ruby
 HELLO_ID = 1;
@@ -187,7 +187,7 @@ $broadcast_receiver.handle_receive do |context, intent|
 end
 ```
 
-Insert the following code into **src/wifi_detector_activity.rb** inside the **handle_create** block, just before the last **end**.  
+Insert the following code into ```src/wifi_detector_activity.rb``` inside the ```handle_create``` block, just before the last ```end```.
 
 ```ruby
   handle_resume do
@@ -219,9 +219,9 @@ Generate a service
 ruboto gen class Service --name WifiDetectorService
 ```
 
-This will generate the files **src/org/ruboto/examples/wifi_detector/WifiDetectorService.java** and **src/wifi_detector_service.rb**  The former will run the latter on service lifecycle events.
+This will generate the files ```src/org/ruboto/examples/wifi_detector/WifiDetectorService.java``` and ```src/wifi_detector_service.rb```  The former will run the latter on service lifecycle events.
 
-Change the content of **src/wifi_detector_service.rb** to this
+Change the content of ```src/wifi_detector_service.rb``` to this
 
 ```ruby
 require	'ruboto'
