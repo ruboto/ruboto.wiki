@@ -240,7 +240,6 @@ $context.start_ruboto_service do
     filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
     $service.registerReceiver(@receiver, filter)
     android.app.Service::START_STICKY
-    self.class::START_NOT_STICKY
   end
 
   def on_destroy
