@@ -171,21 +171,23 @@ RubotoBroadcastReceiver.new_with_callbacks do
     if intent.action == WifiManager::NETWORK_STATE_CHANGED_ACTION
       wifi_service = context.getSystemService(Context::WIFI_SERVICE)
       ssid         = wifi_service.connection_info.getSSID
-      if ssid && said != @ssid
-        Toast.makeText(context, "Connected to #{ssid}", 5000).show
-        @notification_manager = context.getSystemService(Context::NOTIFICATION_SERVICE)
-        icon                  = $package.R::drawable::icon
-        tickerText            = "In the right place!"
-        notify_when           = java.lang.System.currentTimeMillis
-        notification          = Notification.new(icon, tickerText, notify_when)
-        contentTitle          = "You are in the right place!"
-        contentText           = "You are connected to #{ssid}."
-        notificationIntent    = Intent.new(context, $package.WifiDetectorActivity.java_class)
-        contentIntent         = PendingIntent.getActivity(context, 0, notificationIntent, 0)
-        notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
+      if ssid
+        if ssid != @ssid
+          Toast.makeText(context, "Connected to #{ssid}", 5000).show
+          @notification_manager = context.getSystemService(Context::NOTIFICATION_SERVICE)
+          icon                  = $package.R::drawable::icon
+          tickerText            = "In the right place!"
+          notify_when           = java.lang.System.currentTimeMillis
+          notification          = Notification.new(icon, tickerText, notify_when)
+          contentTitle          = "You are in the right place!"
+          contentText           = "You are connected to #{ssid}."
+          notificationIntent    = Intent.new(context, $package.WifiDetectorActivity.java_class)
+          contentIntent         = PendingIntent.getActivity(context, 0, notificationIntent, 0)
+          notification.setLatestEventInfo(context, contentTitle, contentText, contentIntent)
 
-        @notification_manager.notify(HELLO_ID, notification)
-        @ssid = ssid
+          @notification_manager.notify(HELLO_ID, notification)
+          @ssid = ssid
+        end
       else
         remove_notification(context)
       end
