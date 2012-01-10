@@ -1,4 +1,4 @@
-New in version 0.5.2:
+New in version 0.5.3:
 
 Features:
 
