@@ -247,7 +247,7 @@ $context.start_ruboto_service do
 end
 ```
 
-Start the service by adding the following line to the end of the **handle_create** block in **src/wifi_detector_activity.rb**
+Start the service by adding the following line to the end of the ```handle_create``` block in ```src/wifi_detector_activity.rb```
 
 ```ruby
   startService(android.content.Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
