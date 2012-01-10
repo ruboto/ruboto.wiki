@@ -251,8 +251,8 @@ $context.start_ruboto_service do
   def on_start_command(intent, flags, startId)
     Log.i("WifiDetector", "Service command started")
     @receiver = $package.WifiReceiver.new
-    filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
-    $service.registerReceiver(@receiver, filter)
+    registerReceiver(@receiver, android.content.IntentFilter.new(android.net.wifi.WifiManager::WIFI_STATE_CHANGED_ACTION))
+    registerReceiver(@receiver, android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION))
     android.app.Service::START_STICKY
   end
 
