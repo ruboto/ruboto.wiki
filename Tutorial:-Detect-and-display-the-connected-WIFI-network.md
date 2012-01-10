@@ -202,7 +202,7 @@ Insert the following code into ```src/wifi_detector_activity.rb``` inside the ``
   end
 ```
 
-Rebuild and install the application.
+Rebuild and install, and restart the application.
 
 ```
 rake update_scripts:restart
