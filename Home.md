@@ -41,7 +41,10 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 
 ## Strategy
 
-* We will support all releases of JRuby for the last 12 months and the highest patch level of the last two minor releases.
+* We will support all releases of JRuby for the last 12 months and the highest patch level of the last two minor releases, in addition to the head of the master branch.
+* We will try to support as many devices as possible, and at least 90% of the current devices as described by
+  http://developer.android.com/resources/dashboard/platform-versions.html.
+  Android API levels 8 and older do not support automated testing, so support is based on manual testing and user feedback.  
 
 ## Contributing
 * [[Ruboto API Goals and Design]]
