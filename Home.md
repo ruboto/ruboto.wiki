@@ -39,6 +39,10 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 * [[ruboto-core 0.3.0 release doc]]
 * [[ruboto-core 0.2.0 release doc]]
 
+## Strategy
+
+* We will support all releases of JRuby for the last 12 months and the highest patch level of the last two minor releases.
+
 ## Contributing
 * [[Ruboto API Goals and Design]]
 * [[Testing Ruboto|Testing-ruboto]]
