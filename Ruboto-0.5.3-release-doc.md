@@ -9,6 +9,7 @@ Features:
 * Issue #104 Move test scripts to test/src instead of test/assets/scripts
 * Issue #137 Split ruboto.rb into separate components to require
 * Issue #139 Add new startup that is closer to the Java API
+* Issue #149 Add Rake task to generate a keystore for releasing to the Android Market
 
 Bugfixes:
 
