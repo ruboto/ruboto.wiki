@@ -6,6 +6,7 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 
 ## Using Ruboto
 * [[FAQ]]
+* [[Tutorials and Examples]]
 * [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
 * [[Tutorial: Multiple Activity Switching]]
