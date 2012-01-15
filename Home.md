@@ -7,18 +7,7 @@ Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Post
 ## Using Ruboto
 * [[FAQ]]
 * [[Tutorials and Examples]]
-* [[Tutorial: Getting started with Ruboto]]
-* [[Tutorial: Detect and display the connected WIFI network]]
-* [[Tutorial: Multiple Activity Switching]]
-* [[Tutorial: Using an SQLite database with ActiveRecord]]
-* [[Tutorial: Generating UI elements]]
-* [[Example: Spinner]]
-* [[Tutorial: Get current GPS position]]
 * [[Troubleshooting|troubleshooting]]
-* [[Tutorial: Using Bundler]]
-* [[Tutorial: Making a Spycam]] - *NEW!*
-* [[Publishing to the Market]] - *NEW!*
-* [[Tutorial: Using ViewInflater]] for XML GUIs - *NEW!*
 * [API Docs (auto-generated internals of ruboto gem)](http://rubydoc.info/gems/ruboto/)
 * [[Source Code hacking]]
 
