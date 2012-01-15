@@ -5,7 +5,6 @@
 * [[Tutorial: Generating UI elements]]
 * [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]]
-* [[Troubleshooting|troubleshooting]]
 * [[Tutorial: Using Bundler]]
 * [[Tutorial: Making a Spycam]] - *NEW!*
 * [[Publishing to the Market]] - *NEW!*
