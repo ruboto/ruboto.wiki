@@ -4,6 +4,13 @@
 
 Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Postpone updating the **Android SDK Tools** and **Android SDK Platform-tools** packages until at least release 17.  The last OK version of the Android SDK is release 15.
 
+There are at least two issues blocking Ruboto development with the Android SDK release 16: 
+
+* http://code.google.com/p/android/issues/detail?id=22970
+* http://code.google.com/p/android/issues/detail?id=22948
+
+Please "star" these issues to indicate that you wish them fixed. 
+
 Also, be warned that using **OpenJDK 7** to sign apps for release may cause trouble when the apk reaches the device. The apks are accepted by the Android Market, but when they reached the device, they are rejected with an error message:  **"The package was not signed correctly"**.
 
 
