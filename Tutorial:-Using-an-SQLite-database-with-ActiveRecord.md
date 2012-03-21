@@ -10,10 +10,10 @@ We want to access an SQLite database using ActiveRecord.
 
 This tutorial has been tested with the following setups:
 
-  ruboto  |RubotoCore| ActiveRecord | ARJDBC | Device     | Android| Tester |
-----------|----------|--------------|--------|------------|--------|--------|
-  0.5.4   |   0.4.7  |    3.1.4     |  1.2.2 | ASUS TF101 |  4.0.3 |[donv](https://github.com/donv)|
-0.4.1.rc.3|   0.4.5  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |[donv](https://github.com/donv)|
+  ruboto  |RubotoCore| ActiveRecord | ARJDBC | Device     | Android|Android SDK| Tester |
+----------|----------|--------------|--------|------------|--------|-----------|--------|
+  0.5.4   |   0.4.7  |    3.1.4     |  1.2.2 | ASUS TF101 |  4.0.3 |     15    |[donv](https://github.com/donv)|
+0.4.1.rc.3|   0.4.5  |    3.0.10    |  1.2.0 | ASUS TF101 |   3.2  |           |[donv](https://github.com/donv)|
 
 
 ## Create your project
