@@ -147,6 +147,16 @@ Load the file at the end of **src/config.rb**
 with_large_stack{require 'database'}
 ```
 
+Do a full build and install the application:
+
+```
+rake update_scripts:restart
+```
+
+This will take a while.
+
+
+
 ## Add migrations
 
 Create a new file **src/migrate.rb**
