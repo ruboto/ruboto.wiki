@@ -12,6 +12,7 @@ There are at least two issues blocking Ruboto development with the Android SDK r
 Please "star" these issues to indicate that you wish them fixed. 
 
 You can download release 15 of the Android SDK here
+
 * http://dl.google.com/android/android-sdk_r15-macosx.zip
 * http://dl.google.com/android/android-sdk_r15-linux.tgz
 * http://dl.google.com/android/installer_r15-windows.exe
