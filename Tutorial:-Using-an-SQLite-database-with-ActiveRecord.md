@@ -46,6 +46,7 @@ rake update_scripts:restart
 Create a new file **src/config.rb**, and add the following:
 
 ```ruby
+require 'ruboto/util/stack'
 require 'fileutils'
 
 SRC_DIR       = 'file:' + $activity.package_manager.getApplicationInfo($package_name, 0).sourceDir + '!/'
