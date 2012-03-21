@@ -11,6 +11,11 @@ There are at least two issues blocking Ruboto development with the Android SDK r
 
 Please "star" these issues to indicate that you wish them fixed. 
 
+You can download release 15 of the Android SDK here
+* http://dl.google.com/android/android-sdk_r15-macosx.zip
+* http://dl.google.com/android/android-sdk_r15-linux.tgz
+* http://dl.google.com/android/installer_r15-windows.exe
+
 Also, be warned that using **OpenJDK 7** to sign apps for release may cause trouble when the apk reaches the device. The apks are accepted by the Android Market, but when they reached the device, they are rejected with an error message:  **"The package was not signed correctly"**.
 
 
