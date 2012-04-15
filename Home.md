@@ -2,8 +2,6 @@
 
 # Warning!
 
-Android SDK Release 16 has severe bugs that makes it unusable with Ruboto.  Updating the **Android SDK Tools** and **Android SDK Platform-tools** packages to at least release 17.
-
 There is an issue blocking Android development with Java 7: 
 
 * http://code.google.com/p/android/issues/detail?id=22970
