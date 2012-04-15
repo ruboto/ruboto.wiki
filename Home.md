@@ -4,7 +4,7 @@
 
 There is an issue blocking Android development with Java 7: 
 
-* http://code.google.com/p/android/issues/detail?id=22970
+* [http://code.google.com/p/android/issues/detail?id=22970](http://code.google.com/p/android/issues/detail?id=22970)
 
 Please "star" this issue to indicate that you wish it fixed. 
 
@@ -42,7 +42,7 @@ Also, be warned that using **OpenJDK 7** to sign apps for release may cause trou
 
 * We will support all releases of JRuby for the last 12 months and the highest patch level of the last two minor releases, in addition to the head of the master branch.
 * We will try to support as many devices as possible, and at least 90% of the current devices as described by
-  http://developer.android.com/resources/dashboard/platform-versions.html.
+  [http://developer.android.com/resources/dashboard/platform-versions.html](http://developer.android.com/resources/dashboard/platform-versions.html).
   Android API levels 8 and older do not support automated testing, so support is based on manual testing and user feedback.  
 
 ## Contributing
