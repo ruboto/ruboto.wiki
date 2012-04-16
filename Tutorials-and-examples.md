@@ -1,8 +1,5 @@
-* [[Tutorial: Getting started with Ruboto]]
 * [[Tutorial: Detect and display the connected WIFI network]]
-* [[Tutorial: Multiple Activity Switching]]
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
-* [[Tutorial: Generating UI elements]]
 * [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]]
 * [[Tutorial: Using Bundler]]
