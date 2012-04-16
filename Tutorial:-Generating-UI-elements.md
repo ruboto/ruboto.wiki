@@ -64,7 +64,7 @@ You have to admit that the code above is hardly fun to write. There has to be a 
 ruboto_import_widgets :EditText, :Button, :ListView, :LinearLayout
 ```
 
-setup_content captures a block that will get evaluated (in the context of the activity) during onClick. The results of the block are sent to setContentView automatically:
+Within your on_create method you can call setContentView (or self.content_view =) to set your view hierarchy. Build that hierarchy as follows:
 
 ```ruby
 linear_layout(:orientation => :vertical, :padding => [5,5,5,5]) do
@@ -144,38 +144,42 @@ You may find a time when you want to use a widget from outside of the "android.w
 ruboto_import_widget :MyWidget, "org.package.name"
 ```
 
-Sometime you'll want to make additional calls to UI elements or keep a reference to them for later use. Just make sure you always return the root layout from setup_content:
+Sometime you'll want to make additional calls to UI elements or keep a reference to them for later use. Just make sure you always pass the root layout to setContentView:
 
 ```ruby
-setup_content do
-  ll = linear_layout(:orientation => :vertical) do
-    @button1 = button(:text => "Fred")
-  end
-  registerForContextMenu(@button1)
-  ll
+ll = linear_layout(:orientation => :vertical) do
+  @button1 = button(:text => "Fred")
 end
+registerForContextMenu(@button1)
+
+setContentView(ll)
+# or: self.content_view = ll
 ```
 
 Here's a more complete script sample:
 
 ```
-require "ruboto.rb"
+require "ruboto/activity"
+require "ruboto/widget"
+
 ruboto_import_widgets :EditText, :TextView, :Button, :LinearLayout
 
 $activity.start_ruboto_activity "$ruboto_demo" do
-  setup_content do
-    linear_layout(:orientation => :vertical) do
-      @et = edit_text
-      linear_layout do
-        button :text => "Hello, World"
-        button :text => "Hello, Ruboto"
+  def on_create(bundle)
+    setContentView(
+      linear_layout(:orientation => :vertical) do
+        @et = edit_text
+        linear_layout do
+          button :text => "Hello, World", :on_click_listener => @handle_click
+          button :text => "Hello, Ruboto", :on_click_listener => @handle_click
+        end
+        @tv = text_view :text => "Click buttons or menu items:"
       end
-      @tv = text_view :text => "Click buttons or menu items:"
-    end
+    )
   end
 
-  # Button's click listener will automatically get set to the activity unless set explicitly
-  handle_click do |view|
+  # Create a proc to act as the buttons's click listener
+  @handle_click = proc do |view|
     @tv.append "\n#{view.getText}"
     @et.text = view.getText
   end
