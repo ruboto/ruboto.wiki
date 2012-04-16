@@ -158,7 +158,7 @@ setContentView(ll)
 
 Here's a more complete script sample:
 
-```
+```ruby
 require "ruboto/activity"
 require "ruboto/widget"
 
