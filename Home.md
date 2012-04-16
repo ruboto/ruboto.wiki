@@ -10,9 +10,13 @@ Please "star" this issue to indicate that you wish it fixed.
 
 Also, be warned that using **OpenJDK 7** to sign apps for release may cause trouble when the apk reaches the device. The apks are accepted by the Android Market, but when they reached the device, they are rejected with an error message:  **"The package was not signed correctly"**.
 
+## Getting Started
+* [[FAQ]]
+* [[Tutorial: Getting started with Ruboto]]
+* [[Tutorial: Multiple Activity Switching]]
+* [[Tutorial: Generating UI elements]]
 
 ## Using Ruboto
-* [[FAQ]]
 * [[Tutorials and Examples]]
 * [[Troubleshooting|troubleshooting]]
 * [API Docs (auto-generated internals of ruboto gem)](http://rubydoc.info/gems/ruboto/)
