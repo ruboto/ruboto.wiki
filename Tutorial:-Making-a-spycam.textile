@@ -10,7 +10,7 @@ Concepts covered:
 
 h2. Prerequisites
 
-You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.  This tutorial accesses the camera of the device, so it doesn't make much sense to develop on an emulator.  Use a real device with a camera.
+You should have completed the [[Getting started with Ruboto]] tutorial.  This tutorial accesses the camera of the device, so it doesn't make much sense to develop on an emulator.  Use a real device with a camera.
 
 This tutorial has been tested with the following setups
 
