@@ -4,7 +4,7 @@ Retrieve the current GPS position of the device, or indicate that we have no GPS
 
 h2. Prerequisites
 
-You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.  To get any interresting results, you should use a device with GPS and have a fix.
+You should have completed the [[Getting started with Ruboto]] tutorial.  To get any interresting results, you should use a device with GPS and have a fix.
 
 This tutorial has been tested with the following setups
 
