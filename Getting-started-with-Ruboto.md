@@ -1,4 +1,4 @@
-# Tutorial: Getting started with Ruboto
+# Getting started with Ruboto
 
 ## Prerequisites
 
