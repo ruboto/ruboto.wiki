@@ -4,7 +4,7 @@ Use Bundler and RubyGems to access the json-pure gem and encode and decode JSON 
 
 h2. Prerequisites
 
-You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.
+You should have completed the [[Getting started with Ruboto]] tutorial.
 
 This tutorial has been tested with the following setups
 
