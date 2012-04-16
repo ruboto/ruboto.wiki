@@ -12,9 +12,9 @@ Also, be warned that using **OpenJDK 7** to sign apps for release may cause trou
 
 ## Getting Started
 * [[FAQ]]
-* [[Tutorial: Getting started with Ruboto]]
-* [[Tutorial: Multiple Activity Switching]]
-* [[Tutorial: Generating UI elements]]
+* [[Getting started with Ruboto]]
+* [[Multiple Activity Switching]]
+* [[Generating UI elements]]
 
 ## Using Ruboto
 * [[Tutorials and Examples]]
