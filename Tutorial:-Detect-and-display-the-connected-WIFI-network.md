@@ -6,7 +6,7 @@ We want to detect and display the currently connected WIFI network.  On the way 
 
 ## Prerequisites
 
-* You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.
+* You should have completed the [[Getting started with Ruboto]] tutorial.
 * A connected Android device with WIFI capability.
 
 This tutorial has been tested with the following setups
