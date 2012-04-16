@@ -2,7 +2,7 @@ This is an example of how to use Intents with a ruboto application.  We will use
 
 ## Prerequisites
 
-* You should have completed the [[Tutorial: Getting started with Ruboto]] tutorial.
+* You should have completed the [[Getting started with Ruboto]] tutorial.
 * A connected Android device with display and camera.
 
 This tutorial has been tested with the following setups
