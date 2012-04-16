@@ -14,7 +14,7 @@ Also, be warned that using **OpenJDK 7** to sign apps for release may cause trou
 * [[FAQ]]
 * [[Getting started with Ruboto]]
 * [[Multiple Activity Switching]]
-* [[Generating UI elements]]
+* [[Building a UI]]
 * [[Generating classes for callbacks]] - *In progress*
 
 ## Using Ruboto
