@@ -121,3 +121,17 @@ ruboto_generate_widget("android.widget.EditText" => "your.package.MyEditText")
 * At the moment, you'll want to use the constant (r.g., MySurfaceHolderCallback) to access your new class. Using JRuby's longer access method (e.g., Java::your.package.MySurfaceHolderCallback) doesn't work. JRuby attempts to load the class from the original class loader. We can probably work around this in the future.
 
 * The only classes that cannot be generated on the device are the ones that go in the AndroidManifest (i.e., activities, services, etc.). You'll need to continue to use the generic classes (e.g., RubotoActivity) or create your own subclass.
+
+***
+
+## Examples
+
+There are several working examples in Ruboto IRB:
+
+* [demo-camera.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-camera.rb) is the full example of the generation of android.view.SurfaceHolder$Callback
+
+* [demo-opengl.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-opengl.rb) generates a android.opengl.GLSurfaceView$Renderer
+
+* [demo-ruboto-irb.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-ruboto-irb.rb) generates a android.widget.EditText
+
+* [demo-android-api.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-android-api.rb) has two demos that generates callback classes including an android.view.View for drawing
