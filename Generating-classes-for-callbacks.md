@@ -1,6 +1,6 @@
 _Note: This is page describes new code that has been checked into github, but is not yet available in a released version or Ruboto or Ruboto IRB._
 
-The biggest challenge in Ruboto is getting Java code to call into Ruby code when appropriate. For example, if your UI contains a button (Java instance of android.widget.Button), you'll what to know when that button is pressed. This is done by registering an instance of a class implementing the Java interface android.widget.OnClickListener by calling the button's setOnClickListener method. JRuby actually makes this easy in the majority of cases by automatically handling single method interfaces through simple Ruby Procs:
+The biggest challenge in Ruboto is getting Java code to call into Ruby code when appropriate. For example, if your UI contains a button (Java instance of android.widget.Button), you'll want to know when that button is pressed. This is done by registering an instance of a class implementing the Java interface android.widget.OnClickListener by calling the button's setOnClickListener method. JRuby actually makes this easy in the majority of cases by automatically handling single method interfaces through simple Ruby Procs:
 
 ```ruby
 button.setOnClickListener(proc do |view|
