@@ -1,5 +1,10 @@
 The following apps use Ruboto and we will ensure they work well with new releases of Ruboto:
 
+### Ruboto Core
+* Home page: [http://ruboto.org/](http://ruboto.org/)
+* Market: [https://play.google.com/store/apps/details?id=org.ruboto.core](https://play.google.com/store/apps/details?id=org.ruboto.core)
+* Manual download: [https://github.com/ruboto/ruboto/downloads](https://github.com/ruboto/ruboto/downloads)
+
 ### Ruboto IRB
 * Home page: [https://github.com/ruboto/ruboto-irb](https://github.com/ruboto/ruboto-irb)
 * Market: [https://play.google.com/store/apps/details?id=org.ruboto.irb](https://play.google.com/store/apps/details?id=org.ruboto.irb)
