@@ -1,4 +1,4 @@
-The following apps use Ruboto and we will ensure they work well with new releases of Ruboto.  If you have a RUboto-based app that you wish included in this support program, please let s know.
+The following apps use Ruboto and we will ensure they work well with each new release of Ruboto.  If you have a RUboto-based app that you wish included in this support program, please let s know.
 
 ### Ruboto Core
 * Home page: [http://ruboto.org/](http://ruboto.org/)
