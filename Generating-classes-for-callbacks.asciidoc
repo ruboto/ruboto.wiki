@@ -1,6 +1,6 @@
 _Note: This is page describes new code that has been checked into github, but is not yet available in a released version or Ruboto or Ruboto IRB._
 
-The biggest challenge in Ruboto is getting Java code to call into Ruby code when appropriate. For example, if your UI contains a button (Java instance of android.widget.Button), you'll want to know when that button is pressed. This is done by registering an instance of a class implementing the Java interface android.widget.OnClickListener by calling the button's setOnClickListener method. JRuby actually makes this easy in the majority of cases by automatically handling single method interfaces through simple Ruby Procs:
+The biggest challenge in Ruboto is getting Java code to call into Ruby code when appropriate. For example, if your UI contains a button (Java instance of android.widget.Button), you'll want to know when that button is pressed. This is done by registering an instance of a class implementing the Java interface android.widget.OnClickListener by calling the button's setOnClickListener method. JRuby actually makes this easy in the majority of cases by automatically handling single method interfaces through simple Ruby block:
 
 ```ruby
 button.setOnClickListener do |view|
@@ -8,7 +8,52 @@ button.setOnClickListener do |view|
 end
 ```
 
-Many interfaces only have a single method, so JRuby helps out significantly. There are two situations where we need more: 1) When an interface has multiple methods, and 2) when we need callbacks from objects (e.g., an Activity's life cycle or a View's onDraw method). Until recently, these special callback classes were generated on a development machine and then compiled into your app (e.g., RubotoView subclasses View and provides callback hooks we can attach Ruby code to). This method still works, but it causes two problems: 1) Each time you want another class, you have to recompile it into your app; and 2) these classes have to be generated without knowing what level of Android they will be running on (new methods are being added or deprecated). The new solution is to generate the necessary classes on the device using the [dexmaker project](http://code.google.com/p/dexmaker/). 
+You can also use Ruby procs:
+
+```ruby
+button.on_click_listener = proc do |view|
+  # Do something
+end
+```
+
+Many interfaces only have a single method, so JRuby helps out significantly. You'll have to do a little more work to implement interfaces with multiple methods. You can do this in two ways: 1) declaring a class that implements the interface methods, 2) adding the the interface methods to an object. The following examples implements android.view.SurfaceHolder.Callback for camera apps:
+
+```ruby
+class SurfaceHolderCallback
+  def surfaceCreated(holder)
+    # Do something
+  end
+    
+  def surfaceChanged(holder, format, width, height)
+    # Do something
+  end
+
+  def surfaceDestroyed(holder)
+    # Do something
+  end
+end
+```
+
+```ruby
+@surface_holder_callbacks = Object.new
+class << @surface_holder_callbacks
+  def surfaceCreated(holder)
+    # Do something
+  end
+    
+  def surfaceChanged(holder, format, width, height)
+    # Do something
+  end
+
+  def surfaceDestroyed(holder)
+    # Do something
+  end
+end
+```
+
+There is one situation where we need more: when we need callbacks from objects (e.g., an Activity's life cycle or a View's onDraw method). Until recently, these special callback classes were generated on a development machine and then compiled into your app (e.g., RubotoView subclasses View and provides callback hooks we can attach Ruby code to). This method still works, but it causes two problems: 1) Each time you want another class, you have to recompile it into your app; and 2) these classes have to be generated without knowing what level of Android they will be running on (new methods are being added or deprecated). The new solution is to generate the necessary classes on the device using the [dexmaker project](http://code.google.com/p/dexmaker/). 
+
+_Note: This example is no longer relevant because it implements an interface (see above). I will change it soon to give an example of subclassing EditText._
 
 I'll use [Ruboto IRB's demo-camera.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-camera.rb) as an example. The camera demo uses an interface (android.view.SurfaceHolder.Callback) with three methods (we only need callbacks from two of them). 
 
