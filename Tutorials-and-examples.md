@@ -6,3 +6,4 @@
 * [[Tutorial: Making a Spycam]] - *NEW!*
 * [[Publishing to the Market]] - *NEW!*
 * [[Tutorial: Using ViewInflater]] for XML GUIs - *NEW!*
+* [[Example: Using non standard measurements]] - *NEW!*
