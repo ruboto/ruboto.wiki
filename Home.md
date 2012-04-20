@@ -24,6 +24,7 @@
 * [Matz's Keynote at RubyConf2011](http://confreaks.net/videos/654-rubyconf2011-keynote-ruby-everywhere) - Ruboto mentioned at 23 minutes
 
 ## Release Docs
+* [[ruboto 0.6.0 release doc]]
 * [[ruboto 0.5.4 release doc]]
 * [[ruboto 0.5.3 release doc]]
 * [[ruboto 0.5.2 release doc]]
@@ -33,8 +34,9 @@
 * [[ruboto-core 0.3.0 release doc]]
 * [[ruboto-core 0.2.0 release doc]]
 
-## Support Strategy
+## Support
 
+* [[Release docs]]
 * We will support all releases of JRuby for the last 12 months and the highest patch level of the last two minor releases, in addition to the head of the master branch.
 * We will try to support as many devices as possible, and at least 90% of the current devices as described by
   [http://developer.android.com/resources/dashboard/platform-versions.html](http://developer.android.com/resources/dashboard/platform-versions.html).
