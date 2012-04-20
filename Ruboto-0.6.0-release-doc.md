@@ -1,0 +1,15 @@
+New in version 0.6.0:
+
+Features:
+
+* Issue #156 Set default target to Android 2.2 api level 8
+* Issue #158 On-device generation of Java subclasses
+
+Bugfixes:
+
+* Issue #1
+
+Support:
+
+* Issue #152 Ruboto release 0.5.3 build tool fails
+* Issue #160 Failed to create new project
