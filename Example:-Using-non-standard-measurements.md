@@ -35,7 +35,7 @@ $activity.start_ruboto_activity "$sample_activity" do
     self.content_view = linear_layout do
       px = TypedValue.applyDimension(TypedValue::COMPLEX_UNIT_PT, 20,
                                      getResources.getDisplayMetrics)
-      image_view(:image_resource => $package::R.drawable.toplogo,
+      image_view(:image_resource => $package::R.drawable.logo,
                  :width => px)
     end
   end
