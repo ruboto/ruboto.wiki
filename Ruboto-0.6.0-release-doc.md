@@ -2,6 +2,7 @@ New in version 0.6.0:
 
 Features:
 
+* Issue #143 Move Ruboto Rake tasks to rakelib/ruboto.rake and let Rakefile be project specific
 * Issue #155 Switch default compatibility level to Ruby 1.9
 * Issue #156 Set default target to Android 2.2 api level 8
 * Issue #158 On-device generation of Java subclasses
