@@ -12,11 +12,9 @@ Yes.  A Ruboto project *IS* an Android Java project.  You can choose which parts
 
 ### Does Ruboto support JIT compilation to Dalvik byte code?
 
-headius: 
+No, not yet.  There is a Google Summer of Code 2012 project underway to explore this.
 
-> It does not yet, but I have experimented with doing so.  It's tricky because it needs to JIT to JVM bytecode and then recompile that to dex bytecode, so it has to ship the dx library with the app with an increased footprint.  The library I have is 747k.  I don't know if it's all needed or if some could be stripped out.  I got as far as creating a wrapper library to drive dx ( [[https://github.com/headius/dexclient]] ).  I believe it's doable...and I think it would make a tremendous diff in straight-line performance.  The big area where dalvik seems to be weak is in the perf of object allocation and GC, which jitting helps reduce a lot.  Performance increase could be *more* than on hotspot, since dalvik doesn't optimize interpreter and stuff as well.
-
-Generation of Dalvik byte code is being tracked at [[http://code.google.com/p/android/issues/detail?id=6322]].
+Right now we have the dexmaker.jar based Dalvik byte code generation which is used for generating subclasses of Java classes.  This will be used for JIT compilation in the future.
 
 ### How fast does a Ruboto app start up?
 
