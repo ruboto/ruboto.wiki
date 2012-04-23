@@ -1,10 +1,5 @@
 This is an example of how Activities and to use Intents with a ruboto application.  We will use an Intent to drive the Android's camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
 
-## Prerequisites
-
-* You should have completed the [[Getting started with Ruboto]] tutorial.
-* A connected Android device with display and camera.
-
 Note: This example uses 'ruboto/generate' code. This code will be released soon. Until it's release you can generate your own GraphicsView using:
 
 ```
@@ -16,6 +11,11 @@ And then import it using:
 ```ruby
 ruboto_import_widget :GraphicsView, "org.myname.example"
 ```
+
+## Prerequisites
+
+* You should have completed the [[Getting started with Ruboto]] tutorial.
+* A connected Android device with display and camera.
 
 ## Generate the project
 
