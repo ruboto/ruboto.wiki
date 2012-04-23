@@ -165,11 +165,11 @@ $activity.start_ruboto_activity("$spycam") do
     end)
   end
 
-  def on_resume do
+  def on_resume 
     SpycamServer.start(self, @server_status_view, @camera_status_view)
   end
 
-  def on_destroy do
+  def on_destroy 
     SpycamServer.stop
   end
 
