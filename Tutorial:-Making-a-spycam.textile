@@ -140,19 +140,20 @@ h2. Activate the web server
 Edit *assets/scripts/spycam_activity.rb* to this:
 
 ```ruby
-require 'ruboto'
+require 'ruboto/activity'
+require 'ruboto/widget'
 require 'spycam_server'
 
 import android.util.Log
 
 ruboto_import_widgets :Button, :LinearLayout, :ScrollView, :TextView
 
-$activity.handle_create do |bundle|
-  self.title = 'Spycam'
-  self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
+$activity.start_ruboto_activity("$spycam") do
+  def on_create(bundle)
+    self.title = 'Spycam'
+    self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
 
-  setup_content do
-    linear_layout :orientation => :vertical do
+    setContentView(linear_layout :orientation => :vertical do
       linear_layout do
         text_view :text => "Server: "
         @server_status_view = text_view :text => "", :id => 42
@@ -161,14 +162,14 @@ $activity.handle_create do |bundle|
         text_view :text => "Picture: "
         @camera_status_view = text_view :text => "", :id => 43
       end
-    end
+    end)
   end
 
-  handle_resume do
+  def on_resume do
     SpycamServer.start(self, @server_status_view, @camera_status_view)
   end
 
-  handle_destroy do
+  def on_destroy do
     SpycamServer.stop
   end
 
