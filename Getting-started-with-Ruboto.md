@@ -16,6 +16,7 @@ WinXP SP3    | 1.6.0_24 |  1.6.1  | 0.1.1     | 1.8.2 | emulator | android-7   |
   OS X       | 1.6.0_24 |  1.6.0  | 0.1.0     |   ?   | emulator | android-7   |
 Ubuntu 10.10 | 1.6.0_24 |  1.6.0  | 0.1.0     | 1.8.0 | emulator | android-7   |
 Ubuntu 11.04 | 1.6.0_22 |  1.6.2  | 0.1.0     | 1.8.1 | emulator | android-7   |
+Gentoo       | 1.7.0.3  |  1.6.7  | 0.5.4     | 1.8.1 | emulator | android-7   |
 
 ## Clean Environment Setup (Ubuntu)
 
