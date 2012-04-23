@@ -1,6 +1,6 @@
 This is an example of using Activities and Intents within a ruboto application. We will launch a main Activity, and then use an Intent to drive the Android's camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
 
-Note: This example uses 'ruboto/generate' code. This code will be released soon. Until it's release you can generate your own GraphicsView using:
+Note: This example uses 'ruboto/generate' code. This code will be released soon. Until its release, you can generate your own GraphicsView using:
 
 ```
 ruboto gen subclass android.view.View --name GraphicsView --method_base on
