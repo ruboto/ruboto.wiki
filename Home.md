@@ -3,9 +3,9 @@
 ## Getting Started
 * [[FAQ]]
 * [[Getting started with Ruboto]]
-* [[Multiple Activity Switching]]
+* [[Using Activities and Intents]] - _Updated_
 * [[Building a UI]]
-* [[Generating classes for callbacks]] - New!
+* [[Generating classes for callbacks]] - _New!_
 
 ## Using Ruboto
 * [[Tutorials and Examples]]
