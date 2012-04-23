@@ -51,7 +51,7 @@ class << @surface_holder_callbacks
 end
 ```
 
-There is one situation where we need more: when we need callbacks from objects (e.g., an Activity's life cycle or a View's onDraw method). Until recently, these special callback classes were generated on a development machine and then compiled into your app (e.g., RubotoView subclasses View and provides callback hooks we can attach Ruby code to). This method still works, but it causes two problems: 1) Each time you want another class, you have to recompile it into your app; and 2) these classes have to be generated without knowing what level of Android they will be running on (new methods are being added or deprecated). The new solution is to generate the necessary classes on the device using the [dexmaker project](http://code.google.com/p/dexmaker/). 
+There is one situation where we need more: when we to subclass an object and implement some of its methods in ruby (e.g., PhoneStateListener's onCallStateChanged method or View's onDraw method). Until recently, these special subclasses were generated on a development machine and then compiled into your app (e.g., RubotoView subclassed View and provided hooks to attach Ruby code to). This method still works, but it causes two problems: 1) Each time you want another class, you have to recompile it into your app; and 2) these classes have to be generated without knowing what level of Android they will be running on (new methods are being added or deprecated). The new solution is to generate the necessary classes on the device using the [dexmaker project](http://code.google.com/p/dexmaker/). 
 
 I'll use [Ruboto IRB's demo-ruboto-irb.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-ruboto-irb.rb) as an example. The demo mirrors some of the functionality of Ruboto IRB including an EditText that includes line numbers. To do this, we need our own subclass of EditText. 
 
@@ -152,14 +152,21 @@ ruboto_generate("android.view.SurfaceHolder$Callback" => "your.package.MySurface
 
 * At the moment, you'll want to use the constant (e.g., MySurfaceHolderCallback) to access your new class. Using JRuby's longer access method (e.g., Java::your.package.MySurfaceHolderCallback) doesn't work. JRuby attempts to load the class from the original class loader. We can probably work around this in the future.
 
-* The only classes that cannot be generated on the device are the ones that go in the AndroidManifest (i.e., activities, services, etc.). You'll need to continue to use the generic classes (e.g., RubotoActivity) or create your own subclass.
+* The only classes that cannot be generated on the device are the ones that go in the AndroidManifest (i.e., activities, services, etc.). You'll need to continue to use the generic classes (e.g., RubotoActivity) or create your own class.
+
+```
+ruboto gen class Activity --name MyActivity
+```
 
 ***
 
 ## Examples
+
+* [[Generating classes for callbacks]] generates a subclass of android.view.View for drawing.
 
 There are several working examples in Ruboto IRB:
 
 * [demo-ruboto-irb.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-ruboto-irb.rb) generates a android.widget.EditText
 
 * [demo-android-api.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-android-api.rb) has two demos that generate a subclass of android.view.View for drawing.
+
