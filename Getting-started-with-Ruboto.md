@@ -61,6 +61,15 @@ source .bashrc
 
 * Note: You run the android binary for multiple reasons (generate projects, create emulators, download platforms). If you're downloading platforms, run android as root. 
 
+## Clean Environment Setup (Gentoo)
+
+
+* emerge oracle-jdk-bin android-sdk-update-manager
+* Install rvm 
+* rvm install jruby
+* gem install ruboto
+* run android install the android-sdk.
+
 ## Clean Environment Setup (Windows)
 
 This is a basic environment set up from a clean build of Windows 7. I used the trial version (Windows 7 Enterprise) and installed it in a VMWare Player. 
