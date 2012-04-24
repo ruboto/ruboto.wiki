@@ -181,7 +181,7 @@ $activity.start_ruboto_activity("$spycam") do
   end
 
   def camera_status=(value)
-    run_on_ui_thread { $activity.set_camera_status "Set volume..." }
+    run_on_ui_thread { $activity.set_camera_status value }
   end
 
   def on_resume 
