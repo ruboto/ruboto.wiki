@@ -34,12 +34,13 @@ Add a new file *src/spycam_server.rb*:
 ```ruby
 require 'monitor'
 require 'camera_helper'
+require 'ruboto/util/stack'
 
 class SpycamServer
   extend MonitorMixin
 
   PORT = 4567
-  DOC_ROOT = "#{$activity.get_external_files_dir(nil).absolute_path}/"
+  DOC_ROOT = "#{$activity.files_dir.absolute_path}/"
 
   @@server = nil
   def self.start(activity, server_status_view)
@@ -56,15 +57,14 @@ class SpycamServer
             when '/', 'index.html'
               CameraHelper.take_picture(activity)
               resp.content_type = "text/html"
-              resp.body = # File.read(HTML_FILENAME)
-              '<html>
-                <head>
-                  <title>Spycam</title>
-                </head>
-                <body>
-                  <a href="/"><img src="latest.jpg"></a>
-                </body>
-              </html>'
+              resp.body = '<html>
+                              <head>
+                                <title>Spycam</title>
+                              </head>
+                              <body>
+                                <a href="/"><img src="latest.jpg"></a>
+                              </body>
+                            </html>'
               raise WEBrick::HTTPStatus::OK
             when '/latest.jpg'
               resp.content_type = "image/jpg"
