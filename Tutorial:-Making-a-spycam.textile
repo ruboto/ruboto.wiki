@@ -42,7 +42,7 @@ class SpycamServer
   DOC_ROOT = "#{$activity.get_external_files_dir(nil).absolute_path}/"
 
   @@server = nil
-  def self.start(activity, server_status_view, camera_status_view)
+  def self.start(activity, server_status_view)
     Thread.with_large_stack(512) do
       synchronize do
         if @@server.nil?
@@ -54,7 +54,7 @@ class SpycamServer
           @@server.mount_proc('/') do |req, resp|
             case req.path
             when '/', 'index.html'
-              CameraHelper.take_picture(activity, camera_status_view)
+              CameraHelper.take_picture(activity)
               resp.content_type = "text/html"
               resp.body = # File.read(HTML_FILENAME)
               '<html>
@@ -185,7 +185,7 @@ $activity.start_ruboto_activity("$spycam") do
   end
 
   def on_resume 
-    SpycamServer.start(self, @server_status_view, @camera_status_view)
+    SpycamServer.start(self, @server_status_view)
   end
 
   def on_destroy 
@@ -201,7 +201,7 @@ Add a new file *src/camera_helper.rb*:
 
 ```ruby
 class CameraHelper
-  def self.take_picture(activity, camera_status_view)
+  def self.take_picture(activity)
     activity.camera_status = "Set volume..."
     am = activity.getSystemService(android.content.Context::AUDIO_SERVICE)
     old_volume = am.get_stream_volume(android.media.AudioManager::STREAM_SYSTEM)
