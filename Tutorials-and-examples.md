@@ -3,7 +3,7 @@
 * [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]]
 * [[Tutorial: Using Bundler]]
-* [[Tutorial: Making a Spycam]] - *NEW!*
+* [[Tutorial: Making a Spycam]] - *Updated!*
 * [[Publishing to the Market]] - *NEW!*
 * [[Tutorial: Using ViewInflater]] for XML GUIs - *NEW!*
 * [[Example: Using non standard measurements]] - *NEW!*
