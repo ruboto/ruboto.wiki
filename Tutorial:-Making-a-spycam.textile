@@ -12,11 +12,6 @@ h2. Prerequisites
 
 You should have completed the [[Getting started with Ruboto]] tutorial.  This tutorial accesses the camera of the device, so it doesn't make much sense to develop on an emulator.  Use a real device with a camera.
 
-This tutorial has been tested with the following setups
-
-|_. Date   |_.Platform|_.  JDK   |_.Ruby   |_.jruby-jars|_.ruboto |_.   Device    |_.API level|_.Tester|
-|2011-07-23|OS X 10.7 | 1.6.0_26 |MRI 1.8.7|    1.6.3   |  0.2.0  | HTC Desire HD |>.    10   |  donV  |
-
 h2. Create the app and install it
 
 Connect your device.
@@ -34,7 +29,7 @@ You should see the standard "What hath Matz wrought?" screen.
 
 h2. Add a webserver
 
-Add a new file *assets/scripts/spycam_server.rb*:
+Add a new file *src/spycam_server.rb*:
 
 ```ruby
 require 'monitor'
@@ -44,9 +39,7 @@ class SpycamServer
   extend MonitorMixin
 
   PORT = 4567
-  DOC_ROOT = "#{$activity.get_external_files_dir(nil).absolute_path}/scripts"
-  HTML_FILENAME = "#{DOC_ROOT}/index.html"
-  IMAGE_FILENAME = "#{DOC_ROOT}/latest.jpg"
+  DOC_ROOT = "#{$activity.get_external_files_dir(nil).absolute_path}/"
 
   @@server = nil
   def self.start(activity, server_status_view, camera_status_view)
@@ -61,20 +54,34 @@ class SpycamServer
           @@server.mount_proc('/') do |req, resp|
             case req.path
             when '/', 'index.html'
-              resp.body = File.read(HTML_FILENAME)
-            when '/latest.jpg'
               CameraHelper.take_picture(activity, camera_status_view)
-              resp.body = File.read(IMAGE_FILENAME)
+              resp.content_type = "text/html"
+              resp.body = # File.read(HTML_FILENAME)
+              '<html>
+                <head>
+                  <title>Spycam</title>
+                </head>
+                <body>
+                  <a href="/"><img src="latest.jpg"></a>
+                </body>
+              </html>'
+              raise WEBrick::HTTPStatus::OK
+            when '/latest.jpg'
+              resp.content_type = "image/jpg"
+              resp.body = $camera_data
+              $camera_data = nil
+              raise WEBrick::HTTPStatus::OK
             else
               resp.body = "Unknown path: #{req.path.inspect}"
+              raise WEBrick::HTTPStatus::NotFound
             end
           end
           activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}" }
-          @@server.start
+          server = @@server
+          Thread.new{server.start}
         else
           activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
         end
-        puts 'server start OK'
       end
     end
   end
@@ -91,34 +98,12 @@ class SpycamServer
   private
 
   def self.get_local_ip_address
-    begin
-      java.net.NetworkInterface.network_interfaces.each do |intf|
-        intf.get_inet_addresses.each do |inetAddress|
-          return inetAddress.host_address.to_s unless inetAddress.loopback_address?
-        end
-      end
-    rescue java.net.SocketException => ex
-      Log.e('Spycam', ex.to_s)
-    end
-    'No IP address found!'
+    ip = $context.get_system_service($context.class::WIFI_SERVICE).connection_info.ip_address
+    return "localhost" if ip == 0
+    [0, 8, 16, 24].map{|n| ((ip >> n) & 0xff).to_s}.join(".")
   end
 
 end
-```
-
-h2. Add the index file
-
-Add a new file *assets/scripts/index.html*:
-
-```html
-<html>
-  <head>
-    <title>Spycam</title>
-  </head>
-  <body>
-    <a href="/"><img src="latest.jpg"></a>
-  </body>
-</html> 
 ```
 
 h2. Add permissions
@@ -128,16 +113,14 @@ Add the following lines to you *AndroidManifest.xml* file, just after the *uses_
 ```
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-feature android:name="android.hardware.camera"/>
     <uses-feature android:name="android.hardware.camera.autofocus"/>
 ```
 
-
 h2. Activate the web server
 
-Edit *assets/scripts/spycam_activity.rb* to this:
+Edit *src/spycam_activity.rb* to this:
 
 ```ruby
 require 'ruboto/activity'
@@ -147,6 +130,29 @@ require 'spycam_server'
 import android.util.Log
 
 ruboto_import_widgets :Button, :LinearLayout, :ScrollView, :TextView
+ruboto_import_widget :SurfaceView, "android.view"
+
+class RubotoSurfaceHolderCallback
+  def surfaceCreated(holder)
+    $camera = android.hardware.Camera.open
+    parameters = $camera.parameters
+    parameters.picture_format = android.graphics.PixelFormat::JPEG
+    parameters.rotation = 90
+    parameters.set_picture_size(640, 480)
+    $camera.parameters = parameters
+    $camera.preview_display = holder
+    $camera.start_preview
+  end
+
+  def surfaceChanged(holder, format, width, height)
+  end
+
+  def surfaceDestroyed(holder)
+    $camera.stop_preview
+    $camera.release 
+    $camera = nil
+  end
+end
 
 $activity.start_ruboto_activity("$spycam") do
   def on_create(bundle)
@@ -156,13 +162,26 @@ $activity.start_ruboto_activity("$spycam") do
     setContentView(linear_layout :orientation => :vertical do
       linear_layout do
         text_view :text => "Server: "
-        @server_status_view = text_view :text => "", :id => 42
+        @server_status_view = text_view
       end
       linear_layout do
         text_view :text => "Picture: "
-        @camera_status_view = text_view :text => "", :id => 43
+        @camera_status_view = text_view
       end
+
+      sv = surface_view
+      sv.holder.add_callback RubotoSurfaceHolderCallback.new
+      # Deprecated, but still required for older API version
+      sv.holder.set_type android.view.SurfaceHolder::SURFACE_TYPE_PUSH_BUFFERS
     end)
+  end
+  
+  def set_camera_status(value)
+    @camera_status_view.text = value
+  end
+
+  def camera_status=(value)
+    run_on_ui_thread { $activity.set_camera_status "Set volume..." }
   end
 
   def on_resume 
@@ -178,56 +197,24 @@ end
 
 h2. Take a picture
 
-Add a new file *assets/scripts/camera_helper.rb*:
+Add a new file *src/camera_helper.rb*:
 
 ```ruby
 class CameraHelper
   def self.take_picture(activity, camera_status_view)
-    activity.run_on_ui_thread { camera_status_view.text = "Opening..." }
-    camera = android.hardware.Camera.open
-    activity.run_on_ui_thread{camera_status_view.text = "Open"}
-    parameters = camera.parameters
-    parameters.picture_format = android.graphics.PixelFormat::JPEG
-    parameters.rotation = 90
-    parameters.set_picture_size(640, 480)
-    camera.parameters = parameters
+    activity.camera_status = "Set volume..."
+    am = activity.getSystemService(android.content.Context::AUDIO_SERVICE)
+    old_volume = am.get_stream_volume(android.media.AudioManager::STREAM_SYSTEM)
+    am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, 0, 0)
 
-    activity.run_on_ui_thread do
-      begin
-        camera_status_view.text = "Set preview display"
-        camera.start_preview
-        camera_status_view.text = "Set volume..."
-        am = activity.getSystemService(android.content.Context::AUDIO_SERVICE)
-        old_volume = am.get_stream_volume(android.media.AudioManager::STREAM_SYSTEM)
-        am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, 0, 0)
-        camera_status_view.text = "Taking picture..."
-        camera.take_picture(nil, nil) do |data, camera|
-          begin
-            camera_status_view.text = "Got picture..."
-            fos = java.io.FileOutputStream.new(SpycamServer::IMAGE_FILENAME)
-            fos.write(data)
-            fos.close
-            activity.run_on_ui_thread { camera_status_view.text = "Picture stored" }
-          rescue Object
-            puts "Exception handling image: #$!"
-            puts $!.backtrace.join("\n")
-          ensure
-            am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, old_volume, 0)
-            camera.release if camera
-            camera = nil
-          end
-        end
-        camera_status_view.text = "Picture taken"
-      rescue Object
-        puts "Exception handling image: #$!"
-        puts $!.backtrace.join("\n")
-      end
+    activity.camera_status = "Taking picture..."
+    $camera.take_picture(nil, nil) do |data, camera|
+      $camera_data = String.from_java_bytes(data)
+      activity.camera_status = "Gotcha!"
+
+      $camera.start_preview
+      am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, old_volume, 0)
     end
-    while camera
-      sleep 0.5
-    end
-  rescue Object
-    activity.run_on_ui_thread { camera_status_view.text = "Object: #$!" }
   end
 end
 ```
