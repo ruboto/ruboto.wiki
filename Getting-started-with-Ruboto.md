@@ -224,6 +224,10 @@ If you want the application completely reinstalled use:
 
 *Note:* Before the release of ruboto-core 0.4.1, an emulator was unable to download the RubotoCore platform apk from the Android Market. See the discussion thread [Where is the RubotoCore.apk other than the market?](http://groups.google.com/group/ruboto/browse_thread/thread/35f7c3c357a94ff3) for information on installing the RubotoCore platform apk manually.
 
+### Run the .apk
+
+You should click the ruboto icon to download the ruboto core apk to let the sample run.
+
 ### Updating scripts in development
 When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is one of:
 
