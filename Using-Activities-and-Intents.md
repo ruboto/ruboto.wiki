@@ -1,6 +1,6 @@
-This is an example of using Activities and Intents within a ruboto application. We will launch a main Activity, and then use an Intent to drive the Android's camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
+This is an example of using Activities and Intents within a ruboto application. We will launch a main Activity, and then use an Intent to drive the Android camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
 
-Note: This example uses 'ruboto/generate' code. This code will be released soon. Until its release, you can generate your own GraphicsView using:
+Note: This example uses 'ruboto/generate' code. This code will be released soon. Until it's release, you can generate your own GraphicsView using:
 
 ```
 ruboto gen subclass android.view.View --name GraphicsView --method_base on
@@ -94,7 +94,9 @@ $activity.start_ruboto_activity("$activity_example") do
 end
 ```
 
-We have setup this main activity to call two other activities.  One is the Android provided MediaStore::ACTION_IMAGE_CAPTURE. The second opens the edit activity (a local RubotoActivity).
+start_ruboto_activity is Ruboto's equivalent of Android's startActivity. It handles the creation of an Intent to launch a new RubotoActivity (or attaches to one that already exists), and executes the block provided on the new RubotoActivity (i.e., self is the new activity). The "on" methods defined inside the block become singleton methods attached to the equivalent methods of the activity. 
+
+We have setup this main activity to call two other activities.  One is the Android provided MediaStore::ACTION_IMAGE_CAPTURE. The second opens the edit activity (a second RubotoActivity). 
 
 That's all!  Install the application and try it out.  
 
