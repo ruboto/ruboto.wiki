@@ -1,21 +1,9 @@
-This is an example of using Activities and Intents within a ruboto application. We will launch a main Activity, and then use an Intent to drive the Android camera Activity and return a result.  Then we will display the resulting image with a separate GraphicsView based Activity.
-
-Note: This example uses 'ruboto/generate' code. This code will be released soon. Until it's release, you can generate your own GraphicsView using:
-
-```
-ruboto gen subclass android.view.View --name GraphicsView --method_base on
-```
-
-And then import it using:
-
-```ruby
-ruboto_import_widget :GraphicsView, "org.myname.example"
-```
+This page will explore the basics of using activities and intents in the context of a Ruboto app. Following the basics, you'll find an example using three activities for a camera app.
 
 ## Prerequisites
 
 * You should have completed the [[Getting started with Ruboto]] tutorial.
-* A connected Android device with display and camera.
+* _To follow the camera example:_ A connected Android device with display and camera.
 
 ## RubotoActivity Basics
 
@@ -58,11 +46,39 @@ ruboto_import_widget :GraphicsView, "org.myname.example"
 
 ## Sample Project
 
+This is an example of using Activities and Intents within a Ruboto application. We will launch a main Activity, and then use an Intent to drive the Android camera Activity and return a result.  Then, we will display the resulting image with a separate GraphicsView based Activity.
+
+This sample highlights:
+
+* Generating a Ruboto app with a default activity
+* Building a UI using widgets
+* Handling basic Java Interfaces with Procs
+* Calling an Activity provided by another app using intents
+* Using startActivityForResult to know when the remote activity has finished
+* Launching a second RubotoActivity from within the main activity
+* Generating a subclass of android.view.View to render the camera image
+
+Note: This example uses 'ruboto/generate' code. This code will be released soon. Until it's release, you can generate your own GraphicsView using:
+
+```
+ruboto gen subclass android.view.View --name GraphicsView --method_base on
+```
+
+And then import it using:
+
+```ruby
+ruboto_import_widget :GraphicsView, "org.myname.example"
+```
+
 For this tutorial generate a new ruboto project generated called example:
 
 ```
 ruboto gen app --name=example --target=android-8 --package=org.myname.example --activity=Example
 ```
+
+
+***
+
 
 Our main activity will be called Example.
 
