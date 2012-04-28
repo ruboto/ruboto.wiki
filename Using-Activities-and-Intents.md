@@ -17,7 +17,46 @@ ruboto_import_widget :GraphicsView, "org.myname.example"
 * You should have completed the [[Getting started with Ruboto]] tutorial.
 * A connected Android device with display and camera.
 
-## Generate the project
+## RubotoActivity Basics
+
+* RubotoActivity is a subclass of Activity with special hooks for setting up and calling code within the JRuby script container.
+
+* ```ruboto gen app``` creates one subclass of RubotoActivity with the main purpose of loading the related script when the activity is fired.
+
+* You can create other RubotoActivity subclasses through ```ruboto gen class``` or use the generic RubotoActivity. Reuse RubotoActivity where possible to avoid the need to recompile your app.
+
+* You can continue to use the standard Android method of creating an Intent and calling ```startActivity``` or ```startActivityForResult```. You will need to do this for any activities from other apps or activities from your app that are not subclasses of RubotoActivity.
+
+* The primary way of firing a RubotoActivity is through ```start_ruboto_activity```. ```start_ruboto_activity``` is Ruboto's equivalent of Android's startActivity. It handles the creation of an Intent to launch a new RubotoActivity (or attaches to one that already exists)
+
+    ```ruby
+    $activity.start_ruboto_activity("$my_demo") do
+      ## Unique activity code
+    end
+    ```
+
+* The two required parameters to ```start_ruboto_activity``` are a string for the global reference to the new activity and a block to be executed once the new activity is created (i.e., self in the block is the new activity). The "on" methods defined inside the block become singleton methods attached to the equivalent methods of the activity. 
+
+    ```ruby
+    $activity.start_ruboto_activity("$my_demo") do
+      def on_create(bundle)
+        ## Set up the activity
+      end
+
+      ## Other unique activity code
+    end
+    ```
+
+* ```start_ruboto_activity``` has two optional arguments: the activity class to be created (defaults to RubotoActivity) and a theme (defaults to nil for the default theme). This is best seen through the ```start_ruboto_dialog``` method which just calls ```start_ruboto_activity``` with a subclass of RubotoActivity called RubotoDialog and a dialog theme.
+
+    ```ruby
+    def start_ruboto_dialog(remote_variable, theme=Java::android.R.style::Theme_Dialog, &block)
+      ruboto_import "org.ruboto.RubotoDialog"
+      start_ruboto_activity(remote_variable, RubotoDialog, theme, &block)
+    end
+    ```
+
+## Sample Project
 
 For this tutorial generate a new ruboto project generated called example:
 
@@ -93,8 +132,6 @@ $activity.start_ruboto_activity("$activity_example") do
   end
 end
 ```
-
-start_ruboto_activity is Ruboto's equivalent of Android's startActivity. It handles the creation of an Intent to launch a new RubotoActivity (or attaches to one that already exists), and executes the block provided on the new RubotoActivity (i.e., self is the new activity). The "on" methods defined inside the block become singleton methods attached to the equivalent methods of the activity. 
 
 We have setup this main activity to call two other activities.  One is the Android provided MediaStore::ACTION_IMAGE_CAPTURE. The second opens the edit activity (a second RubotoActivity). 
 
