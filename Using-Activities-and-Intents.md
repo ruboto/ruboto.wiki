@@ -44,6 +44,8 @@ This page will explore the basics of using activities and intents in the context
     end
     ```
 
+* $activity is the global that all activities get assigned to (in addition to the unique global you specify). You can continue to use $activity, but you should not rely on it being the activity that you expect. $activity will always point to the last RubotoActivity launched (even if that activity no longer exists).
+
 ## Sample Project
 
 This is an example of using Activities and Intents within a Ruboto application. We will launch a main Activity, and then use an Intent to drive the Android camera Activity and return a result.  Then, we will display the resulting image with a separate GraphicsView based Activity.
