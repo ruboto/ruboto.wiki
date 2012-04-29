@@ -12,6 +12,12 @@ h2. Prerequisites
 
 You should have completed the [[Getting started with Ruboto]] tutorial.  This tutorial accesses the camera of the device, so it doesn't make much sense to develop on an emulator.  Use a real device with a camera.
 
+This tutorial has been tested with the following setups
+
+ Platform  |    JDK   |  ant  |   Ruby   | ruboto | RubotoCore | Device        | API level | Tester |
+-----------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
+OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire    | android-8 |[donv](https://github.com/donv)|
+
 h2. Create the app and install it
 
 Connect your device.
