@@ -146,6 +146,7 @@ class RubotoSurfaceHolderCallback
     parameters.set_picture_size(640, 480)
     $camera.parameters = parameters
     $camera.preview_display = holder
+    $camera.display_orientation = 90
     $camera.start_preview
   end
 
