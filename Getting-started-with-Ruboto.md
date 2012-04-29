@@ -34,10 +34,16 @@ sudo apt-get -y install default-jdk ant
 sudo apt-get -y install ruby rubygems rake
 ```
 
+* If you're running a 64bit install of Ubuntu, you'll need the 32bit libs:
+
+```
+sudo apt-get -y install ia32-libs
+```
+
 * Determine the current Android SDK revision and install location, then install Android:
 
 ```
-ANDROID_REVISION=15
+ANDROID_REVISION=18
 ANDROID_LOCATION=/usr/local/lib
 
 cd $ANDROID_LOCATION 
