@@ -213,15 +213,19 @@ class CameraHelper
     am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, 0, 0)
 
     activity.camera_status = "Taking picture..."
+    picture_taken = false
     $camera.take_picture(nil, nil) do |data, camera|
       $camera_data = String.from_java_bytes(data)
       activity.camera_status = "Gotcha!"
 
       $camera.start_preview
       am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, old_volume, 0)
+      picture_taken = true
     end
+    sleep 0.1 until picture_taken
   end
 end
+
 ```
 
 Redeploy the application with new scripts
