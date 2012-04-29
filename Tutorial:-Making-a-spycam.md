@@ -25,7 +25,7 @@ Connect your device.
 ```
 ruboto gen app --package org.ruboto.example.spycam
 cd spycam
-rake install:restart
+rake update_scripts:restart
 ```
 
 You should see the standard "What hath Matz wrought?" screen.
