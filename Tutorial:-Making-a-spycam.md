@@ -227,7 +227,7 @@ end
 Redeploy the application with new scripts
 
 ```
-rake install:restart:clean
+rake update_scripts:restart
 ```
 
 The app should restart and show two lines of information:
