@@ -30,8 +30,7 @@ rake update_scripts:restart
 
 You should see the standard "What hath Matz wrought?" screen.
 
-!https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
-
+![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 ## Add a webserver
 
