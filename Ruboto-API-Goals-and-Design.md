@@ -113,7 +113,7 @@ end
 
 # Intent Fired Contexts: Activity and Service
 ### Problem
-In one sense, Activities and Services are similar to other callback classes and need to be configured to call into the script engine when Java methods are called. Activities and Services pose a special challenge. though, because we do not instantiate them directly. Instead, we fire an Intent and Android takes care of creating an an instance for us. This means that, in addition to the standard callback problems above, we have the following problems:
+In one sense, Activities and Services are similar to other callback classes and need to be configured to call into the script engine when Java methods are called. Activities and Services pose a special challenge. though, because we do not instantiate them directly. Instead, we fire an Intent and Android takes care of creating an instance for us. This means that, in addition to the standard callback problems above, we have the following problems:
 
 * Need to tie methods to instances that we may not yet have a pointer.
 * These are not classes that could be created on the fly because they need to be declared in the Manifest.
