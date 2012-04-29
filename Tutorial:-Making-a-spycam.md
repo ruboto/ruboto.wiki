@@ -1,4 +1,4 @@
-h2. Goal
+## Goal
 
 Start a webserver that serves a fresh picture taken by the on board camera on each request.
 Concepts covered:
@@ -8,7 +8,7 @@ Concepts covered:
 * Accessing the device camera
 * Adjusting the system volume
 
-h2. Prerequisites
+## Prerequisites
 
 You should have completed the [[Getting started with Ruboto]] tutorial.  This tutorial accesses the camera of the device, so it doesn't make much sense to develop on an emulator.  Use a real device with a camera.
 
@@ -33,7 +33,7 @@ You should see the standard "What hath Matz wrought?" screen.
 !https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 
-h2. Add a webserver
+## Add a webserver
 
 Add a new file *src/spycam_server.rb*:
 
@@ -112,7 +112,7 @@ class SpycamServer
 end
 ```
 
-h2. Add permissions
+## Add permissions
 
 Add the following lines to you *AndroidManifest.xml* file, just after the *uses_sdk* tag:
 
@@ -124,7 +124,7 @@ Add the following lines to you *AndroidManifest.xml* file, just after the *uses_
     <uses-feature android:name="android.hardware.camera.autofocus"/>
 ```
 
-h2. Activate the web server
+## Activate the web server
 
 Edit *src/spycam_activity.rb* to this:
 
@@ -201,7 +201,7 @@ $activity.start_ruboto_activity("$spycam") do
 end
 ```
 
-h2. Take a picture
+## Take a picture
 
 Add a new file *src/camera_helper.rb*:
 
