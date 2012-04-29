@@ -18,7 +18,7 @@ This tutorial has been tested with the following setups
 -----------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire    | android-8 |[donv](https://github.com/donv)|
 
-h2. Create the app and install it
+## Create the app and install it
 
 Connect your device.
 
