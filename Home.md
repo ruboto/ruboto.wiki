@@ -5,7 +5,9 @@
 * [[Getting started with Ruboto]]
 * [[Using Activities and Intents]] - _Updated_
 * [[Building a UI]]
+* [[Using Services and BroadcastReceivers]] - _Coming Soon_
 * [[Generating classes for callbacks]] - _New!_
+* [[How to use Ruboto IRB to begin development]] - _Coming Soon_
 
 ## Using Ruboto
 * [[Tutorials and Examples]]
