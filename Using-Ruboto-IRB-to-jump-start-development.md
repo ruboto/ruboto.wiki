@@ -18,9 +18,13 @@ For Ruboto IRB to do any good, you'll need code on the device. There are multipl
 
 * By far the most efficient solution is to use the demo-irb-server.rb script to interact directly with the device. 
 
-## demo-irb-server.rb
+### demo-irb-server.rb
 
-Running demo-irb-server.rb starts up a web server on the device. 
+Running demo-irb-server.rb starts up a web server on the device. If the device is attached to a wifi network, then browsing to the device's address (port 8005). The server provides several features:
+
+* Home(eval): Evaluate a chunk of code and receive any output along with the return value.
+
+
 
 ## Using Ruboto IRB on an emulator
 
