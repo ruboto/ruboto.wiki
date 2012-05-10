@@ -22,3 +22,8 @@ Support:
 Documentation:
 
 * Issue #159 non constant values
+
+
+You can find a complete list of issues here:
+
+https://github.com/ruboto/ruboto/issues?state=closed&milestone=12
