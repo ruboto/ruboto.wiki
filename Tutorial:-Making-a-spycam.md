@@ -167,7 +167,7 @@ $activity.start_ruboto_activity("$spycam") do
     self.title = 'Spycam'
     self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
 
-    setContentView(linear_layout :orientation => :vertical do
+    setContentView(linear_layout(:orientation => :vertical) do
       linear_layout do
         text_view :text => "Server: "
         @server_status_view = text_view
