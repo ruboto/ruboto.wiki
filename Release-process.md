@@ -76,7 +76,7 @@ To create a project do
 ruboto gen app --package <your.package.name>
 
 
-You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki/Tutorial%3A-Getting-started-with-Ruboto
+You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki/Getting-started-with-Ruboto
 
 If you have any problems or questions, come see us at http://ruboto.org/
 
