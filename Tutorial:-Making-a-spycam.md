@@ -83,12 +83,10 @@ class SpycamServer
               raise WEBrick::HTTPStatus::NotFound
             end
           end
-          activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}" }
           server = @@server
           Thread.new{server.start}
-        else
-          activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
         end
+        activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
       end
     end
   end
@@ -97,6 +95,7 @@ class SpycamServer
     synchronize do
       if @@server
         @@server.shutdown
+        sleep 0.1 until @@server.status == :Stop
         @@server = nil
       end
     end
@@ -135,20 +134,25 @@ require 'ruboto/widget'
 require 'spycam_server'
 
 import android.util.Log
+import android.view.Surface
 
 ruboto_import_widgets :Button, :LinearLayout, :ScrollView, :TextView
 ruboto_import_widget :SurfaceView, "android.view"
 
 class RubotoSurfaceHolderCallback
+  def initialize(roation)
+    @rotation = roation
+  end
+
   def surfaceCreated(holder)
     $camera = android.hardware.Camera.open
     parameters = $camera.parameters
     parameters.picture_format = android.graphics.PixelFormat::JPEG
-    parameters.rotation = 90
+    parameters.rotation = (360 + (90 - @rotation)) % 360
     parameters.set_picture_size(640, 480)
     $camera.parameters = parameters
     $camera.preview_display = holder
-    $camera.display_orientation = 90
+    $camera.display_orientation = (360 + (90 - @rotation)) % 360
     $camera.start_preview
   end
 
@@ -164,8 +168,11 @@ end
 
 $activity.start_ruboto_activity("$spycam") do
   def on_create(bundle)
-    self.title = 'Spycam'
-    self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
+    rotation = {
+        Surface::ROTATION_0 => 0,Surface::ROTATION_90 => 90,Surface::ROTATION_180 => 180,Surface::ROTATION_270 => 270
+    }[window_manager.default_display.rotation]
+    self.title = "Spycam #{rotation}"
+    # self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
 
     setContentView(linear_layout(:orientation => :vertical) do
       linear_layout do
@@ -178,7 +185,7 @@ $activity.start_ruboto_activity("$spycam") do
       end
 
       sv = surface_view
-      sv.holder.add_callback RubotoSurfaceHolderCallback.new
+      sv.holder.add_callback RubotoSurfaceHolderCallback.new(rotation)
       # Deprecated, but still required for older API version
       sv.holder.set_type android.view.SurfaceHolder::SURFACE_TYPE_PUSH_BUFFERS
     end)
@@ -196,7 +203,7 @@ $activity.start_ruboto_activity("$spycam") do
     SpycamServer.start(self, @server_status_view)
   end
 
-  def on_destroy 
+  def on_pause
     SpycamServer.stop
   end
 
@@ -228,7 +235,6 @@ class CameraHelper
     sleep 0.1 until picture_taken
   end
 end
-
 ```
 
 Redeploy the application with new scripts
