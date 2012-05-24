@@ -25,6 +25,12 @@
 * [Interview with Andy Glover](http://www.app47.com/2011/09/08/app47-cto-andy-glover-interviewed-for-ibm-developerworks/) - Ruboto mentioned after 15 minutes
 * [Matz's Keynote at RubyConf2011](http://confreaks.net/videos/654-rubyconf2011-keynote-ruby-everywhere) - Ruboto mentioned at 23 minutes
 
+## Blogs
+
+* http://blog.safaribooksonline.com/2012/04/20/android-meets-ruby-using-ruboto-ui/ 
+* http://blog.safaribooksonline.com/2012/04/24/ruboto-tip-styling-interface-widgets/ 
+* http://blog.safaribooksonline.com/2012/04/26/creating-a-ruboto-app-without-java/ 
+
 ## Support
 
 * [[Release docs]]
