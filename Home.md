@@ -15,6 +15,10 @@
 * [API Docs (auto-generated internals of ruboto gem)](http://rubydoc.info/gems/ruboto/)
 * [[Source Code hacking]]
 
+## Google Summer of Code
+
+* [[GSoC 2012]]
+
 ## Articles and Talks
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [IBM developerWorks: Rapid Android development with JRuby](http://www.ibm.com/developerworks/offers/lp/demos/summary/j-rubyandandroid.html)
