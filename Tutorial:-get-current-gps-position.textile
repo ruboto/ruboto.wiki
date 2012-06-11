@@ -27,28 +27,49 @@ You should see the standard "What hath Matz wrought?" screen.
 !https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 
-h2. Add 
-
-```
-ruboto gen interface android.location.LocationListener --name LocationListener
-```
+h2. Code
 
 Edit *assets/scripts/gps_activity.rb* to this:
 
 ```ruby
-require 'ruboto'
+require 'ruboto/activity'
+require 'ruboto/widget'
+require 'ruboto/util/toast'
 
 ruboto_import_widgets :TextView, :LinearLayout, :Button
 
 java_import 'android.content.Context'
 java_import 'android.location.LocationManager'
-java_import 'org.ruboto.example.gps.LocationListener'
 
-$activity.handle_create do |bundle|
-  setTitle 'Ruboto GPS Example'
+class MyLocationListener
+  # Required on the Java side when registered
+  def hashCode
+    hash
+  end
+  
+  def onLocationChanged(location)
+    $gps_tutorial.update_location(location)
+  end
 
-  setup_content do
-    linear_layout :orientation => :vertical do
+  def onProviderDisabled(provider)
+  end
+
+  def onProviderEnabled(provider)
+  end
+
+  def onStatusChanged(provider, status, extras)
+  end
+end
+
+$activity.start_ruboto_activity("$gps_tutorial") do
+  def on_create(bundle)
+    setTitle 'Ruboto GPS Example'
+
+    @lm = getSystemService(Context::LOCATION_SERVICE)
+    @ll = MyLocationListener.new
+    @lm.requestLocationUpdates(LocationManager::GPS_PROVIDER, 1000, 0.5, @ll)
+
+    self.content_view = linear_layout(:orientation => :vertical) do
       linear_layout do
         text_view :text => 'Time: '
         @time_view = text_view :text => ''
@@ -61,14 +82,28 @@ $activity.handle_create do |bundle|
         text_view :text => 'Lng: '
         @lng_view = text_view :text => ''
       end
-      button :text => "Do it now!"
+      button :text => "Do it now!", :on_click_listener => @handle_click
     end
   end
 
-  handle_click do |view|
-    lm = getSystemService(Context::LOCATION_SERVICE)
+  def on_pause
+    # Not sure why this is needed, but it's hanging without it.
     begin
-      gps_enabled = lm.isProviderEnabled(LocationManager::GPS_PROVIDER)
+      @lm.removeUpdates(@ll)
+    rescue
+    end
+  end
+
+  def update_location(location)
+    @time_view.text = Time.at(location.time / 1000).strftime('%Y-%m-%d %H:%M:%S')
+    @lat_view.text = location.latitude.to_s
+    @lng_view.text = location.longitude.to_s
+    toast "Location: #{location.time} #{location.latitude} #{location.longitude}"
+  end
+
+  @handle_click = proc do |view|
+    begin
+      gps_enabled = @lm.isProviderEnabled(LocationManager::GPS_PROVIDER)
     rescue
       toast "Exception: #{$!}"
       next
@@ -77,11 +112,8 @@ $activity.handle_create do |bundle|
       toast 'GPS is not enabled'
       next
     end
-    gps_loc = lm.getLastKnownLocation(LocationManager::GPS_PROVIDER)
-    @time_view.text = Time.at(gps_loc.time / 1000).strftime('%Y-%m-%d %H:%M:%S')
-    @lat_view.text = gps_loc.latitude.to_s
-    @lng_view.text = gps_loc.longitude.to_s
-    toast "Location: #{gps_loc.getTime} #{gps_loc.getLatitude} #{gps_loc.getLongitude}"
+    gps_loc = @lm.getLastKnownLocation(LocationManager::GPS_PROVIDER)
+    update_location(gps_loc)
   end
 end
 ```
@@ -98,8 +130,8 @@ Redeploy the application with new scripts
 jruby -S rake install:restart:clean
 ```
 
-You should now receive a toast with the location when you click the button.
+You should now receive a toast with the location when you click the button and when your location changes by .5 meters.
 
 h2. Poll location at regular interval
 
-h2. Get notified on location changes
+To do
