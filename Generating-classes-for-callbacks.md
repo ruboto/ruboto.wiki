@@ -51,6 +51,14 @@ class << @surface_holder_callbacks
 end
 ```
 
+Note: There may be times when the Java side assumes standard Java methods on the Ruby object. If so, you'll need to implement them:
+
+```ruby
+  def hashCode
+    hash
+  end
+```
+
 There is one situation where we need more: when we to subclass an object and implement some of its methods in ruby (e.g., PhoneStateListener's onCallStateChanged method or View's onDraw method). Until recently, these special subclasses were generated on a development machine and then compiled into your app (e.g., RubotoView subclassed View and provided hooks to attach Ruby code to). This method still works, but it causes two problems: 1) Each time you want another class, you have to recompile it into your app; and 2) these classes have to be generated without knowing what level of Android they will be running on (new methods are being added or deprecated). The new solution is to generate the necessary classes on the device using the [dexmaker project](http://code.google.com/p/dexmaker/). 
 
 I'll use [Ruboto IRB's demo-ruboto-irb.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-ruboto-irb.rb) as an example. The demo mirrors some of the functionality of Ruboto IRB including an EditText that includes line numbers. To do this, we need our own subclass of EditText. 
