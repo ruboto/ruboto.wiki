@@ -6,6 +6,7 @@ We want to access an SQLite database using ActiveRecord.
 
 * You should have completed the [[Getting started with Ruboto]].
 * Have an emulator running or a device with USB debugging connected.
+* The device/emulator must run Android 3.0 (api level android-11) or later.
 * Internet access to download gems.
 
 This tutorial has been tested with the following setups:
