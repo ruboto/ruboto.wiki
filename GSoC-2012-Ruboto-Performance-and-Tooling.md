@@ -1,7 +1,13 @@
 **Plan for Improving Ruboto**
 
-1. First step is to measure current startup times of ruboto using apps like _Ruboto Startup Timer & Ruboto Startup Server_ and to store this data into a database for later references.
-
+1. First step is to measure current startup times of ruboto using apps like _Ruboto Startup Timer & Ruboto Startup Server_ and to store this data into a database for later references. This step performed in the following steps:
+         
+         i)   Modifying the [ruboto startup  timer app](https://play.google.com/store/apps/details?id=org.ruboto.startup_timer&hl=en) to accept multiple benchmarks other than startup.
+         ii)  Modifying the [heroku server](http://ruboto-startup.heroku.com/) accordingly to accept multiple benchmarks.
+         iii) Selecting some core benchmarks and trying to integrate with the app. 
+         iv)  Recording some entries at heroku startup server with the tests, so that later comparison can be done.
+          v)  Trying to use some of the benchmarks that will be used by benchmarking project,  Dalvik compiler backend project and persistent IR format project. 
+         
 2. Next step will be to improve startup time as follows:
 
 	i)   Analyzing _Script.java_ and _EntryPointActivity.java_ files to look for startup sepecific performance gain.
