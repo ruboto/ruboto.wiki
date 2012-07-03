@@ -6,7 +6,9 @@ This page seeks to define the API for defining Activities, Services, BroadcastRe
 ```ruby
 require 'ruboto/activity'
 
-class MyActivity < RubotoActivity
+class MyActivity
+  include Ruboto::Activity
+
   def on_create
     ...
   end
@@ -33,7 +35,9 @@ start_ruboto_activity(MyActivity.new)
 ```ruby
 require 'ruboto/service'
 
-class MyService < RubotoService
+class MyService
+  include Ruboto::Service
+
   def on_create
     ...
   end
@@ -51,7 +55,9 @@ end
 ```ruby
 require 'ruboto/broadcast_receiver'
 
-class MyBroadcastReceiver < RubotoBroadcastReceiver
+class MyBroadcastReceiver
+  include Ruboto::BroadcastReceiver
+
   def on_create
     ...
   end
@@ -70,7 +76,9 @@ end
 ```ruby
 require 'ruboto/callback'
 
-class MyCallBack < RubotoCallback
+class MyCallBack
+  include Ruboto::Callback
+
   callbacks_for android.opengl.GLSurfaceView.Renderer
 
   def on_some_event
