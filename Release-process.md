@@ -15,6 +15,14 @@ All TODO/FIXME should be reviewed and either removed, fixed, or postponed.
 ### Automated tests
 All the automated tests should be green.  Tests are run with `./run_tests.sh` or `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
 
+### Release doc
+
+Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the following line (insert your GitHub user name the milestone number):
+
+```Ruby
+curl -u "donV" https://api.github.com/repos/ruboto/ruboto/issues?milestone=13\&state=closed\&per_page=1000 | ruby -rubygems -ryaml -e "YAML.load(ARGF).sort_by{|i| i['number']}.map{|i| %Q{Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.join(' ')} #{i['title']}}}.each{|i| puts i}"
+```
+
 ### Release Candidate
 To enable testing of the release, we should create a release candidate.  This is a proper gem marked as a pre-release with version M.m.p.rc.x where x starts at 0.
 
