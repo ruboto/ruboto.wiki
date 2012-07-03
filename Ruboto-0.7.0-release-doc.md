@@ -3,9 +3,6 @@ New in version 0.7.0:
 Features:
 
 * Issue #147 Class oriented definition of activities, services, broadcast receivers and callback objects
-* Issue #187 Class oriented definition of activities, services, broadcast receivers and callback objects
-* Issue #190 Class oriented definition of activities and services
-* Issue #192 Class oriented definition of activities, services, broadcast receivers and callback objects
 * Issue #194 Update AndroidManifest.xml when project.properties files is changed
 * Issue #197 Support signing APKs with Java 7
 * Issue #198 Support for running Ruboto tests on Android 4.1 api level 16
@@ -18,8 +15,8 @@ Bugfixes:
 Internal:
 
 * Issue #103 Redefine Script.java public interface
-* Issue #200  * Issue #103 Split Script responsibilities into JRubyAdapter and Script.
-* Issue #202  * Tightened the public API of JRubyAdapter and Script
+* Issue #200 Split Script responsibilities into JRubyAdapter and Script.
+* Issue #202 Tightened the public API of JRubyAdapter and Script
 
 Support:
 
@@ -27,7 +24,6 @@ Support:
 * Issue #180 Stop support for upgrading from Ruboto 0.1.0 and older
 * Issue #181 Stop support for developing Ruboto with Android SDK 13 and older
 * Issue #184 Drop support for JRuby 1.5.6 and JRuby 1.6.2
-* Issue #185 Drop support for JRuby 1.5.6 and JRuby 1.6.2
 
 Documentation:
 
