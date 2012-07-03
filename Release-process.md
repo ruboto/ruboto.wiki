@@ -20,7 +20,7 @@ All the automated tests should be green.  Tests are run with `./run_tests.sh` or
 Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the following line (insert your GitHub user name the milestone number):
 
 ```Ruby
-curl -u "donV" https://api.github.com/repos/ruboto/ruboto/issues?milestone=13\&state=closed\&per_page=1000 | ruby -rubygems -ryaml -e "YAML.load(ARGF).sort_by{|i| i['number']}.map{|i| %Q{Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.join(' ')} #{i['title']}}}.each{|i| puts i}"
+curl -u "donV" https://api.github.com/repos/ruboto/ruboto/issues?milestone=13\\&state=closed\\&per_page=1000 | ruby -rubygems -ryaml -e "YAML.load(ARGF).sort_by{|i| i['number']}.map{|i| %Q{Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.join(' ')} #{i['title']}}}.each{|i| puts i}"
 ```
 
 ### Release Candidate
