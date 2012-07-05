@@ -307,7 +307,7 @@ class BootReceiver
 
   def on_receive(context, intent)
     Log.v "WifiDetector", "Boot detected!"
-    startService(android.content.Intent.new(context, $package.WifiDetectorService.java_class))
+    context.startService(android.content.Intent.new(context, $package.WifiDetectorService.java_class))
   end
 end
 ```
