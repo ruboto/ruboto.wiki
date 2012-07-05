@@ -39,7 +39,7 @@ https.verify_mode = OpenSSL::SSL::VERIFY_NONE
 res = https.start do |http|
   http.request(req)
 end
-YAML.load(res.body).sort_by{|i| i['number']}.map{|i| %Q{* Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.join(' ')} #{i['title']}}}.each{|i| puts i}
+YAML.load(res.body).sort_by{|i| i['number']}.map{|i| %Q{* Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.sort.join(' ')} #{i['title']}}}.each{|i| puts i}
 ```
 
 ### Release Candidate
