@@ -265,7 +265,7 @@ class WifiDetectorService
 
   def on_destroy
     Log.i("WifiDetector", "Service destroyed")
-    $service.unregisterReceiver(@receiver)
+    unregisterReceiver(@receiver)
     @receiver = nil
   end
 
@@ -275,7 +275,7 @@ end
 Start the service by adding the following line to the end of the ```on_create``` method in ```src/wifi_detector_activity.rb```
 
 ```ruby
-  startService(android.content.Intent.new($activity.application_context, $package.WifiDetectorService.java_class))
+  startService(android.content.Intent.new(application_context, $package.WifiDetectorService.java_class))
 ```
 
 Rebuild, install, and restart the application
@@ -285,6 +285,42 @@ rake update_scripts:restart
 ```
 
 You should now see a toast whenever the WIFI connection state changes, regardless of if your application is showing.
+
+
+# Start the service when the device is turned on
+
+Generate another broadcast receiver
+
+```
+ruboto gen class BroadcastReceiver --name BootReceiver
+```
+
+Change the generated file ```src/boot_receiver.rb``` to
+
+```ruby
+import android.util.Log
+
+require 'ruboto/broadcast_receiver'
+
+class BootReceiver
+  include Ruboto::BroadcastReceiver
+
+  def on_receive(context, intent)
+    Log.v "WifiDetector", "Boot detected!"
+    startService(android.content.Intent.new(context, $package.WifiDetectorService.java_class))
+  end
+end
+```
+
+Now edit ``ÀndroidManifest.xml```, and add an intent filter to the newly generated BootReceiver entry
+
+```xml
+<intent-filter>
+    <action android:name="android.intent.action.BOOT_COMPLETED" />
+    <category android:name="android.intent.category.HOME" />
+</intent-filter>
+```
+
 
 # TODO
 
