@@ -151,8 +151,6 @@ ruboto gen class BroadcastReceiver --name WifiReceiver
 Change the generated file ```src/wifi_receiver.rb``` to
 
 ```ruby
-HELLO_ID = 1;
-
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Intent
@@ -164,19 +162,19 @@ import android.util.Log
 
 require 'ruboto/broadcast_receiver'
 
-RubotoBroadcastReceiver.new_with_callbacks do
+class WifiReceiver
+  include Ruboto::BroadcastReceiver
+  HELLO_ID = 1;
+
   def on_receive(context, intent)
     Log.v "WifiDetector", "Woohoo!  Network event!"
-    Log.v "WifiDetector", intent.to_s
-    Log.v "WifiDetector", intent.extras.to_s
     if intent.action == WifiManager::NETWORK_STATE_CHANGED_ACTION
       wifi_service = context.getSystemService(Context::WIFI_SERVICE)
-      ssid         = wifi_service.connection_info.getSSID
-      if ssid
+      if ssid = wifi_service.connection_info.getSSID
         if ssid != @ssid
           Toast.makeText(context, "Connected to #{ssid}", 5000).show
           @notification_manager = context.getSystemService(Context::NOTIFICATION_SERVICE)
-          icon                  = $package.R::drawable::icon
+          icon                  = $package.R::drawable::ic_launcher
           tickerText            = "In the right place!"
           notify_when           = java.lang.System.currentTimeMillis
           notification          = Notification.new(icon, tickerText, notify_when)
@@ -198,6 +196,8 @@ RubotoBroadcastReceiver.new_with_callbacks do
       remove_notification(context) if info == WifiManager::WIFI_STATE_DISABLED
     end
   end
+
+  private
 
   def remove_notification(context)
     return unless @notification_manager
