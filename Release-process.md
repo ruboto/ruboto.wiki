@@ -20,11 +20,10 @@ All the automated tests should be green.  Tests are run with `./run_tests.sh` or
 Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the following line (insert your GitHub user name the milestone number):
 
 ```Ruby
-print 'login   : '
-user = gets.chomp
-print 'password: '
-pass = gets.chomp
 require 'rubygems'
+require 'highline/import'
+user = ask('login   :') {|q| q.echo = true}
+pass = ask('password:') {|q| q.echo = '*'}
 require 'uri'
 require 'net/http'
 require 'net/https'
