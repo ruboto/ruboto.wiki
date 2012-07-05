@@ -312,7 +312,7 @@ class BootReceiver
 end
 ```
 
-Now edit ```ÀndroidManifest.xml```, and add an intent filter to the newly generated BootReceiver entry
+Now edit ```AndroidManifest.xml```, and add an intent filter to the newly generated BootReceiver entry
 
 ```xml
         <receiver android:name="BootReceiver">
@@ -321,6 +321,12 @@ Now edit ```ÀndroidManifest.xml```, and add an intent filter to the newly gener
                 <category android:name="android.intent.category.HOME" />
             </intent-filter>
         </receiver>
+```
+
+Finally add the permission to receive the broadcast after boot in the ```AndroidManifest.xml``` file:
+
+```xml
+    <uses-permission android:name='android.permission.RECEIVE_BOOT_COMPLETED'/>
 ```
 
 
