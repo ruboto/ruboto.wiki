@@ -7,3 +7,5 @@
 * [[Publishing to the Market]] - *NEW!*
 * [[Tutorial: Using ViewInflater]] for XML GUIs - *NEW!*
 * [[Example: Using non standard measurements]] - *NEW!*
+
+We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
