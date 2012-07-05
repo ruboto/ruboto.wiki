@@ -20,7 +20,26 @@ All the automated tests should be green.  Tests are run with `./run_tests.sh` or
 Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the following line (insert your GitHub user name the milestone number):
 
 ```Ruby
-curl -u "donV" https://api.github.com/repos/ruboto/ruboto/issues?milestone=13\\&state=closed\\&per_page=1000 | ruby -rubygems -ryaml -e "YAML.load(ARGF).sort_by{|i| i['number']}.map{|i| %Q{* Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.join(' ')} #{i['title']}}}.each{|i| puts i}"
+print 'login   : '
+user = gets.chomp
+print 'password: '
+pass = gets.chomp
+require 'rubygems'
+require 'uri'
+require 'net/http'
+require 'net/https'
+require 'openssl'
+require 'yaml'
+uri = URI('https://api.github.com/repos/ruboto/ruboto/issues?milestone=13&state=closed&per_page=1000')
+req = Net::HTTP::Get.new(uri.request_uri)
+req.basic_auth user, pass
+https = Net::HTTP.new(uri.host, uri.port)
+https.use_ssl = true
+https.verify_mode = OpenSSL::SSL::VERIFY_NONE
+res = https.start do |http|
+  http.request(req)
+end
+YAML.load(res.body).sort_by{|i| i['number']}.map{|i| %Q{* Issue ##{i['number']} #{i['labels'].map{|l| %Q{[#{l['name']}]}}.join(' ')} #{i['title']}}}.each{|i| puts i}
 ```
 
 ### Release Candidate
