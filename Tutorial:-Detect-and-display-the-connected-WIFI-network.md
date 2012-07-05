@@ -11,9 +11,9 @@ We want to detect and display the currently connected WIFI network.  On the way 
 
 This tutorial has been tested with the following setups
 
- Platform  |    JDK   |  ant  |   Ruby   | ruboto | jruby-jars | Device        | API level | Tester |
------------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
-OS X 10.7.2| 1.6.0_29 | 1.8.2 |MRI 1.8.7 |0.5.3.rc.1|          | HTC Desire HD | android-10|[donv](https://github.com/donv)|
+ Platform  |    JDK   |  ant  |   Ruby   |  ruboto  | jruby-jars | Device        | API level | Tester |
+-----------|----------|-------|----------|----------|------------|:-------------:|-----------|--------|
+OS X 10.7.4| 1.6.0_33 | 1.8.4 |MRI 1.8.7 |0.7.0.rc.1|            | ASUS TF101    | android-15|[donv](https://github.com/donv)|
 
 # Setup
 
@@ -333,4 +333,3 @@ Finally add the permission to receive the broadcast after boot in the ```Android
 # TODO
 
 * Ensure only one instance of the main activity is active at any time
-* Follow [http://www.androidcompetencycenter.com/2009/06/start-service-at-boot/](http://www.androidcompetencycenter.com/2009/06/start-service-at-boot/) to make the service start after boot.
