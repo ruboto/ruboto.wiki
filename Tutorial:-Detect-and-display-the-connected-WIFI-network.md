@@ -211,16 +211,16 @@ class WifiReceiver
 end
 ```
 
-Insert the following code into ```src/wifi_detector_activity.rb``` inside the ```handle_create``` block, just before the last ```end```.
+Insert the following code into ```src/wifi_detector_activity.rb``` inside the ```WifiDetectorActivity``` class, just before the ```private``` line.
 
 ```ruby
-  handle_resume do
+  def on_resume
     @receiver = $package.WifiReceiver.new
     filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
     registerReceiver(@receiver, filter)
   end
 
-  handle_pause do
+  def on_pause
     unregisterReceiver(@receiver)
     @receiver = nil
   end
