@@ -74,11 +74,11 @@ to
 
 Download these images and place in res/drawable-hdpi , res/drawable-mdpi , and res/drawable-ldpi .
   
-![Ruboto Logo 72x72](https://github.com/ruboto/ruboto/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/icon.png
+![Ruboto Logo 72x72](https://github.com/ruboto/ruboto/raw/master/icons/drawable-hdpi/icon.png) => res/drawable-hdpi/ic_launcher.png
   
-![Ruboto Logo 48x48](https://github.com/ruboto/ruboto/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/icon.png
+![Ruboto Logo 48x48](https://github.com/ruboto/ruboto/raw/master/icons/drawable-mdpi/icon.png) => res/drawable-mdpi/ic_launcher.png
   
-![Ruboto Logo 36x36](https://github.com/ruboto/ruboto/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/icon.png
+![Ruboto Logo 36x36](https://github.com/ruboto/ruboto/raw/master/icons/drawable-ldpi/icon.png) => res/drawable-ldpi/ic_launcher.png
  
 ### Update and admire the changes
 
