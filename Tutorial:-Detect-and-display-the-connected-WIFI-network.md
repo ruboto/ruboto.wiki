@@ -312,13 +312,15 @@ class BootReceiver
 end
 ```
 
-Now edit ``ÀndroidManifest.xml```, and add an intent filter to the newly generated BootReceiver entry
+Now edit ```ÀndroidManifest.xml```, and add an intent filter to the newly generated BootReceiver entry
 
 ```xml
-<intent-filter>
-    <action android:name="android.intent.action.BOOT_COMPLETED" />
-    <category android:name="android.intent.category.HOME" />
-</intent-filter>
+        <receiver android:name="BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <category android:name="android.intent.category.HOME" />
+            </intent-filter>
+        </receiver>
 ```
 
 
