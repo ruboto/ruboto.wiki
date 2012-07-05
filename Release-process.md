@@ -22,8 +22,8 @@ Create a wiki page for the release doc of the release and link to it from [[Rele
 ```Ruby
 require 'rubygems'
 require 'highline/import'
-user = ask('login   :' ) {|q| q.echo = true}
-pass = ask('password:' ) {|q| q.echo = '*'}
+user = ask('login   : ') {|q| q.echo = true}
+pass = ask('password: ') {|q| q.echo = '*'}
 require 'uri'
 require 'net/http'
 require 'net/https'
