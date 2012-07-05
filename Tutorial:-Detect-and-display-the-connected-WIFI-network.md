@@ -101,34 +101,32 @@ Add the following permissions to ```AndroidManifest.xml``` just below the ```use
 Edit the file ```src/wifi_detector_activity.rb``` to
 
 ```ruby
-require 'ruboto.rb'
-
-include Ruboto
+require 'ruboto/activity'
+require 'ruboto/widget'
+require 'ruboto/util/toast'
 
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
-def show_wifi_state
-  wifi_service = $activity.getSystemService(android.content.Context::WIFI_SERVICE)
-  ssid = wifi_service.connection_info.getSSID
-  if ssid
-    toast "Connected to #{ssid}"
-  else
-    toast "Not connected to any WIFI network"
-  end
-end
+class WifiDetectorActivity
+  include Ruboto::Activity
 
-$activity.handle_create do |bundle|
-  setTitle 'WIFI Detector'
+  def on_create(bundle)
+    set_title 'My WIFI Detector'
 
-  setup_content do
-    linear_layout :orientation => LinearLayout::VERTICAL do
-      button :text => "Show WIFI state", :width => :wrap_content
+    self.content_view = linear_layout :orientation => LinearLayout::VERTICAL do
+      button :text => "Show WIFI state", :width => :wrap_content, :on_click_listener => proc{show_wifi_state}
     end
   end
 
-  handle_click do |view|
-    if view.getText == 'Show WIFI state'
-      show_wifi_state
+  private
+
+  def show_wifi_state
+    wifi_service = getSystemService(android.content.Context::WIFI_SERVICE)
+    ssid = wifi_service.connection_info.getSSID
+    if ssid
+      toast "Connected to #{ssid}"
+    else
+      toast "Not connected to any WIFI network"
     end
   end
 
