@@ -252,7 +252,9 @@ require 'ruboto/service'
 
 import android.util.Log
 
-$context.start_ruboto_service do
+class WifiDetectorService
+  include Ruboto::Service
+
   def on_start_command(intent, flags, startId)
     Log.i("WifiDetector", "Service command started")
     @receiver = $package.WifiReceiver.new
