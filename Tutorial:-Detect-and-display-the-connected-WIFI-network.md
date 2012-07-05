@@ -47,9 +47,12 @@ Edit the application name in ```res/values/strings.xml```
 Change "Wifi Detector" to "My Wifi Detector".
 
 ```xml
-    <string name="app_name">
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <string name='app_name'>
         My Wifi Detector
     </string>
+</resources>
 ```
 
 ### Change the title of the generated screen
@@ -58,13 +61,13 @@ Edit the file ```src/wifi_detector_activity.rb```
 Change the line
 
 ```Ruby
-  setTitle 'This is the Title'
+    set_title 'Domo arigato, Mr Ruboto!'
 ```
 
 to
 
 ```Ruby
-  setTitle 'My WIFI Detector'
+    set_title 'My WIFI Detector'
 ```
 
 ### Update the app icons
