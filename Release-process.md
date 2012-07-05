@@ -24,12 +24,13 @@ require 'rubygems'
 require 'highline/import'
 user = ask('login   : ') {|q| q.echo = true}
 pass = ask('password: ') {|q| q.echo = '*'}
+milestone = ask('milestone: ', Integer) {|q| q.echo = true}
 require 'uri'
 require 'net/http'
 require 'net/https'
 require 'openssl'
 require 'yaml'
-uri = URI('https://api.github.com/repos/ruboto/ruboto/issues?milestone=13&state=closed&per_page=1000')
+uri = URI(%Q{https://api.github.com/repos/ruboto/ruboto/issues?milestone=#{milestone}&state=closed&per_page=1000})
 req = Net::HTTP::Get.new(uri.request_uri)
 req.basic_auth user, pass
 https = Net::HTTP.new(uri.host, uri.port)
