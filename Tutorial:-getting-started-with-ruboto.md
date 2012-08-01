@@ -1,1 +1,1 @@
-# h
+This page has moved to [[Getting-started-with-Ruboto]].
