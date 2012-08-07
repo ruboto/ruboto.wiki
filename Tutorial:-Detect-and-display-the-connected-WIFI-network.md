@@ -102,15 +102,12 @@ Add the following permissions to ```AndroidManifest.xml``` just below the ```use
 Edit the file ```src/wifi_detector_activity.rb``` to
 
 ```ruby
-require 'ruboto/activity'
 require 'ruboto/widget'
 require 'ruboto/util/toast'
 
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 class WifiDetectorActivity
-  include Ruboto::Activity
-
   def on_create(bundle)
     set_title 'My WIFI Detector'
 
@@ -161,10 +158,7 @@ import android.view.View
 import android.widget.Toast
 import android.util.Log
 
-require 'ruboto/broadcast_receiver'
-
 class WifiReceiver
-  include Ruboto::BroadcastReceiver
   HELLO_ID = 1;
 
   def on_receive(context, intent)
@@ -249,13 +243,9 @@ This will generate the files ```src/org/ruboto/examples/wifi_detector/WifiDetect
 Change the content of ```src/wifi_detector_service.rb``` to this
 
 ```ruby
-require 'ruboto/service'
-
 import android.util.Log
 
 class WifiDetectorService
-  include Ruboto::Service
-
   def on_start_command(intent, flags, startId)
     Log.i("WifiDetector", "Service command started")
     @receiver = $package.WifiReceiver.new
