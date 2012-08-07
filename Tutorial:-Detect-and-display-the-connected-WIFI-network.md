@@ -13,6 +13,7 @@ This tutorial has been tested with the following setups
 
  Platform  |    JDK   |  ant  |   Ruby   |  ruboto  | jruby-jars | Device        | API level | Tester |
 -----------|----------|-------|----------|----------|------------|:-------------:|-----------|--------|
+OS X 10.8.0| 1.6.0_33 | 1.8.2 |MRI 1.8.7 |0.7.1.rc.0|            | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 OS X 10.7.4| 1.6.0_33 | 1.8.4 |MRI 1.8.7 |0.7.0.rc.1|            | ASUS TF101    | android-15|[donv](https://github.com/donv)|
 
 # Setup
