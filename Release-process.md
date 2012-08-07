@@ -65,7 +65,7 @@ If you find a bug or have a suggestion, please file an issue in the issue tracke
 
 
 ### Tutorials
-All the tutorials should be tested with the release candidate before final release.  At the top of each tutorial, the tester should make a note of the version with which the tutorial has been tested.
+All the [tutorials](Tutorials-and-examples) should be tested with the release candidate before final release.  At the top of each tutorial, the tester should make a note of the version with which the tutorial has been tested.
 
 ## Building the gem
 The gem is built with
