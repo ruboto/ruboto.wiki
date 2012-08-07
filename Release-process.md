@@ -31,7 +31,7 @@ To enable testing of the release, we should create a release candidate.  This is
 
 Example: 0.3.0.rc.0
 
-Announce the release candidate at least on the mailing list:
+Announce the release candidate at least on the [Ruboto mailing list](http://groups.google.com/group/ruboto):
 
 ```
 Subject: Ruboto 0.7.0 release candidate
@@ -78,7 +78,7 @@ The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto ) with
 ## Post release announcement
 Release announcement should be posted on
 
-* [ruboto mailing list](http://groups.google.com/group/ruboto)
+* [Ruboto mailing list](http://groups.google.com/group/ruboto)
 * [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] Ruboto M.m.p released!)
 * Ruby lang mailing list?
 * http://www.reddit.com/r/ruby/ (make sure you submit a **public** link like the wiki release doc)
