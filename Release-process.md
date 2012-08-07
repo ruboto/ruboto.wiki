@@ -34,7 +34,7 @@ Example: 0.3.0.rc.0
 Announce the release candidate at least on the [Ruboto mailing list](http://groups.google.com/group/ruboto):
 
 ```
-Subject: Ruboto 0.7.0 release candidate
+Subject: [ANN] Ruboto 0.7.0 release candidate
 ```
 
 ```
