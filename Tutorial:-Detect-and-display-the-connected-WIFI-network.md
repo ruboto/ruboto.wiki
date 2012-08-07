@@ -289,13 +289,9 @@ ruboto gen class BroadcastReceiver --name BootReceiver
 Change the generated file ```src/boot_receiver.rb``` to
 
 ```ruby
-require 'ruboto/broadcast_receiver'
-
 import android.util.Log
 
 class BootReceiver
-  include Ruboto::BroadcastReceiver
-
   def on_receive(context, intent)
     Log.v "WifiDetector", "Boot detected!"
     $package_name = context.package_name
