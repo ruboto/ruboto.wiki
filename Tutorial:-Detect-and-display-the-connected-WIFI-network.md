@@ -322,6 +322,14 @@ Finally add the permission to receive the broadcast after boot in the ```Android
     <uses-permission android:name='android.permission.RECEIVE_BOOT_COMPLETED'/>
 ```
 
+Rebuild, install, and restart the application
+
+```
+rake update_scripts:restart
+```
+
+The WIFI detector will now be started automatically whenever you start your device.
+
 
 # TODO
 
