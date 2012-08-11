@@ -34,6 +34,7 @@ gem 'activerecord', '~>3.1.1'
 gem 'activerecord-jdbc-adapter'
 gem 'activerecord-jdbcsqlite3-adapter'
 gem 'sqldroid'
+gem 'json_pure'
 ```
 
 Build, install, and start the application:
