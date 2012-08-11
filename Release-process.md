@@ -61,6 +61,9 @@ If you are just starting with Ruboto, but still want to contribute, please selec
 If you find a bug or have a suggestion, please file an issue in the issue tracker: 
 
     https://github.com/ruboto/ruboto/issues
+
+--
+The Ruboto Team
 ```
 
 
