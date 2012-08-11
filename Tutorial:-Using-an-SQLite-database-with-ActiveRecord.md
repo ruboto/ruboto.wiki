@@ -235,17 +235,17 @@ class SqliteArActivity
       with_large_stack{@people = Person.order(:name).all}
       @list_view = list_view :list => @people.map{|s| s.name}
     end
-  
-    with_large_stack do
-      Person.delete_all
-      Person.create :name => 'Charles Oliver Nutter'
-      Person.create :name => 'Jan Berkel'
-      Person.create :name => 'Scott Moyer'
-      Person.create :name => 'Daniel Jackoway'
-      Person.create :name => 'Uwe Kubosch'
-      Person.create :name => 'Roberto Gonzalez'
-    end
   end
+end
+  
+with_large_stack do
+  Person.delete_all
+  Person.create :name => 'Charles Oliver Nutter'
+  Person.create :name => 'Jan Berkel'
+  Person.create :name => 'Scott Moyer'
+  Person.create :name => 'Daniel Jackoway'
+  Person.create :name => 'Uwe Kubosch'
+  Person.create :name => 'Roberto Gonzalez'
 end
 ```
 
