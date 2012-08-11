@@ -129,4 +129,6 @@ If you have any problems or questions, come see us at http://ruboto.org/
 
 Enjoy!
 
+--
+The Ruboto Team
 ```
