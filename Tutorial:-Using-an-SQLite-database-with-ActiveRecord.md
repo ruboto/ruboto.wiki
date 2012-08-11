@@ -232,9 +232,8 @@ class SqliteArActivity
     setTitle 'People'
 
     set_content_view = linear_layout :orientation => :vertical do
-        with_large_stack{@people = Person.order(:name).all}
-        @list_view = list_view :list => @people.map{|s| s.name}
-      end
+      with_large_stack{@people = Person.order(:name).all}
+      @list_view = list_view :list => @people.map{|s| s.name}
     end
   
     with_large_stack do
