@@ -5,6 +5,11 @@ This page will explore the basics of using activities and intents in the context
 * You should have completed the [[Getting started with Ruboto]] tutorial.
 * _To follow the camera example:_ A connected Android device with display and camera.
 
+## *New Activity Usage
+
+* Important Note!  The sections below this document the old style of writing an Activity.
+* We have awesome new ways to use activities and intents and the best way to read about them is in Ruboto's test for them here: [ruboto/test/activity/navigation_activity.rb](https://github.com/ruboto/ruboto/blob/master/test/activity/navigation_activity.rb).
+
 ## RubotoActivity Basics
 
 * RubotoActivity is a subclass of Activity with special hooks for setting up and calling code within the JRuby script container.
