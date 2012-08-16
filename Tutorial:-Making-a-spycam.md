@@ -21,7 +21,7 @@ OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire    |
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | ASUS TF101    | android-15|[donv](https://github.com/donv)|
 
-## Create the app and install it
+## Create the app, install, and run it
 
 Connect your device.
 
