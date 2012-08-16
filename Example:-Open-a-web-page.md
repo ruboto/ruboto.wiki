@@ -56,3 +56,5 @@ rake install start
 ```
 
 After the app has started, it should display the Ruboto home page.
+
+![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
