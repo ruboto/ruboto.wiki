@@ -37,6 +37,9 @@ import "android.content.Intent"
 import "android.net.Uri"
 
 class RubotoHomePageActivity
+  def on_create(bundle)
+  end
+
   def on_resume
      intent = Intent.new(Intent::ACTION_VIEW)
 
