@@ -49,8 +49,7 @@ class RubotoPhoneHomeActivity
   end
 
   def on_resume
-     intent = Intent.new(Intent::ACTION_CALL)
-
+    intent = Intent.new(Intent::ACTION_CALL)
     intent.setData(Uri.parse("tel:5551234"))
     startActivity(intent)
   end
