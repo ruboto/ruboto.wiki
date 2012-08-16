@@ -63,6 +63,6 @@ end
 rake install start
 ```
 
-After the app has started, it should display the phone app and make a call to the given number.
+After the app has started, it should display the phone app and make a call to the given number.  The call should abort after a couple of seconds if the given number is invalid.
 
 ![Ruboto Home Page](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_ruboto_phone_home.png)
