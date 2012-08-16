@@ -6,6 +6,7 @@ Concepts covered:
 * Synchronization of common background job
 * Starting a webserver on the device
 * Accessing the device camera
+* Force the screen to stay on
 * Adjusting the system volume
 
 ## Prerequisites
@@ -136,6 +137,7 @@ require 'spycam_server'
 
 import android.util.Log
 import android.view.Surface
+import android.view.WindowManager
 
 ruboto_import_widgets :Button, :LinearLayout, :ScrollView, :TextView
 ruboto_import_widget :SurfaceView, "android.view"
@@ -147,6 +149,7 @@ class SpycamActivity
     }[window_manager.default_display.rotation]
     self.title = "Spycam #{rotation}"
     # self.setRequestedOrientation(android.content.pm.ActivityInfo::SCREEN_ORIENTATION_PORTRAIT)
+    window.add_flags(WindowManager::LayoutParams::FLAG_KEEP_SCREEN_ON)
 
     setContentView(linear_layout(:orientation => :vertical) do
       linear_layout do
