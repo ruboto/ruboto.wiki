@@ -140,34 +140,7 @@ import android.view.Surface
 ruboto_import_widgets :Button, :LinearLayout, :ScrollView, :TextView
 ruboto_import_widget :SurfaceView, "android.view"
 
-class RubotoSurfaceHolderCallback
-  def initialize(roation)
-    @rotation = roation
-  end
-
-  def surfaceCreated(holder)
-    $camera = android.hardware.Camera.open
-    parameters = $camera.parameters
-    parameters.picture_format = android.graphics.PixelFormat::JPEG
-    parameters.rotation = (360 + (90 - @rotation)) % 360
-    parameters.set_picture_size(640, 480)
-    $camera.parameters = parameters
-    $camera.preview_display = holder
-    $camera.display_orientation = (360 + (90 - @rotation)) % 360
-    $camera.start_preview
-  end
-
-  def surfaceChanged(holder, format, width, height)
-  end
-
-  def surfaceDestroyed(holder)
-    $camera.stop_preview
-    $camera.release 
-    $camera = nil
-  end
-end
-
-$activity.start_ruboto_activity("$spycam") do
+class SpycamActivity
   def on_create(bundle)
     rotation = {
         Surface::ROTATION_0 => 0,Surface::ROTATION_90 => 90,Surface::ROTATION_180 => 180,Surface::ROTATION_270 => 270
@@ -208,6 +181,33 @@ $activity.start_ruboto_activity("$spycam") do
     SpycamServer.stop
   end
 
+end
+
+class RubotoSurfaceHolderCallback
+  def initialize(roation)
+    @rotation = roation
+  end
+
+  def surfaceCreated(holder)
+    $camera = android.hardware.Camera.open
+    parameters = $camera.parameters
+    parameters.picture_format = android.graphics.PixelFormat::JPEG
+    parameters.rotation = (360 + (90 - @rotation)) % 360
+    parameters.set_picture_size(640, 480)
+    $camera.parameters = parameters
+    $camera.preview_display = holder
+    $camera.display_orientation = (360 + (90 - @rotation)) % 360
+    $camera.start_preview
+  end
+
+  def surfaceChanged(holder, format, width, height)
+  end
+
+  def surfaceDestroyed(holder)
+    $camera.stop_preview
+    $camera.release 
+    $camera = nil
+  end
 end
 ```
 
