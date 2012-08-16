@@ -14,8 +14,9 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  This tu
 
 This tutorial has been tested with the following setups
 
- Platform  |    JDK   |  ant  |   Ruby   | ruboto | RubotoCore | Device        | API level | Tester |
------------|----------|-------|----------|--------|------------|:-------------:|-----------|--------|
+ Platform  |    JDK   |  ant  |   Ruby   |  ruboto  |RubotoCore| Device        | API level | Tester |
+-----------|----------|-------|----------|----------|----------|:-------------:|-----------|--------|
+OS X 10.8.0| 1.6.0_33 | 1.8.2 |MRI 1.8.7 |   0.8.0  |  0.4.7   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire    | android-8 |[donv](https://github.com/donv)|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | ASUS TF101    | android-15|[donv](https://github.com/donv)|
