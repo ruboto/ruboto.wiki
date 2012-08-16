@@ -36,7 +36,7 @@ Edit the file ```src/ruboto_home_page_activity.rb``` to this:
 import "android.content.Intent"
 import "android.net.Uri"
 
-class PhoneHomeActivity
+class RubotoHomePageActivity
   def on_resume
      intent = Intent.new(Intent::ACTION_VIEW)
 
