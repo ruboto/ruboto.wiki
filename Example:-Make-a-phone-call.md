@@ -28,6 +28,14 @@ You should eventually get "What hath Matz wrought?" and a button.  Clicking the 
 
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
+# Request phone call permission
+
+Add the following permissions to ```AndroidManifest.xml``` just below the ```uses-sdk``` tag.
+
+```xml
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+```
+
 # Make the call
 
 Edit the file ```src/ruboto_phone_home_activity.rb``` to this:
