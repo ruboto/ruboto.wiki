@@ -43,7 +43,7 @@ class RubotoHomePageActivity
     intent.setData(Uri.parse("http://ruboto.org/"))
     startActivity(intent)
   end
-end 
+end
 ```
 
 ### Update and start the app
