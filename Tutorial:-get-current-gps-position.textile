@@ -8,9 +8,10 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  To get 
 
 This tutorial has been tested with the following setups
 
-|_.Platform|_.  JDK   |_.JRuby |_.ruboto|_.Device  |_.API level|
-| OS X        | 1.6.0_24 |  1.6.0 |  0.1.0 | emulator  |>.    7    |
-| Ubuntu 10.4 | 1.6.0_24 |  1.6.3 |  0.2.0 | Nexus One |>.    10   |
+|_. Platform  |_.  JDK   |_.JRuby  |_.ruboto|_.Device     |_.API level|
+| OS X        | 1.6.0_33 |1.7.0.dev|  0.8.0 | Emulator    |>.    16   |
+| Ubuntu 10.4 | 1.6.0_24 |  1.6.3  |  0.2.0 | Nexus One   |>.    10   |
+| OS X        | 1.6.0_24 |  1.6.0  |  0.1.0 | emulator    |>.    7    |
 
 h2. Create the app and install it
 
@@ -19,7 +20,7 @@ Connect your device or start the emulator.
 ```
 ruboto gen app --package org.ruboto.example.gps
 cd gps
-jruby -S rake install:restart
+jruby -S rake install start
 ```
 
 You should see the standard "What hath Matz wrought?" screen.
@@ -41,27 +42,7 @@ ruboto_import_widgets :TextView, :LinearLayout, :Button
 java_import 'android.content.Context'
 java_import 'android.location.LocationManager'
 
-class MyLocationListener
-  # Required on the Java side when registered
-  def hashCode
-    hash
-  end
-  
-  def onLocationChanged(location)
-    $gps_tutorial.update_location(location)
-  end
-
-  def onProviderDisabled(provider)
-  end
-
-  def onProviderEnabled(provider)
-  end
-
-  def onStatusChanged(provider, status, extras)
-  end
-end
-
-$activity.start_ruboto_activity("$gps_tutorial") do
+class GpsActivity
   def on_create(bundle)
     setTitle 'Ruboto GPS Example'
 
@@ -114,6 +95,26 @@ $activity.start_ruboto_activity("$gps_tutorial") do
     end
     gps_loc = @lm.getLastKnownLocation(LocationManager::GPS_PROVIDER)
     update_location(gps_loc)
+  end
+end
+
+class MyLocationListener
+  # Required on the Java side when registered
+  def hashCode
+    hash
+  end
+  
+  def onLocationChanged(location)
+    $gps_tutorial.update_location(location)
+  end
+
+  def onProviderDisabled(provider)
+  end
+
+  def onProviderEnabled(provider)
+  end
+
+  def onStatusChanged(provider, status, extras)
   end
 end
 ```
