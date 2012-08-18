@@ -42,6 +42,8 @@ ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 java_import 'android.content.Context'
 java_import 'android.location.LocationManager'
+java_import 'android.content.Intent'
+java_import 'android.net.Uri'
 
 class GpsActivity
   def on_create(bundle)
@@ -53,7 +55,7 @@ class GpsActivity
 
     self.content_view = linear_layout(:orientation => :vertical) do
       linear_layout do
-        text_view :text => 'Time: '
+        text_view :text => 'Time: ', :id => 42
         @time_view = text_view :text => ''
       end
       linear_layout do
@@ -84,8 +86,11 @@ class GpsActivity
     @time_view.text = Time.at(location.time / 1000).strftime('%Y-%m-%d %H:%M:%S')
     @lat_view.text = location.latitude.to_s
     @lng_view.text = location.longitude.to_s
-    toast "Location: #{location.time} #{location.latitude} #{location.longitude}"
-    AddressFinder.find_address(self, location)
+    if @last_request.nil? || (Time.now - @last_request) > 60
+      toast "Location: #{location.time} #{location.latitude} #{location.longitude}"
+      @last_request = Time.now
+      AddressFinder.find_address(self, location)
+    end
   end
 
   def update_address(address)
@@ -142,7 +147,7 @@ class MyLocationListener
 end
 ```
 
-Add permition to get the location to the *AndroidManifest.xml* file, just below the *uses-sdk* tag:
+Add permission to get the location to the *AndroidManifest.xml* file, just below the *uses-sdk* tag:
 
 ```
 	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -156,17 +161,7 @@ rake install start
 
 You should now receive a toast with the location when you click the button and when your location changes by .5 meters.
 
-h2. Poll location at regular interval
-
-To do
-
 h2. Get the address for the current coordinates
-
-Using Googles Geocoding API:
-
-http://maps.googleapis.com/maps/api/geocode/json?latlng=[lat],[lng]&sensor=true
-
-Replace [lat], [lng] with the actual coordinates.
 
 ```Ruby
 
