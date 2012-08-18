@@ -148,3 +148,38 @@ Using Googles Geocoding API:
 http://maps.googleapis.com/maps/api/geocode/json?latlng=[lat],[lng]&sensor=true
 
 Replace [lat], [lng] with the actual coordinates.
+
+```Ruby
+
+require 'yaml'
+
+java_import 'android.net.http.AndroidHttpClient'
+java_import 'org.apache.http.client.methods.HttpGet'
+java_import 'org.apache.http.util.EntityUtils'
+
+class AddressFinder
+  def self.find_address(activity, location)
+    Thread.start do
+      begin
+        puts '#' * 80
+        puts "Connecting to Google"
+        puts '#' * 80
+        client = AndroidHttpClient.newInstance('eurucamp2012')
+        method = HttpGet.new("http://maps.googleapis.com/maps/api/geocode/json?latlng=#{location.latitude},#{location.longitude}&sensor=true")
+        if response = EntityUtils.toString(client.execute(method).entity)
+          address = YAML.load(response)['results'][0]['formatted_address']
+          activity.update_address(address)
+        else
+          activity.update_address_failed('Request failed!')
+        end
+      rescue Exception
+        puts 'Exception during request'
+        puts "Exception during request: #{$!.class} #{$!.message}\n#{$!.backtrace.join("\n")}"
+        activity.update_address_failed('Exception during request', $!)
+      ensure
+        client.close if client
+      end
+    end
+  end
+end
+```
