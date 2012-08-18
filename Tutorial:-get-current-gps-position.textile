@@ -109,7 +109,7 @@ class MyLocationListener
   end
   
   def onLocationChanged(location)
-    $gps_tutorial.update_location(location)
+    @activity.update_location(location)
   end
 
   def onProviderDisabled(provider)
