@@ -143,7 +143,7 @@ Redeploy the application with new scripts
 rake install start
 ```
 
-You should now receive a toast with the location when you click the button and when your location changes by 5 meters.
+You should now receive a toast with the location when your location changes by 5 meters.
 
 h2. Get the address for the current coordinates
 
