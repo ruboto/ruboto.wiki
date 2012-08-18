@@ -68,15 +68,13 @@ android -s create avd -f -n Android_2.1 -t android-7 --sdcard 64M
 emulator -avd Android_2.1
 ```
 
-## Install ruboto and jruby-jars
+## Install ruboto
 
     gem install ruboto
-    gem install jruby-jars
 
 Or if you want to install it with JRuby
 
     jruby -S gem install ruboto
-    jruby -S gem install jruby-jars
 
 ## First app
 
