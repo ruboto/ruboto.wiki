@@ -128,7 +128,7 @@ Add permition to get the location to the *AndroidManifest.xml* file, just below 
 Redeploy the application with new scripts
 
 ```
-rake install:restart:clean
+rake install start
 ```
 
 You should now receive a toast with the location when you click the button and when your location changes by .5 meters.
