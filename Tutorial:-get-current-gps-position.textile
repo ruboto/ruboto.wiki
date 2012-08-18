@@ -30,14 +30,14 @@ You should see the standard "What hath Matz wrought?" screen.
 
 h2. Code
 
-Edit *assets/scripts/gps_activity.rb* to this:
+Edit *src/gps_activity.rb* to this:
 
 ```ruby
 require 'ruboto/activity'
 require 'ruboto/widget'
 require 'ruboto/util/toast'
 
-ruboto_import_widgets :TextView, :LinearLayout, :Button
+ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 java_import 'android.content.Context'
 java_import 'android.location.LocationManager'
