@@ -8,10 +8,10 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  To get 
 
 This tutorial has been tested with the following setups
 
-|_. Platform  |_.  JDK   |_.JRuby  |_.ruboto|_.Device     |_.API level|
-| OS X        | 1.6.0_33 |1.7.0.dev|  0.8.0 | Emulator    |>.    16   |
-| Ubuntu 10.4 | 1.6.0_24 |  1.6.3  |  0.2.0 | Nexus One   |>.    10   |
-| OS X        | 1.6.0_24 |  1.6.0  |  0.1.0 | emulator    |>.    7    |
+|_. Platform  |_.  JDK   |_.JRuby         |_.ruboto|_.Device     |_.API level|
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire HD|>.    10   |
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire S |>.    10   |
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 | Emulator    |>.    16   |
 
 h2. Create the app and install it
 
