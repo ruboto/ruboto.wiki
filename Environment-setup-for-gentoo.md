@@ -1,5 +1,3 @@
-## Clean Environment Setup (Gentoo)
-
 * emerge oracle-jdk-bin android-sdk-update-manager
 * Install rvm 
 * rvm install jruby
