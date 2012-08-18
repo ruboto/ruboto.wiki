@@ -1,5 +1,11 @@
 This is a basic environment set up from a clean build of Ubuntu (tested on 10.04 LTS and 11.04). 
 
+### Preliminary Sidenote for people having a RVM-ruby enviroment setup
+
+If you already have ruby with RVM or so installed, you can skip the parts where you install those. I successfully installed all this without sudo in a local directory. Just make sure that the PATH includes everything mentioned here. For existing Ruby-installs: you just need to give a RUBY_GEM_HOME with matches your installation of Ruby. 
+
+## Basic setup from a clean Ubuntu
+
 * First install Java and Ant:
 
 ```
@@ -21,7 +27,7 @@ sudo apt-get -y install ia32-libs
 * Determine the current Android SDK revision and install location, then install Android:
 
 ```
-ANDROID_REVISION=18
+ANDROID_REVISION=20.0.3
 ANDROID_LOCATION=/usr/local/lib
 
 cd $ANDROID_LOCATION 
@@ -44,4 +50,4 @@ echo -e "PATH=$""PATH:$""ANDROID_HOME/tools:$""ANDROID_HOME/platform-tools:$""RU
 source .bashrc
 ```
 
-* Note: You run the android binary for multiple reasons (generate projects, create emulators, download platforms). If you're downloading platforms, run android as root. 
+* Note: You run the android binary for multiple reasons (generate projects, create emulators, download platforms). If you're downloading platforms, run android as root if you installed it as root as it needs to write to the installation directory. 
