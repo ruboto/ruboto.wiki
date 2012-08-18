@@ -18,19 +18,23 @@ WinXP SP3    | 1.6.0_24 |  1.6.1  | 0.1.1     | 1.8.2 | emulator | android-7   |
 Ubuntu 10.10 | 1.6.0_24 |  1.6.0  | 0.1.0     | 1.8.0 | emulator | android-7   |
 Ubuntu 11.04 | 1.6.0_22 |  1.6.2  | 0.1.0     | 1.8.1 | emulator | android-7   |
 
+## Environment setup
+
 * [[Environment setup for Ubuntu]]
 * [[Environment setup for Gentoo]]
 * [[Environment setup for Windows]]
 
 ## Environment Check
 
-* If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].  See what version you have installed:
+* If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].
+See what version you have installed:
 
 ```
 javac -version
 ```
 
-* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed, version >=1.8.1 is required. See what version you have installed:
+* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed, version >=1.8.1 is required.
+See what version you have installed:
 
 ```
 ant -version
