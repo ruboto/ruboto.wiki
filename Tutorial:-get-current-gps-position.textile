@@ -140,3 +140,11 @@ You should now receive a toast with the location when you click the button and w
 h2. Poll location at regular interval
 
 To do
+
+h2. Get the address for the current coordinates
+
+Using Googles Geocoding API:
+
+http://maps.googleapis.com/maps/api/geocode/json?latlng=[lat],[lng]&sensor=true
+
+Replace [lat], [lng] with the actual coordinates.
