@@ -47,7 +47,7 @@ class GpsActivity
     setTitle 'Ruboto GPS Example'
 
     @lm = getSystemService(Context::LOCATION_SERVICE)
-    @ll = MyLocationListener.new
+    @ll = MyLocationListener.new(self)
     @lm.requestLocationUpdates(LocationManager::GPS_PROVIDER, 1000, 0.5, @ll)
 
     self.content_view = linear_layout(:orientation => :vertical) do
@@ -99,6 +99,10 @@ class GpsActivity
 end
 
 class MyLocationListener
+  def initialize(activity)
+    @activity = activity
+  end
+
   # Required on the Java side when registered
   def hashCode
     hash
