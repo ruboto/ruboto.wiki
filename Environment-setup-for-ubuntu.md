@@ -1,5 +1,3 @@
-## Clean Environment Setup (Ubuntu)
-
 This is a basic environment set up from a clean build of Ubuntu (tested on 10.04 LTS and 11.04). 
 
 * First install Java and Ant:
