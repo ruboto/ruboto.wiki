@@ -20,7 +20,7 @@ Connect your device or start the emulator.
 ```
 ruboto gen app --package org.ruboto.example.gps
 cd gps
-jruby -S rake install start
+rake install start
 ```
 
 You should see the standard "What hath Matz wrought?" screen.
@@ -128,7 +128,7 @@ Add permition to get the location to the *AndroidManifest.xml* file, just below 
 Redeploy the application with new scripts
 
 ```
-jruby -S rake install:restart:clean
+rake install:restart:clean
 ```
 
 You should now receive a toast with the location when you click the button and when your location changes by .5 meters.
