@@ -13,10 +13,6 @@ Win7         | 1.7.0    |  1.6.4  | 0.4.0     | 1.8.2 | emulator | android-13  |
 Ubuntu 10.04 | 1.6.0_20 |  1.6.4  | 0.4.0     | 1.8.2 | ZTE Blade| android-10  |[Demizide](https://github.com/demizide)|
   OS X       | 1.6.0_26 |  1.6.4  | 0.4.0.rc.4| 1.8.2 | emulator | android-10  |[donv](https://github.com/donv)|
   OS X       | 1.6.0_24 |  1.6.2  | 0.2.0     | 1.8.1 | emulator | android-7   |[donv](https://github.com/donv)|
-WinXP SP3    | 1.6.0_24 |  1.6.1  | 0.1.1     | 1.8.2 | emulator | android-7   |
-  OS X       | 1.6.0_24 |  1.6.0  | 0.1.0     |   ?   | emulator | android-7   |
-Ubuntu 10.10 | 1.6.0_24 |  1.6.0  | 0.1.0     | 1.8.0 | emulator | android-7   |
-Ubuntu 11.04 | 1.6.0_22 |  1.6.2  | 0.1.0     | 1.8.1 | emulator | android-7   |
 
 ## Environment setup
 
@@ -59,13 +55,13 @@ dx --version
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
 
 ```
-android -s create avd -f -n Android_2.1 -t android-7 --sdcard 64M
+android -s create avd -f -n Android_4.1 -t android-16 --sdcard 64M
 ```
 
 * Start your emulator unless you want to develop using your actual device. (The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
 ```
-emulator -avd Android_2.1
+emulator -avd Android_4.1
 ```
 
 ## Install ruboto
@@ -80,7 +76,7 @@ Or if you want to install it with JRuby
 
 ### Generate it
 
-    ruboto gen app --package org.ruboto.example.quick_start --target android-7
+    ruboto gen app --package org.ruboto.example.quick_start
 
 Your project is created in the *quick_start* directory below your current directory.
 
@@ -116,13 +112,12 @@ If you want the application completely reinstalled use:
 
     rake install:clean start
 
-*Note:* Before the release of ruboto-core 0.4.1, an emulator was unable to download the RubotoCore platform apk from the Android Market. See the discussion thread [Where is the RubotoCore.apk other than the market?](http://groups.google.com/group/ruboto/browse_thread/thread/35f7c3c357a94ff3) for information on installing the RubotoCore platform apk manually.
-
 ### Run the .apk
 
 You should click the ruboto icon to download the ruboto core apk to let the sample run.
 
 ### Updating scripts in development
+
 When you only have changes in the Ruby source, you do not need to build and install the complete application.  The requirement is one of:
 
 * run on an emulator
