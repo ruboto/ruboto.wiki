@@ -45,6 +45,7 @@ class RubotoHomePageActivity
 
     intent.setData(Uri.parse("http://ruboto.org/"))
     startActivity(intent)
+    finish
   end
 end
 ```
