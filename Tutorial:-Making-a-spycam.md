@@ -17,6 +17,7 @@ This tutorial has been tested with the following setups
 
  Platform  |    JDK   |  ant  |   Ruby   |  ruboto  |RubotoCore| Device        | API level | Tester |
 -----------|----------|-------|----------|----------|----------|:-------------:|-----------|--------|
+OS X 10.8.0| 1.6.0_33 | 1.8.2 |MRI 1.8.7 | 0.8.1.dev|  0.4.7   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 OS X 10.8.0| 1.6.0_33 | 1.8.2 |MRI 1.8.7 |   0.8.0  |  0.4.7   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire    | android-8 |[donv](https://github.com/donv)|
 OS X 10.7.3| 1.6.0_31 | 1.8.2 |MRI 1.8.7 |0.6.0.rc.3|  0.4.7   | HTC Desire HD | android-10|[donv](https://github.com/donv)|
@@ -49,22 +50,23 @@ class SpycamServer
   extend MonitorMixin
 
   PORT = 4567
-  DOC_ROOT = "#{$activity.files_dir.absolute_path}/"
 
   @@server = nil
-  def self.start(activity, server_status_view)
+  @@camera_data = nil
+
+  def self.start(activity, camera)
     Thread.with_large_stack(512) do
       synchronize do
         if @@server.nil?
-          activity.run_on_ui_thread { server_status_view.text = "Loading" }
+          activity.server_status = "Loading"
           require 'webrick'
-          activity.run_on_ui_thread { server_status_view.text = "Loaded" }
-          @@server = WEBrick::HTTPServer.new(:Port => PORT, :DocumentRoot => DOC_ROOT)
+          activity.server_status = "Loaded"
+          @@server = WEBrick::HTTPServer.new(:Port => PORT, :DocumentRoot => "#{activity.files_dir.absolute_path}/")
 
           @@server.mount_proc('/') do |req, resp|
             case req.path
             when '/', 'index.html'
-              CameraHelper.take_picture(activity)
+              CameraHelper.take_picture(self, camera, activity)
               resp.content_type = "text/html"
               resp.body = '<html>
                               <head>
@@ -77,8 +79,8 @@ class SpycamServer
               raise WEBrick::HTTPStatus::OK
             when '/latest.jpg'
               resp.content_type = "image/jpg"
-              resp.body = $camera_data
-              $camera_data = nil
+              resp.body = @@camera_data
+              @@camera_data = nil
               raise WEBrick::HTTPStatus::OK
             else
               resp.body = "Unknown path: #{req.path.inspect}"
@@ -88,9 +90,13 @@ class SpycamServer
           server = @@server
           Thread.new{server.start}
         end
-        activity.run_on_ui_thread { server_status_view.text = "WEBrick started on http://#{get_local_ip_address}:#{PORT}/" }
+        activity.server_status = "WEBrick started on http://#{get_local_ip_address(activity)}:#{PORT}/"
       end
     end
+  end
+
+  def self.camera_data=(data)
+    @@camera_data = data
   end
 
   def self.stop
@@ -105,8 +111,8 @@ class SpycamServer
 
   private
 
-  def self.get_local_ip_address
-    ip = $context.get_system_service($context.class::WIFI_SERVICE).connection_info.ip_address
+  def self.get_local_ip_address(context)
+    ip = context.get_system_service(context.class::WIFI_SERVICE).connection_info.ip_address
     return "localhost" if ip == 0
     [0, 8, 16, 24].map{|n| ((ip >> n) & 0xff).to_s}.join(".")
   end
@@ -162,54 +168,51 @@ class SpycamActivity
       end
 
       sv = surface_view
-      sv.holder.add_callback RubotoSurfaceHolderCallback.new(rotation)
+      @surface_holder_callback = RubotoSurfaceHolderCallback.new(self, rotation)
+      sv.holder.add_callback @surface_holder_callback
       # Deprecated, but still required for older API version
       sv.holder.set_type android.view.SurfaceHolder::SURFACE_TYPE_PUSH_BUFFERS
     end)
   end
   
-  def set_camera_status(value)
-    @camera_status_view.text = value
-  end
-
   def camera_status=(value)
-    run_on_ui_thread { $activity.set_camera_status value }
+    run_on_ui_thread { @camera_status_view.text = value }
   end
 
-  def on_resume 
-    SpycamServer.start(self, @server_status_view)
-  end
-
-  def on_pause
-    SpycamServer.stop
+  def server_status=(value)
+    run_on_ui_thread { @server_status_view.text = value }
   end
 
 end
 
 class RubotoSurfaceHolderCallback
-  def initialize(roation)
+  def initialize(activity, roation)
+    @activity = activity
     @rotation = roation
   end
 
   def surfaceCreated(holder)
-    $camera = android.hardware.Camera.open
-    parameters = $camera.parameters
+    puts 'RubotoSurfaceHolderCallback#surfaceCreated'
+    @camera = android.hardware.Camera.open
+    parameters = @camera.parameters
     parameters.picture_format = android.graphics.PixelFormat::JPEG
     parameters.rotation = (360 + (90 - @rotation)) % 360
     parameters.set_picture_size(640, 480)
-    $camera.parameters = parameters
-    $camera.preview_display = holder
-    $camera.display_orientation = (360 + (90 - @rotation)) % 360
-    $camera.start_preview
+    @camera.parameters = parameters
+    @camera.preview_display = holder
+    @camera.display_orientation = (360 + (90 - @rotation)) % 360
+    @camera.start_preview
+    SpycamServer.start(@activity, @camera)
   end
 
   def surfaceChanged(holder, format, width, height)
   end
 
   def surfaceDestroyed(holder)
-    $camera.stop_preview
-    $camera.release 
-    $camera = nil
+    SpycamServer.stop
+    @camera.stop_preview
+    @camera.release
+    @camera = nil
   end
 end
 ```
@@ -220,7 +223,7 @@ Add a new file *src/camera_helper.rb*:
 
 ```ruby
 class CameraHelper
-  def self.take_picture(activity)
+  def self.take_picture(server, camera, activity)
     activity.camera_status = "Set volume..."
     am = activity.getSystemService(android.content.Context::AUDIO_SERVICE)
     old_volume = am.get_stream_volume(android.media.AudioManager::STREAM_SYSTEM)
@@ -228,11 +231,11 @@ class CameraHelper
 
     activity.camera_status = "Taking picture..."
     picture_taken = false
-    $camera.take_picture(nil, nil) do |data, camera|
-      $camera_data = String.from_java_bytes(data)
+    camera.take_picture(nil, nil) do |data, camera|
+      server.camera_data = String.from_java_bytes(data)
       activity.camera_status = "Gotcha!"
 
-      $camera.start_preview
+      camera.start_preview
       am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, old_volume, 0)
       picture_taken = true
     end
