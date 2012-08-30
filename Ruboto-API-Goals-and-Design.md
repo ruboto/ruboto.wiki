@@ -29,7 +29,7 @@ There are many situations where we need Java code to pass control over to Ruby. 
 For this example we'll use the android.opengl.GLSurfaceView.Renderer interface. A full demo using this interface can be found in [Ruboto IRB's demo-opengl.rb](https://github.com/ruboto/ruboto-irb/blob/master/assets/demo-scripts/demo-opengl.rb).
 
 ```
-ruboto gen interface android.opengl.GLSurfaceView.Renderer --name RubotoGLSurfaceViewRenderer
+ruboto gen class android.opengl.GLSurfaceView.Renderer --name RubotoGLSurfaceViewRenderer --method_base all
 ```
 
 This opens up the three methods in the interface for calling back into Ruby:
