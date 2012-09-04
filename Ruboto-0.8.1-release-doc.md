@@ -2,7 +2,7 @@ New in version 0.8.1:
 
 Features:
 
-* Issue #164 Stop support for upgrading from Ruboto older than 0.5.2
+* Issue #164 Stop support for upgrading from Ruboto older than 0.5.2 directly
 * Issue #216 Make calls to super explicit
 * Issue #227 Enable Ruby class based definition of Java subclasses
 * Issue #239 Make "ruboto update app" use older versions of Ruboto to do multi-step updates
