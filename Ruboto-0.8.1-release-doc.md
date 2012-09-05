@@ -16,6 +16,7 @@ Bugfixes:
 * Issue #234 Fixed "ruboto gen jruby"
 * Issue #237 Allow omitting on_create on activity
 * Issue #241 Skip setup for tests when it is not defined
+* Issue #244 start_ruboto_activity(block) is broken...does not start a new activity (just reuses the existing one) 
 
 Internal:
 
