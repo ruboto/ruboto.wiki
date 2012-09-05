@@ -85,7 +85,7 @@ Release announcement should be posted on
 * [Ruboto mailing list](http://groups.google.com/group/ruboto)
 * [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] Ruboto M.m.p released!)
 * Ruby lang mailing list?
-* http://www.reddit.com/r/ruby/ (make sure you submit a **public** link like the wiki release doc)
+* [reddit](http://www.reddit.com/r/ruby/submit?title=Ruboto+(JRuby+on+Android)+0.8.1+released!+Adds+support+for+Android+4.1.&url=https://github.com/ruboto/ruboto/wiki/Ruboto-0.8.1-release-doc) (make sure you submit a **public** link like the wiki release doc)
 * Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) link to the wiki release doc
 
 The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
