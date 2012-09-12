@@ -20,9 +20,9 @@ OS X 10.8.0| 1.7.0_07 | 1.8.2 |MRI 1.8.7 |   0.8.1  |  0.4.7   | HTC Desire HD |
 ## Create the app, install, and run it
 
 ```
-android create project --path legacy --package org.ruboto.example.legacy
+android create project --path legacy --package org.ruboto.example.legacy --target android-8 --activity LegacyActivity
 cd legacy
-ant install
+ant debug install
 ```
 
 Find the "Legacy" app on your device/emulator and start it.
@@ -31,13 +31,11 @@ Find the "Legacy" app on your device/emulator and start it.
 ## Add Ruboto to the app
 
 ```
-cd ..
-ruboto gen app --package org.ruboto.example.legacy
-cd legacy
-rake install start
+ruboto update app
+rake clean install start
 ```
 
-## Initializa Ruboto at startup
+## Initializ Ruboto at startup
 
 ## Add your script/class
 
