@@ -30,7 +30,7 @@ Find the "Legacy" app on your device/emulator and start it.  The app should star
 ## Add Ruboto to the app
 
 ```
-ruboto update app
+ruboto update app --force
 rake clean install start
 ```
 
