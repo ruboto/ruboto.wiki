@@ -25,8 +25,7 @@ cd legacy
 ant debug install
 ```
 
-Find the "Legacy" app on your device/emulator and start it.
-
+Find the "Legacy" app on your device/emulator and start it.  The app should start up, showing the Java activity with "Hello World, LegacyActivity".
 
 ## Add Ruboto to the app
 
@@ -34,6 +33,8 @@ Find the "Legacy" app on your device/emulator and start it.
 ruboto update app
 rake clean install start
 ```
+
+The app should start up just like before, showing the Java activity with "Hello World, LegacyActivity".
 
 ## Initialize Ruboto at startup
 
