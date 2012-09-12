@@ -35,7 +35,7 @@ ruboto update app
 rake clean install start
 ```
 
-## Initializ Ruboto at startup
+## Initialize Ruboto at startup
 
 ## Add your script/class
 
