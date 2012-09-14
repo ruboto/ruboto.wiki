@@ -109,6 +109,9 @@ ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 class WifiDetectorActivity
   def on_create(bundle)
+    
+    super   # needed to prevent force-close upon screen orientation change or keyboard opening on some devices
+    
     set_title 'My WIFI Detector'
 
     self.content_view = linear_layout :orientation => :vertical, :gravity => android.view.Gravity::CENTER do
