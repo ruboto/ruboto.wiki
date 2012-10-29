@@ -1,9 +1,9 @@
-
 ```ruby
+# hope you're using HAXM
 
 task :boot do
   puts "booting"
-  `emulator -avd Android_4.1`
+  `emulator -avd Android_4.1 -partition-size 200 -no-audio -no-boot-anim`
 end
 
 task :off do
@@ -21,7 +21,7 @@ task :subl do
 end
 
 task :log do
-  `adb logcat`
+  exec('adb logcat')
 end
 
 task :manager do
@@ -38,5 +38,10 @@ task :send_text do
   end
   # supplementary magic
   task text.to_sym do ; end
+end
+
+task :build do
+  # `rake install:clean start`
+  Rake::Task['install'].invoke('clean start')
 end
 ```
