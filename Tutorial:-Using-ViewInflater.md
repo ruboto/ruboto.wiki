@@ -50,3 +50,5 @@ end
 `rake`
 
 `adb install ...`
+
+jsilver note: new edit's don't work for me.
