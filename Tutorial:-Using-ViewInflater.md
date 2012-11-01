@@ -21,15 +21,16 @@ However, there is an alternative, you can dynamically parse Android XML using th
 **Write the ruby code**
 
 ```ruby
-require 'ruboto'
+require 'ruboto/widget'
 
 java_import "org.droiddraw.android.ViewInflater"
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
-$activity.handle_create do |bundle|
-  setTitle 'This is the Title'
-  inflater = ViewInflater.new($activity)
-  text = "<?xml version='1.0' encoding='utf-8'?>" +
+class ViewInflaterActivity
+  def on_create bundle
+    setTitle 'This is the Title'
+    inflater = ViewInflater.new($activity)
+    text = "<?xml version='1.0' encoding='utf-8'?>" +
          "<LinearLayout " +
             "xmlns:android='http://schemas.android.com/apk/res/android' " +
             "android:layout_width='fill_parent' " +
@@ -38,9 +39,9 @@ $activity.handle_create do |bundle|
           "<TextView android:text='Hello, I am a TextView' />" +
           "<Button android:text='Hello, I am a Button' />" +
          "</LinearLayout>"
-  view = inflater.inflate(text)
-
-  $activity.setContentView view
+    view = inflater.inflate(text)
+    self.setContentView view
+  end
 end
 ```
 
