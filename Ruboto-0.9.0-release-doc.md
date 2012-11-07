@@ -52,12 +52,12 @@ Installation:
 
 To use Ruboto, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
 
-gem install ruboto
+    gem install ruboto
 
 
 To create a project do
 
-ruboto gen app --package <your.package.name>
+    ruboto gen app --package <your.package.name>
 
 
 You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki/Getting-started-with-Ruboto
