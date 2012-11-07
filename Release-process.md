@@ -80,6 +80,15 @@ The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto ) with
 `rake release`
 
 ## Post release announcement
+
+The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
+
+You can generate release docs with
+
+    rake release_docs
+
+Input your GitHub user name, password, and the GitHub milestone number.
+
 Release announcement should be posted on
 
 * [Ruboto mailing list](http://groups.google.com/group/ruboto)
@@ -87,51 +96,3 @@ Release announcement should be posted on
 * Ruby lang mailing list?
 * [reddit](http://www.reddit.com/r/ruby/submit?title=Ruboto+%28JRuby+on+Android%29+0.8.1+released!+Adds+support+for+Android+4.1.&url=https://github.com/ruboto/ruboto/wiki/Ruboto-0.8.1-release-doc) (make sure you submit a **public** link like the wiki release doc)
 * Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) link to the wiki release doc
-
-The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
-
-```
-Subject: [ANN] Ruboto M.m.p released!
-
-The Ruboto team is proud to announce the release of Ruboto M.m.p.
-
-Ruboto is a framework for writing full Android apps in Ruby. It includes support libraries and generators for creating projects, classes, tests, and more.
-
----- INSERT RELEASE DOC BELOW HERE ----
-New in this version:
-
-Features:
-
-* Support for Android 3.1 api level 12
-
-Bugfixes:
-
-You can find a complete list of issues here:
-
-https://github.com/ruboto/ruboto/issues?state=closed&milestone=1
-
----- INSERT RELEASE DOC ABOVE HERE ----
-
-Installation:
-
-To use Ruboto, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
-
-gem install ruboto
-
-
-To create a project do
-
-ruboto gen app --package <your.package.name>
-
-
-You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki/Getting-started-with-Ruboto
-
-If you have any problems or questions, come see us at http://ruboto.org/
-
-Enjoy!
-
-
---
-The Ruboto Team
-http://ruboto.org/
-```
