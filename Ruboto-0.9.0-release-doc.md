@@ -1,5 +1,3 @@
-The Ruboto team is proud to announce the release of Ruboto 0.9.0.
-
 Ruboto (JRuby on Android) is a platform for developing full stand-alone apps for
 Android using the Ruby language and libraries.  It includes support libraries
 and generators for creating projects, classes, tests, and more.  The complete
@@ -48,3 +46,27 @@ Pull requests:
 You can find a complete list of issues here:
 
 * https://github.com/ruboto/ruboto/issues?state=closed&milestone=15
+
+
+Installation:
+
+To use Ruboto, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
+
+gem install ruboto
+
+
+To create a project do
+
+ruboto gen app --package <your.package.name>
+
+
+You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki/Getting-started-with-Ruboto
+
+If you have any problems or questions, come see us at http://ruboto.org/
+
+Enjoy!
+
+
+--
+The Ruboto Team
+http://ruboto.org/
