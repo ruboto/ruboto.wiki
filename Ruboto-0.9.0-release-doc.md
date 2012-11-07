@@ -8,8 +8,8 @@ New in version 0.9.0:
 This release introduces the ability for Ruby classes to directly subclass Java classes.
 
 You need JRuby 1.7.0 or later included in your project. Generate your project with
-the --with-jruby option, or include JRuby in an existing Ruboto project with the
-"ruboto gen jruby" command.
+the ```--with-jruby``` option, or include JRuby in an existing Ruboto project with the
+```ruboto gen jruby``` command.
 
 An updated RubotoCore package based on JRuby 1.7 will be released later this year.
 
