@@ -32,7 +32,7 @@ Yes, like any other Android app.
 
 Yes. You can include JRuby in your app in two ways:
 
-1. Include the **--with-jruby** flag when you create your app with **ruboto gen app**
+1. Include the ```--with-jruby``` flag when you create your app with ```ruboto gen app```
 2. After generating an app you can type ```ruboto gen jruby``` and the two jars will be included in your libs directory.  You will have to have the **jruby-jars** gem installed in your Ruby installation.
 
 If you would like to remove JRuby from your app, just delete **libs/jruby-*.jar** from your project.
