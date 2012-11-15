@@ -1,2 +1,3 @@
 Ideal VM settings...
+
 ![Yee](http://f.cl.ly/items/2X0Z193u0N0G41322W1X/Screen%20Shot%202012-11-15%20at%205.57.59%20AM.png)
