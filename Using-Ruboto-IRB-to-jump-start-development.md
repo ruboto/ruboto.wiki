@@ -44,7 +44,7 @@ If you've set up a standard Android development environment, you can run Ruboto 
 
 * You can use ```adb push``` to push scripts to the emulator. 
 
-* If you run demo-irb-server.rb, you can use ```adb forward tcp:8005 tcp:8005``` to set up forwarding. THen navigate to localhost:8005 to access the web server. Note: This also works if you're connected to a device and wan to use adb instead of a wifi connection.
+* If you run demo-irb-server.rb, you can use ```adb forward tcp:8005 tcp:8005``` to set up forwarding. Then navigate to localhost:8005 to access the web server. Note: This also works if you're connected to a device and wan to use adb instead of a wifi connection.
 
 ## Warning
 
