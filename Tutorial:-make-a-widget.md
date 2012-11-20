@@ -98,3 +98,13 @@ public class ExampleAppWidgetProvider extends AppWidgetProvider {
     }
 }
 ```
+
+## Declare the configuration activity
+
+```xml
+<activity android:name=".ExampleAppWidgetConfigure">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+    </intent-filter>
+</activity>
+```
