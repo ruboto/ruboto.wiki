@@ -1,3 +1,6 @@
+## <font color="red">IN PROGRESS!</font>
+
+
 ## Goal
 
 Make a widget that can be placed on the home screen.  The widget should display some current information and respond to user interaction.
@@ -35,7 +38,7 @@ You should see the standard "What hath Matz wrought?" screen.
 
 http://developer.android.com/shareables/app_widget_templates-v4.0.zip
 
-## Declare you widget in the manifest
+## Declare your widget in the manifest
 
 Add the following lines to your *AndroidManifest.xml* file, and the end of the ```application``` tag:
 
