@@ -10,6 +10,7 @@
 * [[Example: Open a web page]] - *NEW!*
 * [[Example: Make a phone call]] - *NEW!*
 * [[Tutorial: Use Ruboto in a legacy app]] - *NEW!* *INCOMPLETE!*
-* [[Tutorial:  Add a menu]]
+* [[Tutorial: Add a menu]]
+* [[Tutorial: Make a widget]]
 
 We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
