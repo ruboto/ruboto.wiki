@@ -69,46 +69,32 @@ Add the following lines to your *AndroidManifest.xml* file, and the end of the `
 ```
 
 
-## Take a picture
+## Add the widget provider
 
-Add a new file *src/camera_helper.rb*:
+Add a new file *src/org/ruboto/example/widget/ExampleAppWidgetProvider.java*:
 
-```ruby
-class CameraHelper
-  def self.take_picture(server, camera, activity)
-    activity.camera_status = "Set volume..."
-    am = activity.getSystemService(android.content.Context::AUDIO_SERVICE)
-    old_volume = am.get_stream_volume(android.media.AudioManager::STREAM_SYSTEM)
-    am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, 0, 0)
+```Java
+public class ExampleAppWidgetProvider extends AppWidgetProvider {
 
-    activity.camera_status = "Taking picture..."
-    picture_taken = false
-    camera.take_picture(nil, nil) do |data, camera|
-      server.camera_data = String.from_java_bytes(data)
-      activity.camera_status = "Gotcha!"
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        final int N = appWidgetIds.length;
 
-      camera.start_preview
-      am.set_stream_volume(android.media.AudioManager::STREAM_SYSTEM, old_volume, 0)
-      picture_taken = true
-    end
-    sleep 0.1 until picture_taken
-  end
-end
+        // Perform this loop procedure for each App Widget that belongs to this provider
+        for (int i=0; i<N; i++) {
+            int appWidgetId = appWidgetIds[i];
+
+            // Create an Intent to launch ExampleActivity
+            Intent intent = new Intent(context, ExampleActivity.class);
+            PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, 0);
+
+            // Get the layout for the App Widget and attach an on-click listener
+            // to the button
+            RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.appwidget_provider_layout);
+            views.setOnClickPendingIntent(R.id.button, pendingIntent);
+
+            // Tell the AppWidgetManager to perform an update on the current app widget
+            appWidgetManager.updateAppWidget(appWidgetId, views);
+        }
+    }
+}
 ```
-
-Redeploy the application with new scripts
-
-```
-rake update_scripts:restart
-```
-
-The app should restart and show two lines of information:
-
-```
-Server: WEBrick started on http://xxx.xxx.xxx.xxx:4567/
-Picture: 
-```
-
-Point a web browser to the given URL.  You should get a web page with a picture from the camera.  Click the camera to update the picture.
-
-Enjoy!
