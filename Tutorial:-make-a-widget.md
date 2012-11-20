@@ -69,6 +69,27 @@ Add the following lines to your *AndroidManifest.xml* file, and the end of the `
 ```
 
 
+## Add the widget info
+
+*res/xml/example_appwidget_info.xml*
+
+```xml
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="294dp"
+    android:minHeight="72dp"
+    android:updatePeriodMillis="86400000"
+    android:previewImage="@drawable/preview"
+    android:initialLayout="@layout/example_appwidget"
+    android:configure="com.example.android.ExampleAppWidgetConfigure" 
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen|keyguard"
+    android:initialKeyguardLayout="@layout/example_keyguard">
+    android:configure="org.ruboto.example.widget.ExampleAppWidgetConfigure" 
+</appwidget-provider>
+```
+
+
+
 ## Add the widget provider
 
 Add a new file *src/org/ruboto/example/widget/ExampleAppWidgetProvider.java*:
