@@ -119,7 +119,9 @@ Put this in **res/layout/keyguard.xml**:
 **res/values/dimens.xml**
 
 ```xml
-<dimen name="widget_margin">8dp</dimen>
+<resources>
+  <dimen name="widget_margin">8dp</dimen>
+</resources>
 ```
 
 
