@@ -131,10 +131,11 @@ class MyLocationListener
 end
 ```
 
-Add permission to get the location to the *AndroidManifest.xml* file, just below the *uses-sdk* tag:
+Add permission to get the location and to access the Internet to the *AndroidManifest.xml* file, just below the *uses-sdk* tag:
 
 ```
 	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.INTERNET" />
 ```
 
 Create *src/address_finder.rb*:
