@@ -54,6 +54,8 @@ Add the following lines to your *AndroidManifest.xml* file, and the end of the `
 
 ## Add the widget layout
 
+Put this in **res/layout/widget.xml**:
+
 ```xml
 <FrameLayout
   android:layout_width="match_parent"
@@ -74,20 +76,19 @@ Add the following lines to your *AndroidManifest.xml* file, and the end of the `
 
 ## Add the widget info
 
-*res/xml/example_appwidget_info.xml*
+*res/xml/widget_info.xml*
 
 ```xml
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="294dp"
     android:minHeight="72dp"
     android:updatePeriodMillis="86400000"
-    android:previewImage="@drawable/preview"
-    android:initialLayout="@layout/example_appwidget"
-    android:configure="com.example.android.ExampleAppWidgetConfigure" 
+    android:previewImage="@drawable/ic_launcher"
+    android:initialLayout="@layout/widget"
+    android:configure="org.ruboto.example.widget.WidgetConfigure" 
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen|keyguard"
     android:initialKeyguardLayout="@layout/example_keyguard">
-    android:configure="org.ruboto.example.widget.ExampleAppWidgetConfigure" 
 </appwidget-provider>
 ```
 
@@ -95,10 +96,10 @@ Add the following lines to your *AndroidManifest.xml* file, and the end of the `
 
 ## Add the widget provider
 
-Add a new file *src/org/ruboto/example/widget/ExampleAppWidgetProvider.java*:
+Add a new file *src/org/ruboto/example/widget/WidgetProvider.java*:
 
 ```Java
-public class ExampleAppWidgetProvider extends AppWidgetProvider {
+public class WidgetProvider extends AppWidgetProvider {
 
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         final int N = appWidgetIds.length;
@@ -107,8 +108,8 @@ public class ExampleAppWidgetProvider extends AppWidgetProvider {
         for (int i=0; i<N; i++) {
             int appWidgetId = appWidgetIds[i];
 
-            // Create an Intent to launch ExampleActivity
-            Intent intent = new Intent(context, ExampleActivity.class);
+            // Create an Intent to launch WidgetActivity
+            Intent intent = new Intent(context, WidgetActivity.class);
             PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, 0);
 
             // Get the layout for the App Widget and attach an on-click listener
@@ -126,7 +127,7 @@ public class ExampleAppWidgetProvider extends AppWidgetProvider {
 ## Declare the configuration activity
 
 ```xml
-<activity android:name=".ExampleAppWidgetConfigure">
+<activity android:name=".WidgetConfigure">
     <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
     </intent-filter>
