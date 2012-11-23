@@ -114,6 +114,14 @@ Put this in **res/layout/keyguard.xml**:
 </FrameLayout>
 ```
 
+## Add dimensions xml
+
+**res/values/dimens.xml**
+
+```xml
+<dimen name="widget_margin">8dp</dimen>
+```
+
 
 ## Add the widget provider
 
