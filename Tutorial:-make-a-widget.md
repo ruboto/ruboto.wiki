@@ -25,7 +25,7 @@ Connect your device.
 http://developer.android.com/shareables/app_widget_templates-v4.0.zip
 
 ```
-ruboto gen app --package org.ruboto.example.widget
+ruboto gen app --package org.ruboto.example.widget --target android-17
 cd widget
 rake update_scripts:restart
 ```
@@ -48,7 +48,7 @@ Add the following lines to your *AndroidManifest.xml* file, and the end of the `
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
     </intent-filter>
     <meta-data android:name="android.appwidget.provider"
-               android:resource="@xml/example_appwidget_info" />
+               android:resource="@xml/widget_info" />
 </receiver>
 ```
 
@@ -88,10 +88,31 @@ Put this in **res/layout/widget.xml**:
     android:configure="org.ruboto.example.widget.WidgetConfigure" 
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen|keyguard"
-    android:initialKeyguardLayout="@layout/example_keyguard">
+    android:initialKeyguardLayout="@layout/keyguard">
 </appwidget-provider>
 ```
 
+
+
+## Add the keyguard layout
+
+Put this in **res/layout/keyguard.xml**:
+
+```xml
+<FrameLayout
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:padding="@dimen/widget_margin">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@drawable/my_widget_background">
+    <TextView text="keyguard" />
+  </LinearLayout>
+</FrameLayout>
+```
 
 
 ## Add the widget provider
