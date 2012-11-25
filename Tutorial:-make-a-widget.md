@@ -138,6 +138,14 @@ public class WidgetProvider extends AppWidgetProvider {
 }
 ```
 
+
+## Generate the configuration activity
+
+```bash
+ruboto gen class Activity --name WidgetConfigure
+```
+
+
 ## Declare the configuration activity
 
 ```xml
