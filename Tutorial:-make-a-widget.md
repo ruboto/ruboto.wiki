@@ -17,12 +17,11 @@ This tutorial has been tested with the following setups
  Platform  |    JDK   |  ant  |   Ruby   |  ruboto  |RubotoCore| Device          | API level | Tester |
 -----------|----------|-------|----------|----------|----------|:---------------:|-----------|--------|
 OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.dev|  0.4.7   |Samsung Galaxy S3| android-15|[donv](https://github.com/donv)|
+OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.dev|  0.4.7   | Emulator        | android-15|[donv](https://github.com/donv)|
 
 ## Create the app, install, and run it
 
 Connect your device.
-
-http://developer.android.com/shareables/app_widget_templates-v4.0.zip
 
 ```
 ruboto gen app --package org.ruboto.example.widget --target android-17
@@ -34,9 +33,6 @@ You should see the standard "What hath Matz wrought?" screen.
 
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
-## Download the App Widgets Templates Pack for Android 4.0
-
-http://developer.android.com/shareables/app_widget_templates-v4.0.zip
 
 ## Declare your widget in the manifest
 
@@ -93,26 +89,6 @@ Put this in **res/layout/widget.xml**:
 ```
 
 
-
-## Add the keyguard layout
-
-Put this in **res/layout/keyguard.xml**:
-
-```xml
-<FrameLayout
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  android:padding="@dimen/widget_margin">
-
-  <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:background="@drawable/my_widget_background">
-    <TextView text="keyguard" />
-  </LinearLayout>
-</FrameLayout>
-```
 
 ## Add dimensions xml
 
