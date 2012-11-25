@@ -34,6 +34,13 @@ You should see the standard "What hath Matz wrought?" screen.
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 
+## Generate your widget provider
+
+```bash
+ruboto gen subclass android.appwidget.AppWidgetProvider --name WidgetProvider --method_base all
+```
+
+
 ## Declare your widget in the manifest
 
 Add the following lines to your *AndroidManifest.xml* file, and the end of the ```application``` tag:
