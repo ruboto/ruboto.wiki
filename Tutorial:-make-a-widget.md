@@ -3,7 +3,7 @@
 
 ## Goal
 
-Make a widget that can be placed on the home screen.  The widget should display some current information and respond to user interaction.
+Make a widget that can be placed on the home screen.  The widget should display some current information and respond to user interaction.  It should be configurable at install time.
 
 ## Prerequisites
 
