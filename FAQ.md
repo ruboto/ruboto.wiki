@@ -8,7 +8,7 @@ Yes, as far as we know.
 
 ### Can I use Java source in a Ruboto project? / Can I add ruby source to a Java Android project?
 
-Yes.  A Ruboto project *IS* an Android Java project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
+Yes.  A Ruboto project **IS** an Android Java project.  You can choose which parts of the app  you want to write in Ruby, and which parts you want to write in Java.  Developing in Ruby allows you a quick development cycle and more maintainable code, while developing in Java allows for higher performance.
 
 ### Does Ruboto support JIT compilation to Dalvik byte code?
 
@@ -20,13 +20,16 @@ Right now we have the dexmaker.jar based Dalvik byte code generation which is us
 
 A progress dialog or splash screen is displayed within a second.  The full app is available within a few seconds.  Work is being done on improving Ruboto app startup time.  We are tracking typical startup time on different devices at http://ruboto-startup.heroku.com/
 
+
 ### How big is the footprint of the Ruboto runtime?
 
-For ruboto-core 0.4.0 a "Hello World" type application (apk) is less than 40KB. The application installed on the device is less than 100KB.  In addition you need the Ruboto Core platform app installed, which adds just above 9MB of installed disk space.  The Ruboto Core platform app is movable to the SDCARD.  Adding the dx library for JIT compilation would add up to 747KB.
+For ruboto-core 0.10.0 a "Hello World" type application (apk) is about 57KB. The application installed on the device is about 188KB.  In addition you need either the Ruboto Core platform app installed, which adds around 7.2MB download size and around 17MB of installed disk space, or you can include JRuby in your app.  The Ruboto Core platform app is movable to the SDCARD.
+
 
 ### Can apps developed with Ruboto be sold on the Android Market?
 
 Yes, like any other Android app.
+
 
 ### Is it possible to include JRuby within my apk in order to remove the additional steps from a user using an app?
 
