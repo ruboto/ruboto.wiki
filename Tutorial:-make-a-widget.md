@@ -315,3 +315,17 @@ class WidgetActivity
   end
 end
 ```
+
+
+## Install the app
+
+```bash
+rake install
+```
+
+
+## Use the widget
+
+Navigate to your app list, and select to see the widgets.  You should find a widget called "Widget".  Long-click it, and then drag it to a free space on your home screen.  The configuration activity will pop up.  Set a custom display text and click "Save".  The text you wrote will appear in the widget on the home screen.
+
+Congratulations!
