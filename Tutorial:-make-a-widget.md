@@ -24,7 +24,7 @@ OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.dev|  0.4.7   | Emulator       
 Connect your device.
 
 ```
-ruboto gen app --package org.ruboto.example.widget --target android-17
+ruboto gen app --package org.ruboto.example.widget --target android-15
 cd widget
 rake update_scripts:restart
 ```
@@ -37,43 +37,21 @@ You should see the standard "What hath Matz wrought?" screen.
 ## Generate your widget provider
 
 ```bash
-ruboto gen subclass android.appwidget.AppWidgetProvider --name WidgetProvider --method_base all
+ruboto gen subclass android.appwidget.AppWidgetProvider --name WidgetProvider --method_base on
 ```
 
 
 ## Declare your widget in the manifest
 
-Add the following lines to your *AndroidManifest.xml* file, and the end of the ```application``` tag:
+Add the following lines to your *AndroidManifest.xml* file, at the end of the ```application``` tag:
 
-```
-<receiver android:name="ExampleAppWidgetProvider" >
+```xml
+<receiver android:name="WidgetProvider" >
     <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
     </intent-filter>
-    <meta-data android:name="android.appwidget.provider"
-               android:resource="@xml/widget_info" />
+    <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
 </receiver>
-```
-
-## Add the widget layout
-
-Put this in **res/layout/widget.xml**:
-
-```xml
-<FrameLayout
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  android:padding="@dimen/widget_margin">
-
-  <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:background="@drawable/my_widget_background">
-    …
-  </LinearLayout>
-
-</FrameLayout>
 ```
 
 
@@ -96,46 +74,93 @@ Put this in **res/layout/widget.xml**:
 ```
 
 
+## Edit the widget provider
 
-## Add dimensions xml
+Edit the file *src/org/ruboto/example/widget/WidgetProvider.java*.  Change the generated code for **onReceive**.
 
-**res/values/dimens.xml**
+Remove this line near the top of the file:
 
-```xml
-<resources>
-  <dimen name="widget_margin">8dp</dimen>
-</resources>
+```Java
+		ScriptLoader.loadScript(this);
+```
+
+and edit the ```onReceive``` method.
+
+Change
+
+```Java
+    if (!JRubyAdapter.isInitialized()) {
+      Log.i("Method called before JRuby runtime was initialized: WidgetProvider#onReceive");
+      {super.onReceive(context, intent); return;}
+    }
+```
+
+to this:
+
+```Java
+    if (!JRubyAdapter.setUpJRuby(context)) {
+      Log.e("Unable to initialize the JRuby runtime.");
+      {super.onReceive(context, intent); return;}
+    }
+    ScriptLoader.loadScript(this);
 ```
 
 
-## Add the widget provider
+## Add the widget provider code
 
-Add a new file *src/org/ruboto/example/widget/WidgetProvider.java*:
+Edit the **src/widget_provider.rb** file to this:
 
-```Java
-public class WidgetProvider extends AppWidgetProvider {
+```Ruby
+require 'ruboto/base'
+require 'ruboto/package'
+require 'widget_configure'
 
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
-        final int N = appWidgetIds.length;
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.SystemClock
+import android.util.Log
+import android.widget.RemoteViews
 
-        // Perform this loop procedure for each App Widget that belongs to this provider
-        for (int i=0; i<N; i++) {
-            int appWidgetId = appWidgetIds[i];
+class WidgetProvider
+  import org.ruboto.example.widget.R
 
-            // Create an Intent to launch WidgetActivity
-            Intent intent = new Intent(context, WidgetActivity.class);
-            PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, 0);
+  TAG = 'WidgetProvider'
 
-            // Get the layout for the App Widget and attach an on-click listener
-            // to the button
-            RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.appwidget_provider_layout);
-            views.setOnClickPendingIntent(R.id.button, pendingIntent);
+  def onUpdate(context, appWidgetManager, appWidgetIds)
+    Log.d(TAG, "onUpdate")
+    appWidgetIds.each do |appWidgetId|
+      titlePrefix = WidgetConfigure.loadTitlePref(context, appWidgetId)
+      WidgetProvider.updateAppWidget(context, appWidgetManager, appWidgetId, titlePrefix)
+    end
+  end
 
-            // Tell the AppWidgetManager to perform an update on the current app widget
-            appWidgetManager.updateAppWidget(appWidgetId, views);
-        }
-    }
-}
+  def onDeleted(context, appWidgetIds)
+    Log.d(TAG, "onDeleted")
+    appWidgetIds.each do |appWidgetId|
+      WidgetConfigure.deleteTitlePref(context, appWidgetId)
+    end
+  end
+
+  def onEnabled(context)
+    Log.d(TAG, "onEnabled")
+  end
+
+  def onDisabled(context)
+    Log.d(TAG, "onDisabled")
+    PackageManager pm = context.getPackageManager()
+  end
+
+  def self.updateAppWidget(context, appWidgetManager, appWidgetId, titlePrefix)
+    Log.d(TAG, "updateAppWidget appWidgetId=#{appWidgetId} titlePrefix=#{titlePrefix}")
+    text = context.getString(R.string.widget_text_format, WidgetConfigure.loadTitlePref(context, appWidgetId))
+    views = RemoteViews.new(context.getPackageName(), R.layout.widget)
+    views.setTextViewText(Ruboto::Id.text, text)
+    appWidgetManager.updateAppWidget(appWidgetId, views)
+  end
+end
 ```
 
 
@@ -148,10 +173,145 @@ ruboto gen class Activity --name WidgetConfigure
 
 ## Declare the configuration activity
 
+Edit the **AndroidManifest.xml** and change
+
 ```xml
-<activity android:name=".WidgetConfigure">
+        <activity android:name='WidgetConfigure'/>
+```
+
+to this
+
+```xml
+<activity android:name="WidgetConfigure">
     <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
     </intent-filter>
 </activity>
+```
+
+This will fire the WidgetConfigure activity when a new widget is created.  It will allow us to set parameters for each widget instance.
+
+## Add the configuration activity code
+
+Edit **src/widget_configure.rb** to this:
+
+```Ruby
+require 'ruboto/widget'
+
+import android.app.Activity
+import android.appwidget.AppWidgetManager
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.os.Bundle
+import android.view.View
+import android.widget.EditText
+
+import java.util.ArrayList
+
+import org.ruboto.example.widget.R
+
+ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
+
+class WidgetConfigure
+  TAG = "WidgetConfigure"
+
+  PREFS_NAME = "org.ruboto.example.widget.WidgetProvider"
+  PREF_PREFIX_KEY = "prefix_"
+
+  def on_create(bundle)
+    super
+    set_title 'Ruboto Widget Configuration'
+    @@mAppWidgetId = AppWidgetManager::INVALID_APPWIDGET_ID
+    setResult(RESULT_CANCELED)
+
+    self.content_view =
+        linear_layout :orientation => :vertical do
+          @text_view = text_view :text => 'Configure me!', :id => 42, :width => :match_parent,
+                                 :gravity => :center, :text_size => 48.0
+          @mAppWidgetPrefix = edit_text :id => 43, :width => :match_parent
+          button :text => 'Save', :width => :match_parent, :id => 44, :on_click_listener => proc {|v| configure(v) }
+        end
+    intent = getIntent()
+    extras = intent.getExtras()
+    if (extras != nil)
+        @mAppWidgetId = extras.getInt(
+                AppWidgetManager::EXTRA_APPWIDGET_ID, AppWidgetManager::INVALID_APPWIDGET_ID)
+    end
+    if (@mAppWidgetId == AppWidgetManager::INVALID_APPWIDGET_ID)
+        finish()
+    end
+
+    @mAppWidgetPrefix.setText(WidgetConfigure.loadTitlePref(self, @mAppWidgetId))
+
+  rescue Exception
+    puts "Exception creating activity: #{$!}"
+    puts $!.backtrace.join("\n")
+  end
+
+  def configure(v)
+    context = self
+    titlePrefix = @mAppWidgetPrefix.getText().toString()
+    WidgetConfigure.saveTitlePref(context, @mAppWidgetId, titlePrefix)
+    appWidgetManager = AppWidgetManager.getInstance(context)
+    WidgetProvider.updateAppWidget(context, appWidgetManager, @mAppWidgetId, titlePrefix)
+    resultValue = Intent.new()
+    resultValue.putExtra(AppWidgetManager::EXTRA_APPWIDGET_ID, @mAppWidgetId.to_java(:int))
+    setResult(RESULT_OK, resultValue)
+    finish()
+  end
+
+  def self.saveTitlePref(context, appWidgetId, text)
+        prefs = context.getSharedPreferences(PREFS_NAME, 0).edit()
+        prefs.putString("#{PREF_PREFIX_KEY}#{appWidgetId}", text)
+        prefs.commit()
+  end
+
+  def self.loadTitlePref(context, appWidgetId)
+    prefs = context.getSharedPreferences(PREFS_NAME, 0)
+    prefix = prefs.getString("#{PREF_PREFIX_KEY}#{appWidgetId}", nil)
+    if (prefix != nil)
+      return prefix
+    else
+      return "Hullo!"
+    end
+  end
+
+  def self.deleteTitlePref(context, appWidgetId)
+  end
+
+  def self.loadAllTitlePrefs(context, appWidgetIds, texts)
+  end
+end
+```
+
+
+## Add a usage screen
+
+Edit ***src/widget_activity.rb** to this:
+
+```Ruby
+
+require 'ruboto/widget'
+
+java_import android.content.pm.PackageManager
+ruboto_import_widgets :LinearLayout, :TextView
+
+class WidgetActivity
+  def on_create(bundle)
+    super
+    set_title 'Ruboto Flashlight'
+    flash_available = package_manager.hasSystemFeature(PackageManager::FEATURE_CAMERA_FLASH)
+
+    self.content_view =
+        linear_layout :orientation => :vertical do
+          @text_view = text_view :text => flash_available ? 'Place the Flashlight widget on your home screen.' : 'No flash available.',
+                                 :id => 42, :width => :match_parent, :gravity => :center,
+                                 :text_size => 48.0
+        end
+  rescue
+    puts "Exception creating activity: #{$!}"
+    puts $!.backtrace.join("\n")
+  end
+end
 ```
