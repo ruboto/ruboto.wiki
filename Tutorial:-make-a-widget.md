@@ -186,7 +186,7 @@ Add a new file **res/layout/widget.xml**
 Edit **res/values/strings.xml** and add the following line inside the ```resources``` tag:
 
 ```xml
-  <string name="widget_text_format"><xliff:g id="prefix">%1$s</xliff:g></string>
+  <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="widget_text_format"><xliff:g id="prefix">%1$s</xliff:g></string>
 ```
 
 
