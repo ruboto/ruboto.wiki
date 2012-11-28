@@ -14,10 +14,10 @@ Make a widget that can be placed on the home screen.  The widget should display 
 
 This tutorial has been tested with the following setups
 
- Platform  |    JDK   |  ant  |   Ruby   |  ruboto  |RubotoCore| Device          | API level | Tester |
------------|----------|-------|----------|----------|----------|:---------------:|-----------|--------|
-OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.dev|  0.4.7   |Samsung Galaxy S3| android-15|[donv](https://github.com/donv)|
-OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.dev|  0.4.7   | Emulator        | android-15|[donv](https://github.com/donv)|
+ Platform  |    JDK   |  ant  |   Ruby   |  ruboto   |RubotoCore| Device          | API level | Tester |
+-----------|----------|-------|----------|-----------|----------|:---------------:|-----------|--------|
+OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.rc.1|  0.4.9   |Samsung Galaxy S3| android-15|[donv](https://github.com/donv)|
+OS X 10.8.2| 1.7.0_09 | 1.8.2 |MRI 1.8.7 |0.10.0.rc.1|  0.4.9   | Emulator        | android-15|[donv](https://github.com/donv)|
 
 ## Create the app, install, and run it
 
@@ -178,6 +178,15 @@ Add a new file **res/layout/widget.xml**
     android:gravity="center"
     android:textSize="36pt"
 />
+```
+
+
+## Add the display text format string
+
+Edit **res/values/strings.xml** and add the following line inside the ```resources``` tag:
+
+```xml
+  <string name="widget_text_format"><xliff:g id="prefix">%1$s</xliff:g></string>
 ```
 
 
