@@ -68,8 +68,6 @@ Add the following lines to your *AndroidManifest.xml* file, at the end of the ``
     android:initialLayout="@layout/widget"
     android:configure="org.ruboto.example.widget.WidgetConfigure" 
     android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen|keyguard"
-    android:initialKeyguardLayout="@layout/keyguard">
 </appwidget-provider>
 ```
 
