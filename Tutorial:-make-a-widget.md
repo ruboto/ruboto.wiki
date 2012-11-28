@@ -72,7 +72,7 @@ Add the following lines to your *AndroidManifest.xml* file, at the end of the ``
 ```
 
 
-## Edit the widget provider
+## Edit the widget provider Java source
 
 Edit the file *src/org/ruboto/example/widget/WidgetProvider.java*.  Change the generated code for **onReceive**.
 
@@ -159,6 +159,25 @@ class WidgetProvider
     appWidgetManager.updateAppWidget(appWidgetId, views)
   end
 end
+```
+
+
+## Add the widget layout
+
+Add a new file **res/layout/widget.xml**
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/text"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#88ffffff"
+    android:textColor="#ffff0000"
+    android:text="Hullo!"
+    android:gravity="center"
+    android:textSize="36pt"
+/>
 ```
 
 
