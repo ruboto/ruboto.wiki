@@ -40,10 +40,12 @@ Internal:
 
 Support:
 
+* Issue #186 GPS Tutorial incomplete - LocationListener not working
 * Issue #301 Request: Bundle Ruboto Core inside Ruboto apps to reduce user confusion.
 
 Documentation:
 
+* Issue #178 Keep screen on in SpyCam example
 * Issue #254 Write tutorial/example about how to make a widget
 * Issue #279 add platform-tools/ to $PATH
 * Issue #280 Typos in README
