@@ -3,7 +3,7 @@ The Ruboto team is proud to announce the release of Ruboto 0.10.0.
 Ruboto (JRuby on Android) is a platform for developing full stand-alone apps for
 Android using the Ruby language and libraries.  It includes support libraries
 and generators for creating projects, classes, tests, and more.  The complete
-APIs of Android, Java, and Ruby is available to you using the Ruby language.
+APIs of Android, Java, and Ruby are available to you using the Ruby language.
 
 New in version 0.10.0:
 
