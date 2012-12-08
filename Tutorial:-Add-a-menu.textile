@@ -8,16 +8,17 @@ You should have completed the [[Getting started with Ruboto|Tutorial: Getting st
 
 This tutorial has been tested on the following configurations
 
-|_.ruboto     |_.jruby-jars|_.Device     |_.api-level|
-|    0.1.0    |    1.6.0   |HTC Desire HD|      8    |
-|    0.1.0    |    1.6.0   |Emulator     |      8    |
+|_.ruboto     |_.jruby-jars|_.Device         |_.api-level|
+|    0.10.0   |    1.7.1   |Samsung Galaxy S3|     15    |
+|    0.10.0   |    1.7.1   |Emulator         |     15    |
+|    0.10.0   |    1.7.1   |Emulator         |     10    |
 
 h2. Create the app and run it
 
 ```
 ruboto gen app --package org.ruboto.examples.menu_example
 cd menu_example
-jruby -S rake install:restart
+rake install start
 ```
 You should now see the familiar "What hath Matz wrought?".
 
@@ -26,25 +27,29 @@ You should now see the familiar "What hath Matz wrought?".
 
 h2. Add the menu
 
-Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following inside the *handle_create* block:
+Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following method:
 
 ```
-  handle_create_options_menu do |menu|
-    menu.add 'Item 1'
-    menu.add 'Item 2'
-    menu.add 'Item 3'
-    true
-  end
+  def on_create_options_menu(menu)
+    menu.add('Action 1').set_on_menu_item_click_listener do |menu_item|
+      @text_view.text = menu_item_title
+      toast menu_item.title
+    end
 
-  handle_options_item_selected do |menu_item|
-    toast menu_item.title
+    mi = menu.add('Action 2')
+    mi.icon = $package.R::drawable::get_ruboto_core
+    mi.set_on_menu_item_click_listener do |menu_item|
+      @text_view.text = menu_item.title
+      toast menu_item.title
+    end
+    true
   end
 ```
 
 h2. Redeploy your app
 
 ```
-jruby -S rake install:restart:clean
+rake install start
 ```
 
 After your app restarts, you should be able to press the menu button to diaply a menu.  Selecting any of the menu items should pop up a toast with the title of the menu item.
