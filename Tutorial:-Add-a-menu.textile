@@ -34,6 +34,7 @@ Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_acti
     menu.add('Action 1').set_on_menu_item_click_listener do |menu_item|
       @text_view.text = menu_item_title
       toast menu_item.title
+      true # Prevent other listeners from executing.
     end
 
     mi = menu.add('Action 2')
