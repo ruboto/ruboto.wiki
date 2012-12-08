@@ -4,7 +4,7 @@ Add a menu to a newly generated app.
 
 h2. Prerequisites
 
-You should have completed the [[Getting-started-with-Ruboto]] tutorial.  You can use an android device or the emulator to run your app.
+You should have completed the [[Getting started with Ruboto]] tutorial.  You can use an android device or the emulator to run your app.
 
 This tutorial has been tested on the following configurations
 
