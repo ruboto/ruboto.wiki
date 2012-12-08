@@ -1,4 +1,4 @@
-You're going to need a UI for that new Activity you've created. The standard method for creating UIs on Android is through an XML file that gets wrapped into a resource in your application at compile time. You could use that same method to add UI to you script-based application, but then you'd lose the dynamism of Ruby. Generally you'll want to build your UI through your Ruby script. This is very doable, but making the Android API calls to build a UI gets old fast. ruboto.rb provides a Ruby wrapper around all those Android API calls, providing a simple DSL for building your UI.
+You're going to need a UI for that new Activity you've created. The standard method for creating UIs on Android is through an XML file that gets wrapped into a resource in your application at compile time. You could use that same method to add UI to your Ruboto application, but then you'd lose the dynamism of Ruby. Generally you'll want to build your UI through your Ruby script. This is very doable, but making the Android API calls to build a UI gets old fast. ruboto/widget.rb provides a Ruby wrapper around all those Android API calls, providing a simple DSL for building your UI.
 
 Let's start by looking at the old way of doing things (still works if you want to do it). Our demo UI will be a simple single line EditText with a "Search" Button to its right. Below we'll add a ListView that we imagine would be filled in by the search.
 
@@ -15,47 +15,50 @@ java_import "android.view.ViewGroup"
 Then, at the time the UI elements are needed, we'll make all the Android API calls:
 
 ```ruby
-# The outer layout will fill the Activity screen
-outer_ll = LinearLayout.new($activity)
-outer_ll.orientation = LinearLayout::VERTICAL
-outer_ll.set_padding 5, 5, 5, 5
+  def onCreate(bundle)
+    super
+    # The outer layout will fill the Activity screen
+    outer_ll = LinearLayout.new($activity)
+    outer_ll.orientation = LinearLayout::VERTICAL
+    outer_ll.set_padding 5, 5, 5, 5
 
-# The inner layout will sit at the top of the outer layout
-inner_ll = LinearLayout.new($activity)
-outer_ll.add_view inner_ll 
-params = inner_ll.get_layout_params
-params.width = ViewGroup::LayoutParams::FILL_PARENT
-params.height = ViewGroup::LayoutParams::WRAP_CONTENT
+    # The inner layout will sit at the top of the outer layout
+    inner_ll = LinearLayout.new($activity)
+    outer_ll.add_view inner_ll 
+    params = inner_ll.get_layout_params
+    params.width = ViewGroup::LayoutParams::FILL_PARENT
+    params.height = ViewGroup::LayoutParams::WRAP_CONTENT
 
-# The search EditText will sit to the left of the inner layout
-search_et = EditText.new($activity)
-search_et.single_line = true
-search_et.hint = "Enter search criteria"
-inner_ll.add_view search_et
-params = search_et.get_layout_params
-params.width = ViewGroup::LayoutParams::FILL_PARENT
-params.height = ViewGroup::LayoutParams::WRAP_CONTENT
-params.weight = 1.0
+    # The search EditText will sit to the left of the inner layout
+    search_et = EditText.new($activity)
+    search_et.single_line = true
+    search_et.hint = "Enter search criteria"
+    inner_ll.add_view search_et
+    params = search_et.get_layout_params
+    params.width = ViewGroup::LayoutParams::FILL_PARENT
+    params.height = ViewGroup::LayoutParams::WRAP_CONTENT
+    params.weight = 1.0
 
-# The search Button will sit to the right of the inner layout
-search_b = Button.new($activity)
-search_b.text = "Search"
-search_b.on_click_listener = proc{|view| search_et.text = "do_something"} 
-inner_ll.add_view search_b
-params = search_b.get_layout_params
-params.width = ViewGroup::LayoutParams::WRAP_CONTENT
-params.height = ViewGroup::LayoutParams::WRAP_CONTENT
+    # The search Button will sit to the right of the inner layout
+    search_b = Button.new($activity)
+    search_b.text = "Search"
+    search_b.on_click_listener = proc{|view| search_et.text = "do_something"} 
+    inner_ll.add_view search_b
+    params = search_b.get_layout_params
+    params.width = ViewGroup::LayoutParams::WRAP_CONTENT
+    params.height = ViewGroup::LayoutParams::WRAP_CONTENT
 
-# The results ListView will sit below the inner layout
-results_lv = ListView.new($activity)
-## Set up the ListView contents
-outer_ll.add_view results_lv
-params = results_lv.get_layout_params
-params.width = ViewGroup::LayoutParams::FILL_PARENT
-params.height = ViewGroup::LayoutParams::FILL_PARENT
-params.weight = 1.0
+    # The results ListView will sit below the inner layout
+    results_lv = ListView.new($activity)
+    # Set up the ListView contents
+    outer_ll.add_view results_lv
+    params = results_lv.get_layout_params
+    params.width = ViewGroup::LayoutParams::FILL_PARENT
+    params.height = ViewGroup::LayoutParams::FILL_PARENT
+    params.weight = 1.0
 
-$activity.setContentView outer_ll
+    setContentView outer_ll
+  end
 ```
 
 You have to admit that the code above is hardly fun to write. There has to be a better way...the Ruboto way. We start by importing the widgets (ViewGroup comes in for free):
@@ -89,19 +92,19 @@ Better! Here's what's happening behind the scenes:
 + Layouts can take advantage of a block to add widgets created in the block as child views
 + The method or block returns the new widget so it can be sent to setContentView, used to addView, and/or captured in a variable.
 
-Remember, you can always do it the old way if needed. In older versions of ruboto.rb you needed to do this to add a default style to a widget constructor:
+Remember, you can always do it the old way if needed. In older versions of Ruboto you needed to do this to add a default style to a widget constructor:
 
 ```ruby
 Button.new($activity, nil, R::attr::buttonStyleSmall)
 ```
 
-Now (with ruboto.rb version 8) you can use the :default_style key:
+Now (with Ruboto version 0.8.0) you can use the :default_style key:
 
 ```ruby
 button :default_style => R::attr::buttonStyleSmall
 ```
 
-ruboto.rb version 8 also introduces two other new keys: :parent and :parent_index. Use these to force the parent and/or index within the parent's views. This comes in handy if you have stack problems due to view hierarchy depth: 
+Ruboto version 0.8.0 also introduces two other new keys: :parent and :parent_index. Use these to force the parent and/or index within the parent's views. This comes in handy if you have stack problems due to view hierarchy depth: 
 
 ```ruby
 linear_layout do
@@ -159,29 +162,28 @@ setContentView(ll)
 Here's a more complete script sample:
 
 ```ruby
-require "ruboto/activity"
 require "ruboto/widget"
 
 ruboto_import_widgets :EditText, :TextView, :Button, :LinearLayout
 
-$activity.start_ruboto_activity "$ruboto_demo" do
+class RubotoDemoActivity
   def on_create(bundle)
+    super
+    # Create a proc to act as the buttons's click listener
+    handle_click = proc do |view|
+      @tv.append "\n#{view.getText}"
+      @et.text = view.getText
+    end
     setContentView(
       linear_layout(:orientation => :vertical) do
         @et = edit_text
         linear_layout do
-          button :text => "Hello, World", :on_click_listener => @handle_click
-          button :text => "Hello, Ruboto", :on_click_listener => @handle_click
+          button :text => "Hello, World", :on_click_listener => handle_click
+          button :text => "Hello, Ruboto", :on_click_listener => handle_click
         end
         @tv = text_view :text => "Click buttons or menu items:"
       end
     )
-  end
-
-  # Create a proc to act as the buttons's click listener
-  @handle_click = proc do |view|
-    @tv.append "\n#{view.getText}"
-    @et.text = view.getText
   end
 end
 ```
