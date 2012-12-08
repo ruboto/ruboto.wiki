@@ -37,12 +37,13 @@ Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_acti
     end
 
     mi = menu.add('Action 2')
-    mi.icon = $package.R::drawable::get_ruboto_core
+    mi.set_icon $package.R::drawable::get_ruboto_core
     mi.set_on_menu_item_click_listener do |menu_item|
       @text_view.text = menu_item.title
       toast menu_item.title
+      true # Prevent other listeners from executing.
     end
-    true
+    true # Display the menu.
   end
 ```
 
