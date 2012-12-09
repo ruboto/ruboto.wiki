@@ -16,7 +16,7 @@ Read and follow
 keytool -genkey -v -keystore ~/android_market.keystore -alias android_market -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Edit **local.properties** and add properties for your keystone:
+Edit **local.properties** and add properties for your keystore:
 
 ```
 key.store=/home/uwe/android_market.keystore
