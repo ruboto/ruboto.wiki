@@ -2,7 +2,7 @@
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
 * [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]] - *Updated!*
-* [[Tutorial: Using Bundler]]
+* [[Tutorial: Using Bundler]] - *Updated for 0.10.0!*
 * [[Tutorial: Making a Spycam]] - *Updated for 0.8.1.dev!*
 * [[Publishing to the Market]] - *NEW!*
 * [[Tutorial: Using ViewInflater]] for XML GUIs - *NEW!*
