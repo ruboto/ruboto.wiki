@@ -8,8 +8,8 @@ You should have completed the [[Getting started with Ruboto]] tutorial.
 
 This tutorial has been tested with the following setups
 
-| Platform |   JDK    | Ruby |Ruboto Core|  ruboto  | Bundler |   Device    | API level |         Tester                 |
-|OS X 10.7 | 1.6.0_26 |  MRI |   0.4.1   |0.4.0.rc.1|  1.0.15 |HTC Desire HD|     10    | "donv":https://github.com/donv |
+| Platform |   JDK   |Ruby|Ruboto Core|ruboto|Bundler|  Device  |API level|       Tester                 |
+|OS X 10.8.2|1.7.0_10| MRI|   0.4.7   |0.10.0| 1.2.1 |Samsung S3|    15   |"donv":https://github.com/donv|
 
 h2. Create the app and install it
 
@@ -18,7 +18,7 @@ Connect your device or start the emulator.
 ```
 ruboto gen app --package org.ruboto.example.using_bundler
 cd using_bundler
-rake install restart
+rake install start
 ```
 
 You should see the standard "What hath Matz wrought?" screen.
@@ -32,17 +32,9 @@ h2. Install Bundler if it is not already present
 gem install bundler
 ```
 
-h2. Generate the bundler environment
-
-```
-bundle init
-```
-
-Rename **Gemfile** to **Gemfile.apk**.
-
 h2. Add the json gem to your environment
 
-Edit *Gemfile.apk* to this:
+Create a new file *Gemfile.apk* with the following content:
 
 ```ruby
 source "http://rubygems.org"
@@ -54,35 +46,44 @@ h2. Use the gem to encode and decode JSON strings
 Edit *src/using_bundler_activity.rb* to this:
 
 ```ruby
-require 'ruboto'
+require 'ruboto/widget'
+require 'ruboto/util/toast'
 require 'json'
 
 ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
 
-$activity.handle_create do |bundle|
-  setTitle 'Ruboto Bundler Example'
+class UsingBundlerActivity
+  def on_create(bundle)
+    setTitle 'Ruboto Bundler Example'
 
-  setup_content do
-    linear_layout :orientation => :vertical do
+    self.content_view = linear_layout :orientation => :vertical do
       text_view :text => 'Ruby structure:'
-      edit_text :text => '[{:a => 1}]', :id => 42
-      button :text => 'Encode', :id => 43
+      @ruby_text = edit_text :text => '[{:a => 1}]', :id => 42
+      button :text => 'Encode', :id => 43,
+          :on_click_listener => proc{convert_to_json}
       text_view :text => 'JSON string:'
-      edit_text :id => 44
-      button :text => 'Decode', :id => 45
+      @json_text = edit_text :id => 44
+      button :text => 'Decode', :id => 45,
+          :on_click_listener => proc{convert_to_ruby}
       text_view :text => 'Decoded:'
-      edit_text :id => 46
+      @decoded_text = edit_text :id => 46
     end
   end
 
-  handle_click do |view|
-    case view.id
-    when 43
-      find_view_by_id(44).text = JSON.generate(eval(find_view_by_id(42).text.to_s)) rescue toast($!.message)
-    when 45
-      find_view_by_id(46).text = JSON.parse(find_view_by_id(44).text.to_s).inspect rescue toast($!.message)
-    end
+  private
+
+  def convert_to_json
+    @json_text.text = JSON.generate(eval(@ruby_text.text.to_s))
+  rescue Exception
+    toast($!.message)
   end
+
+  def convert_to_ruby
+    @decoded_text.text = JSON.parse(@json_text.text.to_s).inspect
+  rescue Exception
+    toast($!.message)
+  end
+
 end
 ```
 
@@ -91,7 +92,7 @@ h2. Try it!
 Redeploy the application with new scripts
 
 ```
-rake install restart
+rake install start
 ```
 
 You should now be able to encode Ruby data structures to JSON when you click the "Encode" button, and decode JSON strings to Ruby structures when you click the "Decode" button.
