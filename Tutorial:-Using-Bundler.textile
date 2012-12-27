@@ -8,8 +8,8 @@ You should have completed the [[Getting started with Ruboto]] tutorial.
 
 This tutorial has been tested with the following setups
 
-| Platform |   JDK   |Ruby|Ruboto Core|ruboto|Bundler|  Device  |API level|       Tester                 |
-|OS X 10.8.2|1.7.0_10| MRI|   0.4.7   |0.10.0| 1.2.1 |Samsung S3|    15   |"donv":https://github.com/donv|
+| Platform |   JDK   |Ruby|Ruboto|Ruboto<br/>Core|Bundler|JSON<br/>gem| Device  |API level|       Tester                 |
+|OS X 10.8.2|1.7.0_10| MRI|0.10.0|   0.4.7   | 1.2.1|1.7.5|Samsung S3|   15   |"donv":https://github.com/donv|
 
 h2. Create the app and install it
 
