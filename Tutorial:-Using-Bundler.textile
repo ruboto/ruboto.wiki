@@ -58,15 +58,15 @@ class UsingBundlerActivity
 
     self.content_view = linear_layout :orientation => :vertical do
       text_view :text => 'Ruby structure:'
-      @ruby_text = edit_text :text => '[{:a => 1}]', :id => 42
-      button :text => 'Encode', :id => 43,
-          :on_click_listener => proc{convert_to_json}
+      @ruby_text = edit_text :text => '[{:a => 1}]'
+      button :text => 'Encode', :on_click_listener => proc{convert_to_json}
+
       text_view :text => 'JSON string:'
-      @json_text = edit_text :id => 44
-      button :text => 'Decode', :id => 45,
-          :on_click_listener => proc{convert_to_ruby}
+      @json_text = edit_text
+      button :text => 'Decode', :on_click_listener => proc{convert_to_ruby}
+
       text_view :text => 'Decoded:'
-      @decoded_text = edit_text :id => 46
+      @decoded_text = edit_text
     end
   end
 
