@@ -17,7 +17,7 @@ All the automated tests should be green.  Tests are run with `./run_tests.sh` or
 
 ### Release doc
 
-Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the ```release_docs```rake task.  *Before generating the release docs update the general description of the release.*  Example:  https://github.com/ruboto/ruboto/issues/milestones/16/edit
+Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the ```release_docs```rake task.  **Before generating the release docs update the general description and date of the release.**  Example:  https://github.com/ruboto/ruboto/issues/milestones/16/edit
 
 ```
 rake release_docs
