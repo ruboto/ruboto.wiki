@@ -1,5 +1,3 @@
-Subject: [ANN] Ruboto 0.10.1 released!
-
 The Ruboto team is proud to announce the release of Ruboto 0.10.1.
 
 Ruboto (JRuby on Android) is a platform for developing full stand-alone apps for
