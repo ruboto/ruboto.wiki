@@ -6,8 +6,8 @@
 * [[Using Activities and Intents]] - _Updated_
 * [[Building a UI]] - *Updated for 0.10.0*
 * [[Using Services and BroadcastReceivers]] - _Coming Soon_
-* [[Generating classes for callbacks]] - _Updated_
-* [[Using Ruboto IRB to jump start development]] - _New!_
+* [[Generating classes for callbacks]] - *Updated for 0.10.0*
+* [[Using Ruboto IRB to jump start development]]
 
 ## Using Ruboto
 * [[Tutorials and Examples]]
