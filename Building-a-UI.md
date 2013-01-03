@@ -18,19 +18,19 @@ Then, at the time the UI elements are needed, we'll make all the Android API cal
   def onCreate(bundle)
     super
     # The outer layout will fill the Activity screen
-    outer_ll = LinearLayout.new($activity)
+    outer_ll = LinearLayout.new(@ruboto_java_instance)
     outer_ll.orientation = LinearLayout::VERTICAL
     outer_ll.set_padding 5, 5, 5, 5
 
     # The inner layout will sit at the top of the outer layout
-    inner_ll = LinearLayout.new($activity)
+    inner_ll = LinearLayout.new(@ruboto_java_instance)
     outer_ll.add_view inner_ll 
     params = inner_ll.get_layout_params
     params.width = ViewGroup::LayoutParams::FILL_PARENT
     params.height = ViewGroup::LayoutParams::WRAP_CONTENT
 
     # The search EditText will sit to the left of the inner layout
-    search_et = EditText.new($activity)
+    search_et = EditText.new(@ruboto_java_instance)
     search_et.single_line = true
     search_et.hint = "Enter search criteria"
     inner_ll.add_view search_et
@@ -40,7 +40,7 @@ Then, at the time the UI elements are needed, we'll make all the Android API cal
     params.weight = 1.0
 
     # The search Button will sit to the right of the inner layout
-    search_b = Button.new($activity)
+    search_b = Button.new(@ruboto_java_instance)
     search_b.text = "Search"
     search_b.on_click_listener = proc{|view| search_et.text = "do_something"} 
     inner_ll.add_view search_b
@@ -49,7 +49,7 @@ Then, at the time the UI elements are needed, we'll make all the Android API cal
     params.height = ViewGroup::LayoutParams::WRAP_CONTENT
 
     # The results ListView will sit below the inner layout
-    results_lv = ListView.new($activity)
+    results_lv = ListView.new(@ruboto_java_instance)
     # Set up the ListView contents
     outer_ll.add_view results_lv
     params = results_lv.get_layout_params
@@ -95,7 +95,7 @@ Better! Here's what's happening behind the scenes:
 Remember, you can always do it the old way if needed. In older versions of Ruboto you needed to do this to add a default style to a widget constructor:
 
 ```ruby
-Button.new($activity, nil, R::attr::buttonStyleSmall)
+Button.new(@ruboto_java_instance, nil, R::attr::buttonStyleSmall)
 ```
 
 Now (with Ruboto version 0.8.0) you can use the :default_style key:
