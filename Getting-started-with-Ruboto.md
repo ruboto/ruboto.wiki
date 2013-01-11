@@ -6,6 +6,7 @@ You should be familiar with the command line of your system.  This tutorial has 
 
 **Platform** | **JDK**  |**JRuby**| **ruboto**|**ant**|**Device**|**API level**|**Tester**|
 ------------ |----------|---------|-----------|-------|----------|-------------|----------|
+  OS X       | 1.6.0_37 | 1.6.7   | 0.10.1    | 1.8.2 | emulator | android-16  |[0rca](https://github.com/0rca)|
 Gentoo       | 1.7.0_03  |  1.6.7  | 0.5.4     | 1.8.1 | emulator | android-7   |[jinleileiking](https://github.com/jinleileiking)|
   OS X       | 1.6.0_29 |1.7.0.dev| 0.5.2.rc.1| 1.8.2 | emulator | android-10  |[donv](https://github.com/donv)|
 Ubuntu 11.10 | 1.6.0_23   |  1.6.5  | 0.5.1     | 1.8.2 |Chromebook| android-12  |rscottm|
