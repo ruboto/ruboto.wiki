@@ -2,12 +2,12 @@
 
      ruboto gen app ...
 
-* Creates a directory
 * Generates an Android app
-* Copies key org.ruboto classes into src
-* Generates RubotoActivity's callbacks based on requested API levels
 * Creates a new Activity to be used by the launcher
-* Edits AndroidManifest.xml
+* Copies icons, ruboto scripts, java classes, and rake files
+* Generates RubotoActivity (Service and BroadcastReceiver) callbacks based on requested API levels
+* Edits AndroidManifest.xml to set API levels and add Activities and Service
+* Creates tests
 * More soon...
 
 ## Build
