@@ -11,6 +11,7 @@
 * Creates tests
 
 ## Build
+* Coming soon...
 
 ## Start up
 
@@ -32,7 +33,7 @@
 ### RubotoActivity
 * The superclass EntryPointActivity
 * Primarily responsible for allowing a specific Activity instance to interact with its counterpart in JRuby
-* If JRuby has is initialized, RubotoActivity use ScriptLauncer to run the specified script (specified in NewDemoActivity at start up)
+* If JRuby has is initialized, RubotoActivity use ScriptLoader to run the specified script (specified in NewDemoActivity at start up)
 * The bulk of the code in RubotoActivity is generated (based on API levels by the ruboto call) to allow callbacks (methods starting with "on") to call into the JRuby counterpart (using JRubyAdapter)
 * RubotoActivity is also defined in the Android Manifest and used by scripts needing additional activities.
 
@@ -56,6 +57,15 @@
     * Does some additional configuration (e.g., current directory)
     * Sets the $package_name global variable
 
-### ScriptLauncher
+### ScriptLoader
+* Manages the loading a script and setting up a JRuby companion instance
+* Calls on_create on the JRuby instance 
 
 ### new_demo_activity.rb
+* This is the default script generated for the NewDemoActivity by the ruboto call
+* Exists in the src directory of the app, and the root of the apk
+* Defined as the script to be loaded by NewDemoActivity in onCreate
+* Loaded by ScriptLoader after JRuby is initialized
+* Defines a Ruby class called NewDemoActivity
+* An instance of this class becomes the companion to the Java instance of NewDemoActivity
+* Start to customize your app by modifying the contents of this script
