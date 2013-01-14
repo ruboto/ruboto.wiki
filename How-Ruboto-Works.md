@@ -38,6 +38,7 @@
 
 ### RubotoActivity
 * The superclass EntryPointActivity is RubotoActivity
+* This class is primarily responsible for allowing a specific Activity instance to interact with counterpart in JRuby
 
 ### JRubyAdapter
 
