@@ -41,5 +41,20 @@
 * This class is primarily responsible for allowing a specific Activity instance to interact with counterpart in JRuby
 
 ### JRubyAdapter
+* This class wraps and exclusively interacts with JRuby's ScriptingContainer
+* Because JRuby may come from within the current apk or from RubotoCore, interaction with the ScriptingContainer occurrs through Java reflection
+* JRubyAdapter does three things:
+    * Facilitates some configuration of the ScriptingContainer (e.g., output, path)
+    * Location and start up of the ScriptingContainer
+    * Running scripts or calling methods within the ScriptingContainer
+* The method responsible for getting the ScriptingContainer up and running is setUpJRuby. It does the following:
+    * Sets some System properties to configure JRuby
+    * Looks for the ScriptingContainer in the current apk
+    * If not found, looks for ScriptingContainer in a package called org.ruboto.core
+    * Starts the ScriptingContainer
+    * Does some additional configuration (e.g., current directory)
+    * Sets the $package_name global variable
 
 ### ScriptLauncher
+
+### new_demo_activity.rb
