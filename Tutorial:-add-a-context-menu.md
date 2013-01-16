@@ -16,8 +16,8 @@ This tutorial has been tested on the following configurations
 ## Create the app and run it
 
 ```bash
-ruboto gen app --package org.ruboto.examples.menu_example
-cd menu_example
+ruboto gen app --package org.ruboto.examples.context_menu_example
+cd context_menu_example
 rake install start
 ```
 You should now see the familiar "What hath Matz wrought?".
@@ -27,14 +27,22 @@ You should now see the familiar "What hath Matz wrought?".
 
 ## Add the menu
 
-Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following method:
+Add a callback for opening the menu.  Edit the *assets/scripts/context_menu_example_activity.rb*, and add the following method:
 
 ```ruby
 def onCreateContextMenu(menu, v, menuInfo)
   super
   menu.header_title = 'Context Menu'
-  menu.add(0, v.id, 0, 'Action 1')
-  menu.add(0, v.id, 0, 'Action 2')
+  menu.add(0, v.id, 0, 'Action 1').setOnMenuItemClickListener do |menu_item|
+    @text_view.text = menu_item.title
+    toast menu_item.title
+    true # Prevent other listeners from executing.
+  end
+  menu.add(0, v.id, 0, 'Action 2').setOnMenuItemClickListener do |menu_item|
+    @text_view.text = menu_item.title
+    toast menu_item.title
+    true # Prevent other listeners from executing.
+  end
 end
 ```
 
@@ -44,4 +52,4 @@ end
 rake install start
 ```
 
-After your app restarts, you should be able to press the menu button to diaply a menu.  Selecting any of the menu items should pop up a toast with the title of the menu item.
+After your app restarts, you should be able to long press the button to display a context menu.  Selecting any of the menu items should pop up a toast with the title of the menu item.
