@@ -29,23 +29,13 @@ You should now see the familiar "What hath Matz wrought?".
 
 Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following method:
 
-```Ruby
-  def on_create_options_menu(menu)
-    menu.add('Action 1').set_on_menu_item_click_listener do |menu_item|
-      @text_view.text = menu_item_title
-      toast menu_item.title
-      true # Prevent other listeners from executing.
-    end
-
-    mi = menu.add('Action 2')
-    mi.set_icon $package.R::drawable::get_ruboto_core
-    mi.set_on_menu_item_click_listener do |menu_item|
-      @text_view.text = menu_item.title
-      toast menu_item.title
-      true # Prevent other listeners from executing.
-    end
-    true # Display the menu.
-  end
+```ruby
+def onCreateContextMenu(menu, v, menuInfo)
+  super
+  menu.header_title = 'Context Menu'
+  menu.add(0, v.id, 0, 'Action 1')
+  menu.add(0, v.id, 0, 'Action 2')
+end
 ```
 
 ## Redeploy your app
