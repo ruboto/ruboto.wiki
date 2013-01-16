@@ -48,7 +48,7 @@ end
 
 ## Enable the context menu for the button
 
-Add the following line to the end of the ```on_create```method:
+Add the following line to the end of the ```on_create```method, just before the rescue block:
 
 ```ruby
 registerForContextMenu(findViewById(43))
