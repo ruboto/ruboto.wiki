@@ -27,7 +27,7 @@ You should now see the familiar "What hath Matz wrought?".
 
 ## Add the menu
 
-Add a callback for opening the menu.  Edit the *src/context_menu_example_activity.rb*, and add the following method:
+Add a callback for opening the menu.  Edit the *src/context_menu_example_activity.rb*, and add the following method **before** the **private** statement:
 
 ```ruby
 def onCreateContextMenu(menu, v, menuInfo)
