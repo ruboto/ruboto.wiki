@@ -15,7 +15,7 @@ This tutorial has been tested on the following configurations
 
 ## Create the app and run it
 
-```
+```bash
 ruboto gen app --package org.ruboto.examples.menu_example
 cd menu_example
 rake install start
@@ -29,7 +29,7 @@ You should now see the familiar "What hath Matz wrought?".
 
 Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following method:
 
-```
+```Ruby
   def on_create_options_menu(menu)
     menu.add('Action 1').set_on_menu_item_click_listener do |menu_item|
       @text_view.text = menu_item_title
@@ -50,7 +50,7 @@ Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_acti
 
 ## Redeploy your app
 
-```
+```bash
 rake install start
 ```
 
