@@ -8,10 +8,9 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  You can
 
 This tutorial has been tested on the following configurations
 
-|_.ruboto     |_.jruby-jars|_.Device         |_.api-level|
-|    0.10.0   |    1.7.1   |Samsung Galaxy S3|     15    |
-|    0.10.0   |    1.7.1   |Emulator         |     15    |
-|    0.10.0   |    1.7.1   |Emulator         |     10    |
+ Platform  |    JDK   |  ant  |   Ruby   |ruboto|RubotoCore| Device          | API level | Tester |
+-----------|----------|-------|----------|------|----------|:---------------:|-----------|--------|
+OS X 10.8.2| 1.7.0_10 | 1.8.2 |MRI 1.8.7 |0.10.1|  0.5.2   |Samsung Galaxy S3| android-15|[donv](https://github.com/donv)|
 
 ## Create the app and run it
 
