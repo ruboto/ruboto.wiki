@@ -1,6 +1,6 @@
 ## Goal
 
-Add a menu to a newly generated app.
+Add a long click context menu to a newly generated app.
 
 ## Prerequisites
 
