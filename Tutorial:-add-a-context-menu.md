@@ -46,6 +46,14 @@ def onCreateContextMenu(menu, v, menuInfo)
 end
 ```
 
+## Enable the context menu for the button
+
+Add the following line to the end of the ```on_create```method:
+
+```ruby
+registerForContextMenu(findViewById(43))
+```
+
 ## Redeploy your app
 
 ```bash
