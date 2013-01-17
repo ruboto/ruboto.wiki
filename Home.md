@@ -1,9 +1,10 @@
 # Welcome to the Ruboto wiki!
 
 ## Getting Started
-* [[FAQ]]
+* [[What Is Ruboto?]] - _Coming Soon_
 * [[Setting Up a Ruboto Development Environment]]
 * [[How Ruboto Works]] - _Started...more soon_
+* [[FAQ]]
 * [[Using Activities and Intents]] - _Updated_
 * [[Building a UI]] - *Updated for 0.10.0*
 * [[Using Services and BroadcastReceivers]] - _Coming Soon_
