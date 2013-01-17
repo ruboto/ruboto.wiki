@@ -1,4 +1,4 @@
-# Getting started with Ruboto
+# Setting Up a Ruboto Development Environment
 
 ## Prerequisites
 
