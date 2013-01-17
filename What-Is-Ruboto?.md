@@ -1,3 +1,5 @@
+_This is a rough sketch of what we plan to do here. Please stay tuned._
+
 ##Introduction
 
 Ruboto allows you to write programs for Android devices simply and easily using the JRuby language rather than the much more complex and wordy Android Java. Also, Android applications have a complex structure that can be daunting for the newcomer but Ruboto takes care of this by creating the proper application structure with just a minimum of information from you.
@@ -14,11 +16,11 @@ If you are testing your Ruboto apps on the Android emulator you will be free to 
 
 ###Creating your Ruboto app is as simple as executing
 
-<give the full ruboto gen app code with every option and then explain the options and defaults>
-<explain what options the user has for her/his package name - I still don't know - and how this affects the directory structure>
+_give the full ruboto gen app code with every option and then explain the options and defaults_
+_explain what options the user has for her/his package name - I still don't know - and how this affects the directory structure_
 
-<I had a problem with the default target which didn't work with my phone - but the fact that
-there was a default hadn't been mentioned, or how to change it>
+_I had a problem with the default target which didn't work with my phone - but the fact that
+there was a default hadn't been mentioned, or how to change it_
 
 ###What happens
 
@@ -32,14 +34,14 @@ When generating your application Ruboto also creates a series of Java files in /
 
 ###Trying out your application
 
-<instructions for building and deploying the basic application with as much hand-holding as possible>
+_instructions for building and deploying the basic application with as much hand-holding as possible_
 
 Extending the basic application to include your own code
 
-<some simple and easily understood examples of modifying the app to do other stuff - with the emphasis on clarity andsimplicity>
+_some simple and easily understood examples of modifying the app to do other stuff - with the emphasis on clarity andsimplicity_
 
-<advice about how to develop your app with several .rb files (as is common with JRuby)>
+_advice about how to develop your app with several .rb files (as is common with JRuby)_
 
-<advice about including Gems in your app - including the sorts of thing that might be inappropriate>
+_advice about including Gems in your app - including the sorts of thing that might be inappropriate_
 
-<advice about including jarfiles in your app>
+_advice about including jarfiles in your app_
