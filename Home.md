@@ -2,7 +2,7 @@
 
 ## Getting Started
 * [[FAQ]]
-* [[Getting started with Ruboto]]
+* [[Setting Up a Ruboto Development Environment]]
 * [[How Ruboto Works]] - _Started...more soon_
 * [[Using Activities and Intents]] - _Updated_
 * [[Building a UI]] - *Updated for 0.10.0*
