@@ -10,6 +10,7 @@ This tutorial has been tested with the following setups
 
 | Platform |   JDK   |Ruby|Ruboto|Ruboto<br/>Core|Bundler|JSON<br/>gem| Device  |API level|       Tester                 |
 |OS X 10.8.2|1.7.0_10| MRI|0.10.0|   0.4.7   | 1.2.1|1.7.5|Samsung S3|   15   |"donv":https://github.com/donv|
+| Ubuntu 12.04.1 | 1.6.0_24 | JRuby 1.7.2 | 0.10.1 | 0.5.2 | 1.2.3 | 1.7.6 | Lenovo P700 | 15 | "rystraum":https://github.com/rystraum|
 
 h2. Create the app and install it
 
@@ -49,6 +50,7 @@ Edit *src/using_bundler_activity.rb* to this:
 require 'ruboto/widget'
 require 'ruboto/util/toast'
 require 'json'
+# require 'json/pure' # uncomment this line and comment require 'json' if you get uninitialized constant JSON::Ext::Parser errors
 
 ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
 
