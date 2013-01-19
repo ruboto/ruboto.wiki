@@ -11,6 +11,7 @@ This tutorial has been tested on the following configurations
  Platform  |    JDK   |  ant  |   Ruby   |ruboto|RubotoCore| Device          | API level | Tester |
 -----------|----------|-------|----------|------|----------|:---------------:|-----------|--------|
 OS X 10.8.2| 1.7.0_10 | 1.8.2 |MRI 1.8.7 |0.10.1|  0.5.2   |Samsung Galaxy S3| android-15|[donv](https://github.com/donv)|
+Ubuntu 12.04.1 | 1.6.0_24 | 1.8.2 | JRuby 1.7.2 | 0.10.1 | 0.5.2 | Lenovo P700 | android-15 | [rystraum](https://github.com/rystraum)|
 
 ## Create the app and run it
 
@@ -31,7 +32,7 @@ Add a callback for opening the menu.  Edit the *src/context_menu_example_activit
 ```ruby
 def onCreateContextMenu(menu, v, menuInfo)
   super
-  menu.header_title = 'Context Menu'
+  # menu.header_title = 'Context Menu' # temporarily commented as it causes no method errors in some installations
   menu.add(0, v.id, 0, 'Action 1').setOnMenuItemClickListener do |menu_item|
     @text_view.text = menu_item.title
     toast menu_item.title
