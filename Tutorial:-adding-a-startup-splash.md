@@ -27,8 +27,13 @@ You should see the standard "What hath Matz wrought?" screen.
 
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
-## Add a splash screen
-First, pick up your favourite image for your splash screen. Place it in the res/drawable/ directory. e.g. splash.png  
+## Choose image
+To display a splash screen, you will have to prepare a suitable image for it. Here I use Ruboto logo for example.
+![Ruboto logo](https://raw.github.com/ruboto/ruboto/master/icons/ruboto-logo_512x512.png)
+
+When you have got your favourite image. Place it in your project as res/drawable/splash.png
+
+## Add a splash screen 
 Ruboto has a built in XML-based splash function. So you can directly use it by adding res/layout/splash.xml. 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
