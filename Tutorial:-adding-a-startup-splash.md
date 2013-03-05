@@ -36,6 +36,10 @@ ruboto gen class Activity --name=ButterflyActivity
 Edit *src/splash_activity.rb* to this:
 
 ```ruby
+require 'ruboto/widget'
+
+ruboto_import_widgets :ImageView, :LinearLayout
+
 class SplashActivity
   def on_create(bundle)
     super
