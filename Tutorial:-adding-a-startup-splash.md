@@ -28,7 +28,8 @@ You should see the standard "What hath Matz wrought?" screen.
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 ## Add a splash screen
-Ruboto has a built in XML-based splash function. So you can directly use it by adding res/layout/splash.xml.
+First, pick up your favourite image for your splash screen. Place it in the res/drawable/ directory. e.g. splash.png  
+Ruboto has a built in XML-based splash function. So you can directly use it by adding res/layout/splash.xml. 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
@@ -42,7 +43,7 @@ Ruboto has a built in XML-based splash function. So you can directly use it by a
 <ImageView
     android:layout_width="fill_parent" 
     android:layout_height="fill_parent"
-    android:src="@drawable/ic_launcher"
+    android:src="@drawable/splash"  <!--Specify your splash image here-->
     android:scaleType="fitCenter"
     android:layout_weight="1"
 />
@@ -55,7 +56,7 @@ Ruboto has a built in XML-based splash function. So you can directly use it by a
 </LinearLayout>
 
 ```
-And we have a default splash image res/drawable-(h,m,l)dpi/ic_launcher.png. You can replace it if you want.
+
 
 ## Try it!
 
