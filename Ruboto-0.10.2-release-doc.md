@@ -7,12 +7,12 @@ APIs of Android, Java, and Ruby are available to you using the Ruby language.
 
 New in version 0.10.2:
 
-In this release we update to JRuby 1.7.3 and fix and improve the integration with the Android tooling.
+In this release we update to JRuby 1.7.3 and improve the integration with the Android tooling.
 
 Features:
 
 * Issue #334 Allow setting color values using a hexadecimal literal like 0xFFB90706
-* Issue #346 Automatically increase heap size used by the dx tool to 3G
+* Issue #346 Automatically increase heap size used by the dx tool to 2560M
 * Issue #354 Install Java versions of gems when using MRI or Rubinius
 
 Bugfixes:
