@@ -1,8 +1,8 @@
-h2. Goal
+##  Goal
 
 Display a splash screen when startup
 
-h2. Prerequisites
+## Prerequisites
 
 You should have completed the [[Getting started with Ruboto]] tutorial.
 
@@ -13,7 +13,7 @@ This tutorial has been tested with the following setups
 |ArchLinux|openjdk 7.u13_2.3.7-2| 1.9.3|0.10.1|  0.5.2   |Sony Xperia SL|   16 |[Nyangawa](https://github.com/Nyangawa)|
 
 
-h2. Create the app and install it
+## Create the app and install it
 
 Connect your device or start the emulator.
 
@@ -28,7 +28,7 @@ You should see the standard "What hath Matz wrought?" screen.
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 
-h2. Generate our main activity after splash
+## Generate our main activity after splash
 ```
 ruboto gen class Activity --name=ButterflyActivity
 ```
@@ -57,7 +57,7 @@ end
 ```
 So that our splash will last for 5 seconds. And please don't forget to put a splash image in *res/drawable/* and rename it as *splash.png*
 
-h2. Set splash to fullscreen
+## Set splash to fullscreen
 
 Edit *AndroidManifest.xml*:
 
@@ -67,7 +67,7 @@ Edit *AndroidManifest.xml*:
 ```
 Add *android:theme="@android:style/Theme.NoTitleBar.Fullscreen* in your SplashActivity, now it will be fullscreen.
 
-h2. Try it!
+## Try it!
 
 Redeploy the application with new scripts
 
