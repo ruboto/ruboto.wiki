@@ -1,5 +1,3 @@
-Subject: [ANN] Ruboto 0.10.2 released!
-
 The Ruboto team is proud to announce the release of Ruboto 0.10.2.
 
 Ruboto (JRuby on Android) is a platform for developing full stand-alone apps for
@@ -9,7 +7,7 @@ APIs of Android, Java, and Ruby are available to you using the Ruby language.
 
 New in version 0.10.2:
 
-In this release we update to JRuby 1.7.2 and remove support for JRuby 1.6.8 and older.
+In this release we update to JRuby 1.7.3 and fix and improve the integration with the Android tooling.
 
 Features:
 
