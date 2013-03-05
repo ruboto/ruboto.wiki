@@ -1,3 +1,4 @@
+* [[ruboto 0.10.2 release doc]]
 * [[ruboto 0.10.1 release doc]]
 * [[ruboto 0.10.0 release doc]]
 * [[ruboto 0.9.0 release doc]]
