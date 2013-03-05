@@ -1,4 +1,4 @@
-* [[Tutorial: Adding a startup splash]] - *WANTED!*
+* [[Tutorial: Adding a startup splash]] - *Updated!*
 * [[Tutorial: Detect and display the connected WIFI network]] - *Updated!*
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
 * [[Example: Spinner]]
