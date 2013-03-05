@@ -7,7 +7,7 @@ APIs of Android, Java, and Ruby are available to you using the Ruby language.
 
 New in version 0.10.2:
 
-In this release we update to JRuby 1.7.3 and improve the integration with the Android tooling.
+In this release we update to JRuby 1.7.3 and improve the integration with the Android tooling.  Also, we have started a matrix build at Travis CI to hopefully ensure compatibility with more devices.
 
 Features:
 
