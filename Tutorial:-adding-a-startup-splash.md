@@ -43,7 +43,7 @@ Ruboto has a built in XML-based splash function. So you can directly use it by a
     android:layout_height="fill_parent"
     android:orientation="vertical"
     android:gravity="center_horizontal|center_vertical"
-    android:background="#ffffff"
+    android:background="#30587c"
 >
 <!--Specify your splash image here-->
 <ImageView
