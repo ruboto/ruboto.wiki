@@ -15,6 +15,9 @@ All TODO/FIXME should be reviewed and either removed, fixed, or postponed.
 ### Automated tests
 All the automated tests should be green.  Tests are run with `./run_tests.sh` or `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
 
+#### New!
+A matrix build has been set up at https://travis-ci.org/ruboto/ruboto .
+
 ### Release doc
 
 Create a wiki page for the release doc of the release and link to it from [[Release-docs]].  You can generate a text version of the release doc with the ```release_docs```rake task.  **Before generating the release docs update the general description and date of the release.**  Example:  https://github.com/ruboto/ruboto/issues/milestones/16/edit
