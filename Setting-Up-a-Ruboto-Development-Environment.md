@@ -111,7 +111,7 @@ and we can even automatically start the app for you:
 
 If you want the application completely reinstalled use:
 
-    rake install:clean start
+    rake reinstall
 
 ### Run the .apk
 
