@@ -99,3 +99,4 @@ Release announcement should be posted on
 * Ruby lang mailing list?
 * [reddit](http://www.reddit.com/r/ruby/submit?title=Ruboto+%28JRuby+on+Android%29+x.x.x+released!+Adds+support+for+Android+4.1.&url=https://github.com/ruboto/ruboto/wiki/Ruboto-x.x.x-release-doc) (make sure you submit a **public** link like the wiki release doc)
 * Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) link to the wiki release doc
+* Add a blog post in ruboto.github.com
