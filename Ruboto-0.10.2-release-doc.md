@@ -14,6 +14,7 @@ Features:
 * Issue #334 Allow setting color values using a hexadecimal literal like 0xFFB90706
 * Issue #346 Automatically increase heap size used by the dx tool to 2560M
 * Issue #354 Install Java versions of gems when using MRI or Rubinius
+* Issue #365 Start appropriate emulator with "rake emulator"
 
 Bugfixes:
 
@@ -29,10 +30,19 @@ Internal:
 
 Support:
 
+* Issue #306 rake publish not using $RUBOTO_KEYSTORE
 * Issue #316 rake install often gets stuck on Installing...
 * Issue #322 on_create called on rotate, erasing data
 * Issue #356 Project fails to compile when jruby-jars is included.
 * Issue #360 error when creating a project
+
+Documentation:
+
+* Issue #347 Write a tutorial for adding a startup splash
+
+Pull requests:
+
+* Issue #362 installing ruboto on ubuntu 12.04
 
 You can find a complete list of issues here:
 
@@ -51,7 +61,7 @@ To create a project do
     ruboto gen app --package <your.package.name>
 
 
-You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki/Getting-started-with-Ruboto
+You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki
 
 If you have any problems or questions, come see us at http://ruboto.org/
 
