@@ -14,5 +14,6 @@
 * [[Tutorial: Add a menu]] - *Updated for 0.10.0!*
 * [[Tutorial: Add a context menu]] - *NEW!*
 * [[Tutorial: Make a widget]] - *NEW!*
+* [[Tutorial: Debugging]] - *WANTED!*
 
 We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
