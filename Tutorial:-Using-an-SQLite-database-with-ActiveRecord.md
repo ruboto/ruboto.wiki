@@ -31,7 +31,7 @@ Create a new file **Gemfile.apk**, and add the following:
 ```
 source "http://rubygems.org"
 
-gem 'activerecord', '~>3.2.11'
+gem 'activerecord', '~>3.1.11'
 gem 'activerecord-jdbc-adapter', '1.2.2.1'
 gem 'activerecord-jdbcsqlite3-adapter'
 gem 'sqldroid', '~>1.0.0.RC7'
