@@ -43,41 +43,6 @@ Build, install, and start the application:
 rake update_scripts:restart
 ```
 
-## Configure load path
-
-Create a new file **src/config.rb**, and add the following:
-
-```ruby
-require 'ruboto/util/stack'
-require 'fileutils'
-
-SRC_DIR       = 'file:' + $activity.package_manager.getApplicationInfo($package_name, 0).sourceDir + '!/'
-DATA_DIR      = $activity.files_dir.path
-
-with_large_stack(:name => 'load active support'){require 'active_support'}
-with_large_stack(:name => 'load dependecies'){require 'active_support/dependencies'}
-
-if sdcard = $activity.get_external_files_dir(nil)
-  $: << "#{sdcard.path}/scripts"
-  ActiveSupport::Dependencies.autoload_paths << "#{sdcard.path}/scripts"
-end
-
-$: << SRC_DIR
-ActiveSupport::Dependencies.autoload_paths << SRC_DIR
-```
-
-Then add this line just below the top of **src/sqlite_ar_activity.rb**:
-
-```
-require 'config'
-```
-
-Do a full build and install the application:
-
-```
-rake update_scripts:restart
-```
-
 
 ## Configure database
 
@@ -121,63 +86,44 @@ Create a new file **src/database.rb**
 
 ```ruby
 require 'active_record'
-require	'android_logger'
+require 'android_logger'
 
-ENVIRONMENT = 'production'
-DB_DIR = "#{DATA_DIR}/sqlite-#{ENVIRONMENT}"
-ActiveRecord::Base.logger = AndroidLogger
+class Database
+  def self.setup(context)
+    ActiveRecord::Base.logger = AndroidLogger
 
-connection_options = {
-  :adapter => 'jdbcsqlite3',
-  :driver   => 'org.sqldroid.SQLDroidDriver',
-  :url      => "jdbc:sqldroid:#{DB_DIR}",
-  :database => DB_DIR,
-  :pool     => 30,
-  :timeout => 25000,
-}
+    db_dir = "#{context.files_dir.path}/my_db.sqlite"
+    connection_options = {
+        :adapter => 'jdbcsqlite3',
+        :driver => 'org.sqldroid.SQLDroidDriver',
+        :url => "jdbc:sqldroid:#{db_dir}",
+        :database => db_dir,
+        :pool => 30,
+        :timeout => 25000,
+    }
 
-ActiveRecord::Base.configurations = {
-  ENVIRONMENT => connection_options,
-}
+    ActiveRecord::Base.configurations = {
+        :production => connection_options,
+    }
 
-ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[ENVIRONMENT])
-```
+    ActiveRecord::Base.establish_connection(ActiveRecord::Base.configurations[:production])
+  end
 
-Load the file at the end of **src/config.rb**
-
-```ruby
-with_large_stack{require 'database'}
-```
-
-Do a full build and install the application:
-
-```
-rake update_scripts:restart
-```
-
-This will take a while.
-
-
-
-## Add migrations
-
-Create a new file **src/migrate.rb**
-
-```ruby
-MIGRATION_PATH = File.expand_path("#{SRC_DIR}/migrate")
-puts "Looking for migration scripts in #{MIGRATION_PATH}"
-migrator = ActiveRecord::Migrator.new(:up, MIGRATION_PATH)
-if migrator.pending_migrations.size > 0
-  puts "Found #{migrator.pending_migrations.size} migrations."
-  migrator.migrate
+  def self.migrate(context)
+    src_dir = 'file:' + context.package_manager.getApplicationInfo($package_name, 0).sourceDir + '!/'
+    migration_path = File.expand_path("#{src_dir}/migrate")
+    puts "Looking for migration scripts in #{migration_path}"
+    migrator = ActiveRecord::Migrator.new(:up, migration_path)
+    if migrator.pending_migrations.size > 0
+      puts "Found #{migrator.pending_migrations.size} migrations."
+      migrator.migrate
+    end
+  end
 end
 ```
 
-Load the file at the end of **src/config.rb**
 
-```ruby
-with_large_stack{require 'migrate'}
-```
+## Add migrations
 
 Create a new file in **src/migrate/001_create_people.rb**
 
@@ -198,15 +144,6 @@ class CreatePeople < ActiveRecord::Migration
 end
 ```
 
-Do a full build and install the application:
-
-```
-rake update_scripts:restart
-```
-
-This will take a while.
-
-
 
 ## Add data and display table
 
@@ -224,29 +161,44 @@ Edit **src/sqlite_ar_activity.rb** to
 ```ruby
 require 'ruboto/widget'
 require 'ruboto/util/stack'
-require 'config'
 
 ruboto_import_widgets :LinearLayout, :ListView
 
 class SqliteArActivity
-  def on_create(bundle)
+  def onCreate(bundle)
+    super
     setTitle 'People'
 
     self.content_view = linear_layout :orientation => :vertical do
-      with_large_stack{@people = Person.order(:name).all}
-      @list_view = list_view :list => @people.map{|s| s.name}
+      @list_view = list_view :list => []
     end
   end
-end
-  
-with_large_stack do
-  Person.delete_all
-  Person.create :name => 'Charles Oliver Nutter'
-  Person.create :name => 'Jan Berkel'
-  Person.create :name => 'Scott Moyer'
-  Person.create :name => 'Daniel Jackoway'
-  Person.create :name => 'Uwe Kubosch'
-  Person.create :name => 'Roberto Gonzalez'
+
+  def onResume
+    super
+    dialog = android.app.ProgressDialog.show(self, 'SQLite ActiveRecord Example', 'Loading...')
+    Thread.with_large_stack 128 do
+      require 'database'
+      Database.setup(self)
+      run_on_ui_thread{dialog.message = 'Generating DB schema...'}
+      Database.migrate(self)
+      run_on_ui_thread{dialog.message = 'Populating table...'}
+      require 'person'
+      Person.delete_all
+      Person.create :name => 'Charles Oliver Nutter'
+      Person.create :name => 'Jan Berkel'
+      Person.create :name => 'Scott Moyer'
+      Person.create :name => 'Daniel Jackoway'
+      Person.create :name => 'Uwe Kubosch'
+      Person.create :name => 'Roberto Gonzalez'
+      people_names = Person.order(:name).all.map(&:name)
+      run_on_ui_thread do
+        @list_view.adapter.add_all people_names
+        dialog.dismiss
+      end
+    end
+  end
+
 end
 ```
 
@@ -256,4 +208,6 @@ Update the scripts and restart the application:
 rake update_scripts:restart
 ```
 
-You should now see a list of people on your screen.
+This will take a very long time, but you should see a progress dialog along the way.
+
+When the app has started you should now see a list of people on your screen.
