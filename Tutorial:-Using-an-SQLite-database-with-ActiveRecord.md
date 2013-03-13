@@ -37,12 +37,6 @@ gem 'activerecord-jdbcsqlite3-adapter'
 gem 'sqldroid', '~>1.0.0.RC7'
 ```
 
-Build, install, and start the application:
-
-```
-rake update_scripts:restart
-```
-
 
 ## Configure database
 
