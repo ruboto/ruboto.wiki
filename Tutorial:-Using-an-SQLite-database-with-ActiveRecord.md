@@ -13,8 +13,8 @@ This tutorial has been tested with the following setups:
 
   ruboto  |RubotoCore| ActiveRecord | ARJDBC |SQLDroid| Device              | Android|Android SDK| Tester |
 ----------|----------|--------------|--------|--------|---------------------|--------|-----------|--------|
-0.10.2    |   0.5.3  |    3.1.11    |  1.2.2 |  0.3.0 | Emulator            |  3.0.2 |   20.0.1  |[donv](https://github.com/donv)|
-0.7.1.rc.3|   0.4.7  |    3.1.8     |  1.2.2 |  0.3.0 | ASUS TF101          |  4.0.3 |   21.1    |[donv](https://github.com/donv)|
+0.10.2    |   0.5.3  |    3.1.11    |1.2.2.1|1.0.0.RC7| Emulator            |  3.0.2 |    21.1   |[donv](https://github.com/donv)|
+0.7.1.rc.3|   0.4.7  |    3.1.8     |  1.2.2 |  0.3.0 | ASUS TF101          |  4.0.3 |   20.0.1  |[donv](https://github.com/donv)|
 
 
 ## Create your project
@@ -31,7 +31,7 @@ Create a new file **Gemfile.apk**, and add the following:
 ```
 source "http://rubygems.org"
 
-gem 'activerecord'
+gem 'activerecord', '~>3.2.11'
 gem 'activerecord-jdbc-adapter', '1.2.2.1'
 gem 'activerecord-jdbcsqlite3-adapter'
 gem 'sqldroid', '~>1.0.0.RC7'
