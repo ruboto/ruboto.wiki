@@ -20,7 +20,7 @@ This tutorial has been tested with the following setups:
 ## Create your project
 
 ```
-ruboto gen app --package org.ruboto.example.sqlite_ar --target android-11
+ruboto gen app --package org.ruboto.example.sqlite_ar --target android-11 --with-jruby
 cd sqlite_ar
 ```
 
@@ -31,10 +31,10 @@ Create a new file **Gemfile.apk**, and add the following:
 ```
 source "http://rubygems.org"
 
-gem 'activerecord', '~>3.1.1'
-gem 'activerecord-jdbc-adapter'
+gem 'activerecord'
+gem 'activerecord-jdbc-adapter', '1.2.2.1'
 gem 'activerecord-jdbcsqlite3-adapter'
-gem 'sqldroid'
+gem 'sqldroid', '~>1.0.0.RC7'
 ```
 
 Build, install, and start the application:
