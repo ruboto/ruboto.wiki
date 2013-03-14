@@ -14,6 +14,7 @@ Win7         | 1.7.0    |  1.6.4  | 0.4.0     | 1.8.2 | emulator | android-13  |
 Ubuntu 10.04 | 1.6.0_20 |  1.6.4  | 0.4.0     | 1.8.2 | ZTE Blade| android-10  |[Demizide](https://github.com/demizide)|
   OS X       | 1.6.0_26 |  1.6.4  | 0.4.0.rc.4| 1.8.2 | emulator | android-10  |[donv](https://github.com/donv)|
   OS X       | 1.6.0_24 |  1.6.2  | 0.2.0     | 1.8.1 | emulator | android-7   |[donv](https://github.com/donv)|
+  Win XP       | 1.6.0_35 |  1.7.3  | 0.10.2     | 1.8.4 | Bluestacks | android-8   |[ashes999](https://github.com/ashes999)|
 
 ## Environment setup
 
