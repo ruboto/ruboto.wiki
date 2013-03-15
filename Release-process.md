@@ -82,6 +82,14 @@ The gem is built with
 The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto ) with
 `rake release`
 
+### Related apps
+
+These apps should be released based on the new Ruboto release if there are relevant changes to **Ruboto** or **JRuby**.
+
+* RubotoIRB
+* RubotoCore
+* RubotoBenchmarkClient
+
 ## Post release announcement
 
 The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
