@@ -50,15 +50,12 @@ class SmsListActivity
 
   def onResume
     cursor = content_resolver.query(java.net.Uri.parse('content://sms/inbox'), null, null, null, null)
-    cursor.moveToFirst
-    messages = []
-    do{
-   String msgData = "";
-   for(int idx=0;idx<cursor.getColumnCount();idx++)
-   {
-       msgData += " " + cursor.getColumnName(idx) + ":" + cursor.getString(idx);
-   }
-}while(cursor.moveToNext());
+    if cursor.moveToFirst
+      messages = []
+      do
+        msgData = (0...cursor.column_count).map{|i| "#{cursor.getColumnName(i)}:#{cursor.getString(i)}"}.join(', ')
+      while cursor.moveToNext
+    end
   end
 end
 ```
