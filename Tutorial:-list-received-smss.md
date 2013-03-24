@@ -52,9 +52,9 @@ class SmsListActivity
     cursor = content_resolver.query(java.net.Uri.parse('content://sms/inbox'), null, null, null, null)
     if cursor.moveToFirst
       messages = []
-      do
+      begin
         msgData = (0...cursor.column_count).map{|i| "#{cursor.getColumnName(i)}:#{cursor.getString(i)}"}.join(', ')
-      while cursor.moveToNext
+      end while cursor.moveToNext
       cursor.close
     end
   end
