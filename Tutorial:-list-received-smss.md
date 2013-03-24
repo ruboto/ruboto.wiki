@@ -55,6 +55,7 @@ class SmsListActivity
       do
         msgData = (0...cursor.column_count).map{|i| "#{cursor.getColumnName(i)}:#{cursor.getString(i)}"}.join(', ')
       while cursor.moveToNext
+      cursor.close
     end
   end
 end
