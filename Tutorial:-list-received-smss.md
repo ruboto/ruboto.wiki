@@ -64,9 +64,10 @@ end
 
 ## Add SMS reading permission
 
-Add this line to you **AndroidManifest.xml**
+Add this line to your **AndroidManifest.xml** just below the ```uses-sdk``` tag:
 
 ```xml
+  <uses-permission android:name='android.permission.READ_SMS'/>
 ```
 
 
