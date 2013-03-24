@@ -15,5 +15,6 @@
 * [[Tutorial: Add a context menu]] - *NEW!*
 * [[Tutorial: Make a widget]] - *NEW!*
 * [[Tutorial: Debugging]] - *WANTED!*
+* [[Tutorial: List received SMSs]] - *IN PROGRESS!*
 
 We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
