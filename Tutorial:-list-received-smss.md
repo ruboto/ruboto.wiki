@@ -43,22 +43,30 @@ class SmsListActivity
 
     self.content_view =
         linear_layout :orientation => :vertical do
-          @list_view = list_view :list => [], :id => 42,
-                                 :width => :match_parent, :gravity => :center
+          @list_view = list_view :list => []
         end
   end
 
   def onResume
-    cursor = content_resolver.query(java.net.Uri.parse('content://sms/inbox'), null, null, null, null)
+    super
+    cursor = content_resolver.query(android.net.Uri.parse('content://sms/inbox'), nil, nil, nil, nil)
     if cursor.moveToFirst
       messages = []
       begin
-        msgData = (0...cursor.column_count).map{|i| "#{cursor.getColumnName(i)}:#{cursor.getString(i)}"}.join(', ')
+        messages << (0...cursor.column_count).map { |i| "#{cursor.getColumnName(i)}:#{cursor.getString(i)}" }.join(', ')
       end while cursor.moveToNext
       cursor.close
+      @list_view.adapter.add_all messages
     end
   end
 end
+```
+
+## Add SMS reading permission
+
+Add this line to you **AndroidManifest.xml**
+
+```xml
 ```
 
 
