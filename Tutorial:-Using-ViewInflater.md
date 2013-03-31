@@ -29,7 +29,7 @@ ruboto_import_widgets :Button, :LinearLayout, :TextView
 class ViewInflaterActivity
   def on_create bundle
     setTitle 'This is the Title'
-    inflater = ViewInflater.new($activity)
+    inflater = ViewInflater.new(self)
     text = "<?xml version='1.0' encoding='utf-8'?>" +
          "<LinearLayout " +
             "xmlns:android='http://schemas.android.com/apk/res/android' " +
