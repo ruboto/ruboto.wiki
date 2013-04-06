@@ -42,7 +42,7 @@ Create a new file **Gemfile.apk** with the following content
 ```Ruby
 source 'https://rubygems.org/'
 
-gem 'gosu_android'
+gem 'gosu_android', '0.0.4.dev'
 ```
 
 
@@ -57,7 +57,7 @@ The contents should replace the content of the **src/arkanoid_activity.rb** file
 For convenience, we have included the file here:
 
 ```Ruby
-require 'gosu'
+require 'gosu_android'
 
 class GameWindow < Gosu::Window
   def initialize
