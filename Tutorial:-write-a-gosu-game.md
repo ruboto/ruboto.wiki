@@ -42,7 +42,7 @@ https://github.com/neochuky/gosu-android/blob/master/examples/arkanoid.rb
 
 The contents should replace the content of the **src/arkanoid_activity.rb** file.
 
-For convenience, we have included the file here :)  :
+For convenience, we have included the file here:
 
 ```Ruby
 require 'gosu'
@@ -155,6 +155,10 @@ end
 
 
 ## Add the game resources
+
+Go to https://github.com/neochuky/gosu-android/tree/master/res
+
+Copy the two directories **drawable-nodpi** and **raw** to the **res** directory of your app.
 
 
 ## Try it!
