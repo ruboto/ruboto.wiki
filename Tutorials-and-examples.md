@@ -1,7 +1,6 @@
 * [[Tutorial: Adding a startup splash]] - *Updated!*
 * [[Tutorial: Detect and display the connected WIFI network]] - *Updated!*
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
-* [[Example: Spinner]]
 * [[Tutorial: Get current GPS position]] - *Updated!*
 * [[Tutorial: Using Bundler]] - *Updated for 0.10.0!*
 * [[Tutorial: Making a Spycam]] - *Updated for 0.8.1.dev!*
@@ -14,8 +13,9 @@
 * [[Tutorial: Add a menu]] - *Updated for 0.10.0!*
 * [[Tutorial: Add a context menu]] - *NEW!*
 * [[Tutorial: Make a widget]] - *NEW!*
-* [[Tutorial: Debugging]] - *WANTED!*
 * [[Tutorial: List received SMSs]] - *NEW!*
 * [[Tutorial: Write a Gosu game]] - *NEW!*
+* [[Tutorial: Debugging]] - *WANTED!*
+* [[Example: Spinner]] - *WANTED!*
 
 We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
