@@ -34,7 +34,7 @@ You should see the standard "What hath Matz wrought?" screen.
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 
-## Add the Arkanoid activity from the https://github.com/neochuky/gosu-android repository
+## Add the Arkanoid activity from the [gosu_android](https://github.com/neochuky/gosu-android) repository
 
 
 ## Add the game resources
