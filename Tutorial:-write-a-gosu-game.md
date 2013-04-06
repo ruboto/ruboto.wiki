@@ -12,6 +12,7 @@ This tutorial has been tested with the following setups
 | Platform  |  JDK   |Ruby |Ruboto    |Ruboto Core| Device  |API level|Tester|
 |-----------|--------|-----|----------|-----------|----------|--------|----------|
 |OS X 10.8.3|1.7.0_15|1.9.3|0.11.0.dev|   0.5.3   | Emulator |   10   |[donV](https://github.com/donV)|
+|Windows XP SP3|1.6.0_35|1.9.3|0.11.0.dev|   ???   | BlueStacks Emulator |   16   |[ashes999](https://github.com/ashes999)|
 
 
 ## Further reading
