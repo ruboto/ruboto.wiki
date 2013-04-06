@@ -13,6 +13,7 @@ This tutorial has been tested with the following setups
 |-----------|--------|-----|----------|-----------|----------|--------|----------|
 |OS X 10.8.3|1.7.0_15|1.9.3|0.11.0.dev|   0.5.3   | Emulator |   10   |[donV](https://github.com/donV)|
 |Windows XP SP3|1.6.0_35|1.9.3|0.11.0.dev|   ???   | BlueStacks Emulator |   16   |[ashes999](https://github.com/ashes999)|
+|Ubuntu 12.04|6b27-1.12.3|1.8.7|0.10.2|   ???   | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
 
 
 ## Further reading
@@ -42,7 +43,7 @@ Create a new file **Gemfile.apk** with the following content
 ```Ruby
 source 'https://rubygems.org/'
 
-gem 'gosu_android', '0.0.4.dev'
+gem 'gosu_android'
 ```
 
 
