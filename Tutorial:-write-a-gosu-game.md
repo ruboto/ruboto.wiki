@@ -36,6 +36,18 @@ You should see the standard "What hath Matz wrought?" screen.
 
 ## Add the Arkanoid activity from the [gosu_android](https://github.com/neochuky/gosu-android) repository
 
+Copy the contents of the Arkanoid example from the gosu_android examples directory:
+
+https://github.com/neochuky/gosu-android/blob/master/examples/arkanoid.rb
+
+The contents should replace the content of the **src/arkanoid_activity.rb** file.
+
+For convenience, we have included the file here :)  :
+
+```Ruby
+```
+
+
 
 ## Add the game resources
 
