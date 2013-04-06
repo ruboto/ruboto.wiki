@@ -34,6 +34,17 @@ You should see the standard "What hath Matz wrought?" screen.
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
 
+## Add the **gosu_android** gem to your app
+
+Create a new file **Gemfile.apk** with the following content
+
+```Ruby
+source 'https://rubygems.org/'
+
+gem 'gosu_android'
+```
+
+
 ## Add the Arkanoid activity from the [gosu_android](https://github.com/neochuky/gosu-android) repository
 
 Copy the contents of the Arkanoid example from the gosu_android examples directory:
