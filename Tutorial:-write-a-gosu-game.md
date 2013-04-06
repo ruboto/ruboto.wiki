@@ -58,7 +58,7 @@ The contents should replace the content of the **src/arkanoid_activity.rb** file
 For convenience, we have included the file here:
 
 ```Ruby
-require 'gosu_android'
+require 'gosu'
 
 class GameWindow < Gosu::Window
   def initialize
