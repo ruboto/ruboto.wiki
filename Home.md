@@ -22,13 +22,14 @@
 * [[GSoC 2012]]
 
 ## Articles and Talks
-* [JavaZone 2012](http://vimeo.com/49484337) (Norwegian) - *NEW!*
+* [JavaZone 2012](http://vimeo.com/49484337) (Norwegian)
 * [IBM developerWorks: Ruboto: Ruby on Android](http://www.ibm.com/developerworks/web/library/wa-ruby/index.html)
 * [IBM developerWorks: Rapid Android development with JRuby](http://www.ibm.com/developerworks/offers/lp/demos/summary/j-rubyandandroid.html)
 * [[Talk: SF Bay Area JRuby Meetup (September 22, 2011)]]
 * [Rubysource: Ruboto: Ruby’s and Android’s First Born](http://rubysource.com/ruboto-rubys-and-androids-first-born/) - *NEW!*
 
 ## Video Mentions
+* [Aplicaciones Android con Ruboto](http://www.youtube.com/watch?v=dNXtu06lQVY) (Spanish)
 * [Interview with Andy Glover](http://www.app47.com/2011/09/08/app47-cto-andy-glover-interviewed-for-ibm-developerworks/) - Ruboto mentioned after 15 minutes
 * [Matz's Keynote at RubyConf2011](http://confreaks.net/videos/654-rubyconf2011-keynote-ruby-everywhere) - Ruboto mentioned at 23 minutes
 
