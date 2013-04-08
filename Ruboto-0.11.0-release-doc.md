@@ -1,6 +1,4 @@
-Subject: [ANN] Ruboto 0.11.0 released!
-
-The Ruboto team is proud to announce the release of Ruboto 0.11.0.
+The Ruboto team is pleased to announce the release of Ruboto 0.11.0.
 
 Ruboto (JRuby on Android) is a platform for developing full stand-alone apps for
 Android using the Ruby language and libraries.  It includes support libraries
@@ -30,10 +28,12 @@ Bugfixes:
 
 Support:
 
+* Issue #344 it takes too much time for an app to initialize
 * Issue #361 generate application with jruby
 * Issue #369 Ruboto.Rake Invalid for Windows
 * Issue #370 After I create Gemfile.apk, does not make the rake
 * Issue #371 application to the emulator does not start
+* Issue #375 Require Crashes with StackOverflowError and Stack Level Too Deep
 * Issue #376 Instance variables are unexpectedly nil
 * Issue #377 Out of memory creating images in gosu
 * Issue #378 Shrinking the Ruboto Core
@@ -49,8 +49,9 @@ Documentation:
 
 Pull requests:
 
-* Issue #344 it takes too much time for an app to initialize
-* Issue #375 Require Crashes with StackOverflowError and Stack Level Too Deep
+* Issue #390 Scale Logo to 667x500
+* Issue #391 Updated SVG logo to be 4:3; generated PNG for 0.11 release
+* Issue #393 update rvm link
 
 You can find a complete list of issues here:
 
