@@ -13,10 +13,12 @@ Issues in the issue tracker should be marked with the upcoming version as "Miles
 All TODO/FIXME should be reviewed and either removed, fixed, or postponed.
 
 ### Automated tests
-All the automated tests should be green.  Tests are run with `./run_tests.sh` or `rake test`.  A matrix build has been set up at http://ci.jruby.org/view/Ruboto/
+All the automated tests should be green.  Tests are run with `rake test`, `./run_tests.sh` or `./matrix_tests.sh`.  
+A matrix build has been set up at https://travis-ci.org/ruboto/ruboto
+[![Build Status](https://travis-ci.org/ruboto/ruboto.png?branch=master)](https://travis-ci.org/ruboto/ruboto)
 
-#### New!
-A matrix build has been set up at https://travis-ci.org/ruboto/ruboto .
+The old matrix build was at http://ci.jruby.org/view/Ruboto/
+
 
 ### Release doc
 
