@@ -59,6 +59,7 @@ class ItemSelectedListener
   def initialize(activity)
     @activity = activity
   end
+
   def onItemSelected(spinner, view, position, id)
     if position != 0
       country_name = Locale.new("", spinner.getSelectedItem).getDisplayCountry(Locale::ENGLISH)
