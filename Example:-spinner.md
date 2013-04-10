@@ -103,4 +103,5 @@ Create the file ```res/layout/simplerow.xml``` as follows:
 rake install start
 ```
 
-It shows the spinner widget. If you change the selection, label is updated to show the country name.
+It shows the spinner widget. 
+If you change the selection, label is updated to show the country name.
