@@ -1,7 +1,7 @@
 * [[Tutorial: Adding a startup splash]] - *Updated!*
 * [[Tutorial: Detect and display the connected WIFI network]] - *Updated!*
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
-* [[Tutorial: Get current GPS position]] - *Updated!*
+* [[Tutorial: Get current GPS position]] - *Updated for 0.11.0!*
 * [[Tutorial: Using Bundler]] - *Updated for 0.10.0!*
 * [[Tutorial: Making a Spycam]] - *Updated for 0.8.1.dev!*
 * [[Publishing to the Market]] - *NEW!*
