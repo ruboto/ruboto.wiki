@@ -75,7 +75,7 @@ class GpsActivity
 
   def onPause
     super
-    @lm.removeUpdates(@ll)
+    Thread.start{@lm.removeUpdates @ll}
   end
 
   def update_location(location)
