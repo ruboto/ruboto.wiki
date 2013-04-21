@@ -52,7 +52,6 @@ class GpsActivity
 
     @lm = getSystemService(Context::LOCATION_SERVICE)
     @ll = MyLocationListener.new(self)
-    @lm.requestLocationUpdates(LocationManager::GPS_PROVIDER, 1000, 5, @ll)
 
     self.content_view = linear_layout :orientation => :vertical do
       linear_layout do
@@ -74,6 +73,10 @@ class GpsActivity
     end
   end
 
+  def onResume
+    @lm.requestLocationUpdates(LocationManager::GPS_PROVIDER, 1000, 5, @ll)    
+  end
+  
   def onPause
     super
     Thread.start{@lm.removeUpdates @ll}
