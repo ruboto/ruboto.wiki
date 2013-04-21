@@ -8,10 +8,11 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  To get 
 
 This tutorial has been tested with the following setups
 
-|_. Platform  |_.  JDK   |_.JRuby         |_.ruboto|_.Device     |_.API level|
-| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire HD|>.    10   |
-| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire S |>.    10   |
-| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 | Emulator    |>.    16   |
+|_. Platform  |_.  JDK   |_.JRuby         |_.ruboto|_.Device         |_.API level|
+| OS X        | 1.7.0_15 |RubotoCore 0.5.3|  0.11.0|Samsung Galaxy S3|>.    16   |
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire HD    |>.    10   |
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire S     |>.    10   |
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 | Emulator        |>.    16   |
 
 h2. Create the app and install it
 
@@ -33,7 +34,6 @@ h2. Code
 Edit *src/gps_activity.rb* to this:
 
 ```ruby
-require 'ruboto/activity'
 require 'ruboto/widget'
 require 'ruboto/util/toast'
 require 'address_finder'
@@ -46,14 +46,14 @@ java_import 'android.content.Intent'
 java_import 'android.net.Uri'
 
 class GpsActivity
-  def on_create(bundle)
+  def onCreate(bundle)
     setTitle 'Ruboto GPS Example'
 
     @lm = getSystemService(Context::LOCATION_SERVICE)
     @ll = MyLocationListener.new(self)
     @lm.requestLocationUpdates(LocationManager::GPS_PROVIDER, 1000, 5, @ll)
 
-    self.content_view = linear_layout(:orientation => :vertical) do
+    self.content_view = linear_layout :orientation => :vertical do
       linear_layout do
         text_view :text => 'Time: ', :id => 42
         @time_view = text_view :text => ''
@@ -73,12 +73,9 @@ class GpsActivity
     end
   end
 
-  def on_pause
-    # Not sure why this is needed, but it's hanging without it.
-    begin
-      @lm.removeUpdates(@ll)
-    rescue
-    end
+  def onPause
+    super
+    @lm.removeUpdates(@ll)
   end
 
   def update_location(location)
