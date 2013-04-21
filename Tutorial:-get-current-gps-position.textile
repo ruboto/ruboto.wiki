@@ -138,7 +138,6 @@ Add permission to get the location and to access the Internet to the *AndroidMan
 Create *src/address_finder.rb*:
 
 ```Ruby
-
 require 'yaml'
 
 java_import 'android.net.http.AndroidHttpClient'
