@@ -9,25 +9,24 @@ You should have completed the [[Getting started with Ruboto]] tutorial.
 
 This tutorial has been tested with the following setups
 
-| Platform  |  JDK   |Ruby |Ruboto    |Ruboto Core| Device  |API level|Tester|
-|-----------|--------|-----|----------|-----------|----------|--------|----------|
-|OS X 10.8.3|1.7.0_15|1.9.3|0.11.0.dev|   0.5.3   | Emulator |   10   |[donV](https://github.com/donV)|
-|Windows XP SP3|1.6.0_35|1.9.3|0.11.0.dev|   ???   | BlueStacks Emulator |   16   |[ashes999](https://github.com/ashes999)|
-|Ubuntu 12.04|6b27-1.12.3|1.8.7|0.10.2|   ???   | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
+| Platform  |  JDK   |Ruby |Ruboto    |Ruboto Core| Gosu |Device  |API level|Tester|
+|-----------|--------|-----|----------|-----------|----------|----------|--------|----------|
+|Ubuntu 12.04|6b27-1.12.3|1.8.7|0.10.2|   0.5.3   | 0.0.5 | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
 
 
 ## Further reading
 
 http://www.libgosu.org
 
+https://github.com/neochuky/gosu-android/wiki
 
 ## Create the app and install it
 
 Connect your device or start the emulator.
 
 ```
-ruboto gen app --package org.ruboto.example.arkanoid
-cd arkanoid
+ruboto gen app --package org.ruboto.example.tutorial_touch
+cd tutorial_touch
 rake install start
 ```
 
@@ -47,120 +46,129 @@ gem 'gosu_android'
 ```
 
 
-## Add the Arkanoid activity from the [gosu_android](https://github.com/neochuky/gosu-android) repository
+## Add the Tutorial_touch activity from the [gosu_android](https://github.com/neochuky/gosu-android) repository
 
-Copy the contents of the Arkanoid example from the gosu_android examples directory:
+Copy the contents of the Tutorial_touch example from the gosu_android examples directory:
 
-https://github.com/neochuky/gosu-android/blob/master/examples/arkanoid.rb
+https://github.com/neochuky/gosu-android/blob/master/examples/tutorial_touch_activity.rb
 
-The contents should replace the content of the **src/arkanoid_activity.rb** file.
+The contents should replace the content of the **src/tutorial_touch_activity.rb** file.
 
 For convenience, we have included the file here:
 
 ```Ruby
 require 'gosu'
 
-class GameWindow < Gosu::Window
-  def initialize
-    super 600, 480, false, 30
-    self.caption = "Gosu Arkanoid"
-    self.physics_manager.gravity_y = 0
-    @score = 0  
-    @song = Gosu::Song.new(self, Ruboto::R::raw::chriss_onac_tempo_red)
-    @beep = Gosu::Sample.new(self, Ruboto::R::raw::beep)
-    @p1x = 0
+module ZOrder
+  Background, Stars, Player, UI = *0..3
+end
 
-    @ball = Gosu::Square.new(self, Ruboto::R::drawable::ball, 100, 200, 0, 50, 20, 100, 100)
+class Player
+  attr_reader :score
 
-    @player_x = 300
-    @player_y = 473    
-    @size = 110
-    # 25 is to compesate square size of the ball
-    @size2 = @size/2 - 25    
-    @player = Gosu::Plane.new(self,Ruboto::R::drawable::bar_hor, [@player_x, @player_y], [@player_x + @size, @player_y],  0)
+  def initialize(window)
+    @image = Gosu::Image.new(window, Ruboto::R::drawable::star_fighter, false)
+    @beep = Gosu::Sample.new(window, Ruboto::R::raw::beep)
+    @x = @y = @vel_x = @vel_y = @angle = 0.0
+    @score = 0
+  end
 
-    #Left plane
-    @p1 = Gosu::Plane.new(self, Ruboto::R::drawable::bar, [0, 0], [0, 480], 0)
-    #Top plane
-    @p2 = Gosu::Plane.new(self, Ruboto::R::drawable::bar, [600, 0], [0, 0], 0)
-    #Right plane
-    @p3 = Gosu::Plane.new(self,Ruboto::R::drawable::bar, [600, 480], [600, 0], 0)
-    
-    @blocks = []
-    @blocks_position = []
-    block_x = 150
-    block_y = 120
-    img = Ruboto::R::drawable::bar_hor
-    2.times do |i|
-      3.times do |j|
-        @blocks.push Gosu::Plane.new(self, img, [block_x + (@size + 30)*i , block_y + 30*j ], [block_x + (@size + 30)*(i + 1), block_y + 30*j ],  0)
-        @blocks_position.push [block_x + (@size + 30)*i, block_y + 30*j]
+  def warp(x, y)
+    @x, @y = x, y
+  end
+
+  def draw
+    @image.draw_rot(@x, @y, ZOrder::Player, @angle)
+  end
+  
+  def collect_stars(stars)
+    stars.reject! do |star|
+      if Gosu::distance(@x, @y, star.x, star.y) < 35 then
+        @score += 10
+        @beep.play
+        true
+      else
+        false
       end
     end
+  end
+end
+
+class Star
+  attr_reader :x, :y
+  
+  def initialize(animation)
+    @animation = animation
+    @color = Gosu::Color.new(0xff000000)
+    @color.red = rand(256 - 40) + 40
+    @color.green = rand(256 - 40) + 40
+    @color.blue = rand(256 - 40) + 40
+    @x = rand * 640
+    @y = rand * 480
+  end
+
+  def draw
+    img = @animation[Gosu::milliseconds / 100 % @animation.size]
+    img.draw(@x - img.width / 2.0, @y - img.height / 2.0,
+        ZOrder::Stars, 1, 1, @color, :add)
+  end
+end
+
+class GameWindow < Gosu::Window
+  def initialize
+    super(640, 480, false)
+    self.caption = "Gosu Tutorial Game"
     
-    6.times do |i|
-      self.apply_physics @blocks[i]
-    end
+    @background_image = Gosu::Image.new(self, Ruboto::R::drawable::space, true)
     
-    self.apply_physics @ball
-    self.apply_physics @player
-    self.apply_physics @p1
-    self.apply_physics @p2
-    self.apply_physics @p3
+    @player = Player.new(self)
+    @player.warp(320, 240)
+
+    @star_anim = Gosu::Image::load_tiles(self, Ruboto::R::drawable::star, 25, 25, false)
+    @stars = Array.new
+    
     @font = Gosu::Font.new(self, Gosu::default_font_name, 20)
-    @song.play true
   end
 
   def update
-    if @ball.center[1] > 480
-        @ball.position[1] = 200
-        @ball.velocity[1] = -@ball.velocity[0]
-        @beep.play      
+    @player.collect_stars(@stars)
+    #Normally 25 stars
+    if rand(100) < 4 and @stars.size < 5 then
+      @stars.push(Star.new(@star_anim))
     end
   end
- 
-  def object_collided( x, y, other_object ) 
-    if(@blocks.include? other_object )      
-      @score += 1
-      self.stop_physics other_object
-      @blocks_position.delete_at(@blocks.index other_object)
-      @blocks.delete other_object
-    end
-    @beep.play
-  end 
 
   def touch_moved(touch)
-    touch.y = touch.y - @size2
-    @player_x = touch.x
-    @player.bottom_limit[0] = @player_x 
-    @player.top_limit[0] = @player_x + @size
+    @player.warp(touch.x, touch.y)
   end
-  
+
   def draw
-    @blocks.each_index do |i|
-      @blocks[i].draw(@blocks_position[i][0], @blocks_position[i][1], 0)
-    end
-    
-    @ball.draw
-    @player.draw(@player_x, @player_y, 0)
-    @font.draw("Score: #{@score}", 10, 10, 3, 1.0, 1.0, 0xffffff00)
+    @background_image.draw(0, 0, ZOrder::Background)
+    @player.draw
+    @stars.each { |star| star.draw }
+    @font.draw("Score: #{@player.score}", 10, 10, ZOrder::UI, 1.0, 1.0, 0xffffff00)
   end
- 
+
+  def button_down(id)
+    if id == Gosu::KbEscape then
+      close
+    end
+  end
 end
 
-class ArkanoidActivity
+class TutorialTouchActivity
   def on_create(bundle)
     super(bundle)
     Gosu::AndroidInitializer.instance.start(self)
     rescue Exception => e
-      puts "#{ e } (#{ e.class } #{e.message} #{e.backtrace.inspect} )!"    
-  end  
+      puts "#{ e } (#{ e.class } #{e.message} #{e.backtrace.inspect} )!"
+  end
   
   def on_ready
     window = GameWindow.new
-    window.show    
+    window.show
     rescue Exception => e
-      puts "#{ e } (#{ e.class } #{e.message} #{e.backtrace.inspect} )!"    
+      puts "#{ e } (#{ e.class } #{e.message} #{e.backtrace.inspect} )!"
   end
 end
 ```
@@ -182,6 +190,6 @@ Build, install and run the application
 rake install start
 ```
 
-You should now se a simple pad-and-ball game.
+You should now see a simple game with a star-fighter that must collect stars.
 
 Enjoy!
