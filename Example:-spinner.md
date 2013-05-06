@@ -21,7 +21,7 @@ cd ruboto_spinner
 rake install start
 ```
 
-You should see an application called "Ruboto Home Page" in your application list on the device.
+You should see an application called "Ruboto Spinner" in your application list on the device.
 You should eventually get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
