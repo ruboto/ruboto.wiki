@@ -9,7 +9,7 @@ APIs of Android, Java, and Ruby are available to you using the Ruby language.
 
 New in version 0.12.0:
 
-In this release we add the "ruboto setup" command and remove support for Android older than 2.3.3 and JRuby older than 1.7.0.
+In this release we add the "ruboto setup" command and remove support for Android older than 2.3.3 and JRuby older than 1.7.0.  "ruboto setup" will warn about missing components in your development environment and will offer to install them.  If your platform is not supported, please let us know.
 
 The ad hoc platform installation has been improved some.  More work can be done.  Contributors welcome!
 
