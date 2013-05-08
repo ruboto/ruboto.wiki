@@ -1,5 +1,3 @@
-Subject: [ANN] Ruboto 0.12.0 released!
-
 The Ruboto team is pleased to announce the release of Ruboto 0.12.0.
 
 Ruboto (JRuby on Android) is a platform for developing full stand-alone apps for
@@ -41,3 +39,37 @@ Pull requests:
 * Issue #399 Change references to APK_FILE in rake install task.
 * Issue #401 ruboto.rb file link updated. The old one returned a 404 error.
 * Issue #402 * Remove support for JRuby 1.6.x
+* Issue #404 * Issue #224 Smoother RubotoCore installation
+
+Other:
+
+* Issue #343 Need to make sure we don't overwrite user customization on "ruboto update app"  
+* Issue #383 Activity Bundle Doesn't Reach Java
+
+You can find a complete list of issues here:
+
+* https://github.com/ruboto/ruboto/issues?state=closed&milestone=23
+
+
+Installation:
+
+To use Ruboto, you need to install a Java JDK, the Android SDK, Apache ANT, and a Ruby implementation.  Then do (possibly as root)
+
+    gem install ruboto
+
+
+To create a project do
+
+    ruboto gen app --package <your.package.name>
+
+
+You can find an introductory tutorial at https://github.com/ruboto/ruboto/wiki
+
+If you have any problems or questions, come see us at http://ruboto.org/
+
+Enjoy!
+
+
+--
+The Ruboto Team
+http://ruboto.org/
