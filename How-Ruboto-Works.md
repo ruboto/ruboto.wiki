@@ -10,8 +10,30 @@
 * Edits AndroidManifest.xml to set API levels and add Activities and Service
 * Creates tests
 
+Other options for `ruboto gen app`:
+
+    --version 
+        display ruboto version 
+    --name=name (0 ~> name) 
+        Name of your app. Defaults to the last part of the package name capitalized. 
+    --activity=activity (0 ~> activity) 
+        Name of your primary Activity. Defaults to the name of the application with Activity appended. 
+    --path=path (0 ~> path) 
+        Path to where you want your app. Defaults to the last part of the package name. 
+    --target=target (0 ~> target=android-10) 
+        Android version to target. Must begin with 'android-' (e.g., 'android-10' for gingerbread) 
+    --min-sdk=min-sdk (0 ~> min-sdk) 
+        Minimum android version supported. Must begin with 'android-'. 
+    --with-jruby 
+        Generate the JRuby jars jar 
+    --force 
+        Force creation of project even if the path exists 
+    --help, -h 
+
+
 ## Build
-* Coming soon...
+
+    rake debug
 
 ## Start up classes and scripts
 
