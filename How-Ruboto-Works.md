@@ -20,18 +20,18 @@
 * ruboto also modifies the manifest to designate this activity as the main one for the launcher
 * When you click on your app icon on a device, this activity is instantiated and onCreate is called
 * onCreate just sets the ruby script name (using ScriptInfo) and calls super (in EntryPointActivity)
+* Subclass of EntryPointActivity
 
 ### EntryPointActivity.java
-* The superclass of NewDemoActivity
 * Manages the JRuby start up within the context of the Android Activity lifecycle
 * While JRuby is starting up, this class can display either a splash screen or a progress dialog
 * Insures that start up happens in secondary thread, to insure that the UI does not hang while waiting
 * EntryPointActivity has an added responsibility in relation to apps that need RubotoCore. If RubotoCore is not present:
     * Changes the display to prompt users to load it from the Play Store.
     * Starts a BroadcastReceiver to be notified when installation is complete
+* Subclass of RubotoActivity
 
 ### RubotoActivity.java
-* The superclass EntryPointActivity
 * Primarily responsible for allowing a specific Activity instance to interact with its counterpart in JRuby
 * If JRuby has is initialized, RubotoActivity use ScriptLoader to run the specified script (specified in NewDemoActivity at start up)
 * The bulk of the code in RubotoActivity is generated (based on API levels by the ruboto call) to allow callbacks (methods starting with "on") to call into the JRuby counterpart (using JRubyAdapter)
@@ -44,7 +44,7 @@
 
 ### JRubyAdapter.java
 * This class wraps and exclusively interacts with JRuby's ScriptingContainer
-* Because JRuby may come from within the current apk or from RubotoCore, interaction with the ScriptingContainer occurrs through Java reflection
+* Because JRuby may come from within the current apk or from RubotoCore, interaction with the JRuby's ScriptingContainer occurs through Java reflection
 * JRubyAdapter does three things:
     * Facilitates some configuration of the ScriptingContainer (e.g., output, path)
     * Location and start up of the ScriptingContainer
@@ -62,10 +62,13 @@
 * Calls on_create on the JRuby instance 
 
 ### new_demo_activity.rb
-* This is the default script generated for the NewDemoActivity by the ruboto call
+* This is the default script generated for the NewDemoActivity by the "ruboto gen" call
 * Exists in the src directory of the app, and the root of the apk
 * Defined as the script to be loaded by NewDemoActivity in onCreate
 * Loaded by ScriptLoader after JRuby is initialized
 * Defines a Ruby class called NewDemoActivity
 * An instance of this class becomes the companion to the Java instance of NewDemoActivity
 * Start to customize your app by modifying the contents of this script
+
+## Extending Your App
+* Coming soon...
