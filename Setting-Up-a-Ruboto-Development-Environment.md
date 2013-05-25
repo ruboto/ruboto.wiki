@@ -21,9 +21,10 @@ Ruboto works with all major implementations.  Take your pick:
 * JRuby http://jruby.org/
 * Rubinius http://rubini.us
 
-You can download Ruby from any of these sources, or you can install them using RVM:
+You can download Ruby from any of these sources, or you can install them using a Ruby environment manager:
 
-https://rvm.io
+* rvm https://rvm.io
+* pik https://github.com/vertiginous/pik
 
 
 ## Install ruboto
@@ -47,6 +48,7 @@ Older guides for setting up the environment are here:
 * [[Environment setup for Gentoo]]
 * [[Environment setup for Windows]]
 
+
 ## Environment Check
 
 * If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].
@@ -61,12 +63,6 @@ See what version you have installed:
 
 ```
 ant -version
-```
-
-* Install [jruby](http://jruby.org/) if you don't already have it. JRuby has a [very easy install process](http://jruby.org/#2), or you can use [rvm](http://rvm.beginrescueend.com/) to install it.  Run to display your JRuby version:
-
-```
-jruby --version
 ```
 
 * Install [the Android SDK](http://developer.android.com/sdk/index.html), including SDK platforms (Android versions) that you want your app to run on.
