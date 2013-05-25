@@ -19,15 +19,17 @@ Ruboto works with all major implementations.  Take your pick:
 
 * MRI http://www.ruby-lang.org/
 * JRuby http://jruby.org/
-* 
+* Rubinius http://rubini.us
+
+You can download Ruby from any of these sources, or you can install them using RVM:
+
+https://rvm.io
+
 
 ## Install ruboto
 
     gem install ruboto
 
-Or if you want to install it with JRuby
-
-    jruby -S gem install ruboto
 
 ## Environment setup
 
@@ -39,6 +41,7 @@ ruboto setup
 
 It should download and install the components needed for Android and Ruboto development.
 
+Older guides for setting up the environment are here:
 
 * [[Environment setup for Ubuntu]]
 * [[Environment setup for Gentoo]]
