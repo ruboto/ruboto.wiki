@@ -6,17 +6,39 @@ You should be familiar with the command line of your system.  This tutorial has 
 
 **Platform** | **JDK**  |**JRuby**| **ruboto**|**ant**|**Device**|**API level**|**Tester**|
 ------------ |----------|---------|-----------|-------|----------|-------------|----------|
+  Win XP     | 1.6.0_35 |  1.7.3  | 0.10.2     | 1.8.4 | Bluestacks | android-8   |[ashes999](https://github.com/ashes999)|
   OS X       | 1.6.0_37 | 1.6.7   | 0.10.1    | 1.8.2 | emulator | android-16  |[0rca](https://github.com/0rca)|
-Gentoo       | 1.7.0_03  |  1.6.7  | 0.5.4     | 1.8.1 | emulator | android-7   |[jinleileiking](https://github.com/jinleileiking)|
-  OS X       | 1.6.0_29 |1.7.0.dev| 0.5.2.rc.1| 1.8.2 | emulator | android-10  |[donv](https://github.com/donv)|
-Ubuntu 11.10 | 1.6.0_23   |  1.6.5  | 0.5.1     | 1.8.2 |Chromebook| android-12  |rscottm|
+Gentoo       | 1.7.0_03 |  1.6.7  | 0.5.4     | 1.8.1 | emulator | android-7   |[jinleileiking](https://github.com/jinleileiking)|
+Ubuntu 11.10 | 1.6.0_23 |  1.6.5  | 0.5.1     | 1.8.2 |Chromebook| android-12  |rscottm|
 Win7         | 1.7.0    |  1.6.4  | 0.4.0     | 1.8.2 | emulator | android-13  |[rsperberg](https://github.com/rsperberg)|
 Ubuntu 10.04 | 1.6.0_20 |  1.6.4  | 0.4.0     | 1.8.2 | ZTE Blade| android-10  |[Demizide](https://github.com/demizide)|
-  OS X       | 1.6.0_26 |  1.6.4  | 0.4.0.rc.4| 1.8.2 | emulator | android-10  |[donv](https://github.com/donv)|
-  OS X       | 1.6.0_24 |  1.6.2  | 0.2.0     | 1.8.1 | emulator | android-7   |[donv](https://github.com/donv)|
-  Win XP       | 1.6.0_35 |  1.7.3  | 0.10.2     | 1.8.4 | Bluestacks | android-8   |[ashes999](https://github.com/ashes999)|
+
+## Install a Ruby implementation
+
+Ruboto works with all major implementations.  Take your pick:
+
+* MRI http://www.ruby-lang.org/
+* JRuby http://jruby.org/
+* 
+
+## Install ruboto
+
+    gem install ruboto
+
+Or if you want to install it with JRuby
+
+    jruby -S gem install ruboto
 
 ## Environment setup
+
+Since version 0.12.0, Ruboto has a "setup" command:
+
+```bash
+ruboto setup
+```
+
+It should download and install the components needed for Android and Ruboto development.
+
 
 * [[Environment setup for Ubuntu]]
 * [[Environment setup for Gentoo]]
@@ -65,14 +87,6 @@ android -s create avd -f -n Android_4.1 -t android-16 --sdcard 64M
 ```
 emulator -avd Android_4.1
 ```
-
-## Install ruboto
-
-    gem install ruboto
-
-Or if you want to install it with JRuby
-
-    jruby -S gem install ruboto
 
 ## First app
 
