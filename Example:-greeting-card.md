@@ -1,4 +1,6 @@
-# Example: Greeting Card *INCOMPLETE!*
+# Example: Greeting Card
+
+*INCOMPLETE!*
 
 ## Our goal
 
