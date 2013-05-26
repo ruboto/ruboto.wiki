@@ -16,6 +16,7 @@
 * [[Tutorial: List received SMSs]] - *NEW!*
 * [[Tutorial: Write a Gosu game]] - *NEW!*
 * [[Tutorial: Debugging]] - *WANTED!*
-* [[Example: Spinner]] - *WANTED!*
+* [[Example: Spinner]] - *NEW!*
+* [[Tutorial: Greeting Card]] - *NEW!*
 
 We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
