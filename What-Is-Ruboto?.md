@@ -2,6 +2,14 @@ _This is a rough sketch of what we plan to do here. Please stay tuned._
 
 ##Introduction
 
+[Ruboto](http://ruboto.org) is [JRuby](http://jruby.org) (a Java-based implementation of the [Ruby](http://www.ruby-lang.org) programming language) on [Android](http://www.android.com). Most Android development is done in Java. The goal of the Ruboto community is to make Ruby a first-class development language on Android, opening up all of the Java-based Android APIs to the Ruby programmer.
+
+## Status
+
+Most of the objectives of the Ruboto project have been met. You can ship Android applications developed using Ruboto. The primary limitation of Ruboto applications is start up speed. It will take 4-10 seconds for the JRuby components of your application to become available. We are working to remove this limitation.
+
+##(old)Introduction
+
 Ruboto allows you to write programs for Android devices simply and easily using the JRuby language rather than the much more complex and wordy Android Java. Also, Android applications have a complex structure that can be daunting for the newcomer but Ruboto takes care of this by creating the proper application structure with just a minimum of information from you.
 
 Because JRuby is an interpreted language there must be a copy of JRuby on the Android device. Ruboto achieves this with ruboto-core which provides a single copy of JRuby for use by all the Ruboto apps on the Android device. This makes life easier for the developer because individual apps are smaller and quicker to build and deploy. The first time a Ruboto app is installed on an Android device the user will be prompted to download and install ruboto-core from the Google Play store. However if you prefer it is also possible with Ruboto to include the JRuby code directly within an application.
