@@ -9,7 +9,7 @@ Place to discuss the goals and design options of the Ruboto API.
 1. Design code to work in both Ruboto IRB and Ruboto Core (as few changes as possible), so code can be prototyped in IRB and then deployed through Core.
 1. When the Android API is sufficiently cumbersome, add an optional wrapper that is more Ruby-like.
 
-## Specific Issues to Explore (__This section is out of date and needs to be reworked__)
+## Specific Issues to Explore (_This section is out of date and needs to be reworked_)
 * Standard Callbacks
 * Intent Fired Contexts: Activity and Service
 * Special Case: BroadcastReceiver
