@@ -1,7 +1,5 @@
 _This is a rough sketch of what we plan to do here. Please stay tuned._
 
-###Introduction
-
 [Ruboto](http://ruboto.org) is [JRuby](http://jruby.org) (a Java-based implementation of the [Ruby](http://www.ruby-lang.org) programming language) on [Android](http://www.android.com). Most Android development is done in Java. The goal of the Ruboto community is to make Ruby a first-class development language on Android, opening up all of the Java-based Android APIs to the Ruby programmer.
 
 ###Status
@@ -18,15 +16,35 @@ Most of the objectives of the Ruboto project have been met. You can ship Android
 
 * You Want To Develop Directly On a Device: You can already develop on your Android device through programs like AIDE, but this still requires a build and install sequence. Ruboto's IRB program allows you to interpret small sections of code or larger scripts directly on your device.
 
-###Understanding Ruboto Core
+##Major Pieces of Ruboto
+
+###The Ruboto Gem
+
+Ruboto installs on your development machine as a Ruby gem:
+
+    sudo gem install ruboto
+
+The primary result of installing the ruboto gem is a new command line script `ruboto`:
+
+    ruboto --version # Prints the version of your ruboto gem
+
+Through `ruboto` you can:
+- Generate a new Ruboto/Android application directory
+- Generate additional Ruboto components for your exisiting application
+- Update the Ruboto components of an existing application
+- Add JRuby to your existing application
+- Set up or check your development environment
+- Set up and/or launch an emulator
+
+More details on the ruboto command are coming soon.
+
+###The Ruboto Core Application
 
 Because JRuby is an interpreted language there must be a copy of JRuby on the Android device. Ruboto achieves this with ruboto-core which provides a single copy of JRuby for use by all the Ruboto apps on the Android device. This makes life easier for the developer because individual apps are smaller and quicker to build and deploy. The first time a Ruboto app is installed on an Android device the user will be prompted to download and install ruboto-core from the Google Play store. However, if you prefer, it is also possible with Ruboto to include the JRuby code directly within an application.
 
-###JRuby
+###The Ruboto IRB Application
 
-Ruboto allows you to use JRuby to access all of the features of the Android operating system. Ruboto makes it easy to develop GUI apps without the need to understand or use XML layout files.
-
-##Creating a Ruboto app
+##Creating a Ruboto Application
 
 The instructions for setting up your PC as a development platform for Ruboto apps are in the [[Getting started with Ruboto]] page.
 
