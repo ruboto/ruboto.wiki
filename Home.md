@@ -63,6 +63,5 @@ We need more people to contribute to our project!  All are welcome with whatever
   * Give generous access by adding new committers to the relevant GitHub Team.
 
 
-* [[Ruboto API Goals and Design]]
 * [[Testing Ruboto|Testing-ruboto]]
 * [[Release Process]]
