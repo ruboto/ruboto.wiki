@@ -72,7 +72,7 @@ ant -version
 ```
 android list
 adb devices
-dx --version
+dx -version
 ```
 
 * Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
