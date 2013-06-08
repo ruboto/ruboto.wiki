@@ -1,4 +1,3 @@
-## Contributing
 We need more people to contribute to our project!  All are welcome with whatever they can do.  We have a few guidelines we work by:
 
 * Guidelines
