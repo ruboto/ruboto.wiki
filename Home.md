@@ -7,6 +7,6 @@ To get going with Ruboto check out the
 * [Ruboto Home](http://ruboto.org/) page
 * [[Getting Started]] section on the right.
 
-If you have any questions, you please contact us!
+If you have any questions, please contact us!
 * http://ruboto.org/community.html
 * https://github.com/ruboto/ruboto/wiki/Support
