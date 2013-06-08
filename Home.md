@@ -2,12 +2,6 @@
 
 Welcome to Ruboto!
 
-## Using Ruboto
-* [[Tutorials and Examples]]
-* [[Troubleshooting|troubleshooting]]
-* [API Docs (auto-generated internals of ruboto gem)](http://rubydoc.info/gems/ruboto/)
-* [[Source Code hacking]]
-
 ## Google Summer of Code
 
 * [[GSoC 2012]]
