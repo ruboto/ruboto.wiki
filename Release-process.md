@@ -57,7 +57,7 @@ The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto ) with
 
 ## Post release announcement
 
-The **release** task automatically posts the release blog post on http://ruboto.org/news
+The **release** task automatically posts the **release blog post** on http://ruboto.org/news
 
 The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
 
@@ -73,7 +73,6 @@ Release announcement should be posted on
 * [Ruboto mailing list](http://groups.google.com/group/ruboto)
 * [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] Ruboto M.m.p released!)
 * Ruby lang mailing list?
-* Add a blog post in ruboto.github.com
 * [reddit](http://www.reddit.com/r/ruby/submit?title=Ruboto+%28JRuby+on+Android%29+x.x.x+released!+Adds+support+for+Android+4.1.&url=http://ruboto.org/2013/05/11/Ruboto-x.x.x-release-doc.html) (make sure you submit a **public** link like the release blog post)
 * Twitter [@MrRuboto](https://twitter.com/#!/MrRuboto) link to the release blog post.
 
