@@ -1,4 +1,4 @@
-* [[Tutorial: Adding a startup splash]] - *Updated!*
+* [[Tutorial: Adding a startup splash]] - *Updated for 0.13.0!*
 * [[Tutorial: Detect and display the connected WIFI network]] - *Updated!*
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
 * [[Tutorial: Get current GPS position]] - *Updated for 0.11.0!*
