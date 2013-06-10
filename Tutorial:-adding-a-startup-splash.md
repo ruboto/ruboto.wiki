@@ -8,8 +8,9 @@ You should have completed the [[Getting started with Ruboto]] tutorial.
 
 This tutorial has been tested with the following setups
 
-| Platform |   JDK   |Ruby|Ruboto|Ruboto Core| Device  |API level|Tester|
-|----------|----------|----------|----------|----------|----------|----------|----------|
+| Platform  |   JDK    |Ruby |Ruboto|Ruboto Core| Device  |API level|Tester    |
+|-----------|----------|-----|------|-----------|----------|--------|----------|
+|OS X 10.8.3| 1.7.0_21 |2.0.0|0.13.0|  0.6.0    | Emulator |   10   |[donV](https://github.com/donV)|
 |ArchLinux x86_64|openjdk 7.u13_2.3.7-2| 1.9.3|0.10.1|  0.5.2   |Sony Xperia SL|   16 |[Nyangawa](https://github.com/Nyangawa)|
 
 
