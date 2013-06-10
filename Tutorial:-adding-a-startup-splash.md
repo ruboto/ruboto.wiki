@@ -1,6 +1,6 @@
 ##  Goal
 
-Display a splash screen when startup
+Display a splash screen on startup.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ You should see the standard "What hath Matz wrought?" screen.
 To display a splash screen, you will have to prepare a suitable image for it. Here I use Ruboto logo for example.
 ![Ruboto logo](https://raw.github.com/ruboto/ruboto/master/icons/ruboto-logo_512x512.png)
 
-When you have got your favourite image. Place it in your project as res/drawable/splash.png
+When you have got your favourite image. Place it in your project as res/drawable/logo.png
 
 ## Add a splash screen 
 Ruboto has a built in XML-based splash function. So you can directly use it by adding res/layout/splash.xml. 
@@ -49,7 +49,7 @@ Ruboto has a built in XML-based splash function. So you can directly use it by a
 <ImageView
     android:layout_width="fill_parent" 
     android:layout_height="fill_parent"
-    android:src="@drawable/splash"  
+    android:src="@drawable/logo"  
     android:scaleType="fitCenter"
     android:layout_weight="1"
 />
