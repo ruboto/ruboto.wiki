@@ -18,4 +18,4 @@
 * [[Tutorial: Debugging]] - *WANTED!*
 * [[Example: Spinner]] - *NEW!*
 
-We run automated tests at http://ci.jruby.org/view/Ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
+We run automated tests at https://travis-ci.org/ruboto/ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
