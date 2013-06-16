@@ -137,7 +137,6 @@ The initialization of JRuby happens in ```JRubyAdapter.setUpJRuby(EntryPointActi
 
 First we have an optional section to force expansion of the object heap.  You can configure this in ruboto.yml with the ```heap_alloc: 13``` setting.  It triggers two garbage collections directly, but subsequent garbage collections will be **GC_CONCURRENT** and much faster than **GC_FOR_ALLOC**.
 
-
 ```Java
     public static synchronized boolean setUpJRuby(Context appContext, PrintStream out) {
         if (!initialized) {
@@ -146,8 +145,18 @@ First we have an optional section to force expansion of the object heap.  You ca
             // byte[] arrayForHeapAllocation = new byte[13 * 1024 * 1024];
             // arrayForHeapAllocation = null;
             // END Ruboto HeapAlloc
+```
+
+Next we set if we are running a debug or release build.
+
+```Java
             setDebugBuild(appContext);
             Log.d("Setting up JRuby runtime (" + (isDebugBuild ? "DEBUG" : "RELEASE") + ")");
+```
+
+Next come system properties that change the behaviour of JRuby.  These are currently not configurable else where, but it is likely that we will add configuration settings for some of them in ```ruboto.yml``` at some time.
+
+```Java
             System.setProperty("jruby.compile.mode", "OFF"); // OFF OFFIR JITIR? FORCE FORCEIR
             // System.setProperty("jruby.compile.backend", "DALVIK");
             System.setProperty("jruby.bytecode.version", "1.6");
@@ -167,7 +176,11 @@ First we have an optional section to force expansion of the object heap.  You ca
             // Used to enable JRuby to generate proxy classes
             System.setProperty("jruby.ji.proxyClassFactory", "org.ruboto.DalvikProxyClassFactory");
             System.setProperty("jruby.class.cache.path", appContext.getDir("dex", 0).getAbsolutePath());
+```
 
+Next we try to load the JRuby ```ScriptingContainer```.  This is the **main entry class** for using **JRuby embedded**.  The scripting container can be loaded from this app or from the **RubotoCore** app.
+
+```Java
             ClassLoader classLoader;
             Class<?> scriptingContainerClass;
             String apkName = null;
@@ -204,41 +217,17 @@ First we have an optional section to force expansion of the object heap.  You ca
                     return false;
                 }
             }
+```
 
+After the ```ScriptingContainer``` class has been loaded, we call some configuration methods on it to tailor the behaviour.  The methods are called using **reflection** because we don't know which class loader it is loaded from.
+
+```Java
             try {
-                //////////////////////////////////
-                //
-                // Set jruby.home
-                //
-
                 String jrubyHome = "file:" + apkName + "!/jruby.home";
-
-                // FIXME(uwe): Remove when we stop supporting RubotoCore 0.4.7
-                Log.i("RUBOTO_CORE_VERSION_NAME: " + RUBOTO_CORE_VERSION_NAME);
-                if (RUBOTO_CORE_VERSION_NAME != null &&
-                        (RUBOTO_CORE_VERSION_NAME.equals("0.4.7") || RUBOTO_CORE_VERSION_NAME.equals("0.4.8"))) {
-                    jrubyHome = "file:" + apkName + "!";
-                }
-                // EMXIF
-
-                Log.i("Setting JRUBY_HOME: " + jrubyHome);
-                // This needs to be set before the ScriptingContainer is initialized
                 System.setProperty("jruby.home", jrubyHome);
-
-                //////////////////////////////////
-                //
-                // Determine Output
-                //
-
                 if (out != null) {
                   output = out;
                 }
-
-                //////////////////////////////////
-                //
-                // Disable rubygems
-                //
-
                 Class rubyClass = Class.forName("org.jruby.Ruby", true, scriptingContainerClass.getClassLoader());
                 Class rubyInstanceConfigClass = Class.forName("org.jruby.RubyInstanceConfig", true, scriptingContainerClass.getClassLoader());
 
@@ -250,32 +239,43 @@ First we have an optional section to force expansion of the object heap.  You ca
                     rubyInstanceConfigClass.getMethod("setOutput", PrintStream.class).invoke(config, output);
                     rubyInstanceConfigClass.getMethod("setError", PrintStream.class).invoke(config, output);
                 }
+```
 
+Next we create the JRuby instance!
+
+```Java
                 // This will become the global runtime and be used by our ScriptingContainer
                 rubyClass.getMethod("newInstance", rubyInstanceConfigClass).invoke(null, config);
+```
 
-                //////////////////////////////////
-                //
-                // Create the ScriptingContainer
-                //
+A bit more settings before we are ready...
 
+```Java
                 Class scopeClass = Class.forName("org.jruby.embed.LocalContextScope", true, scriptingContainerClass.getClassLoader());
                 Class behaviorClass = Class.forName("org.jruby.embed.LocalVariableBehavior", true, scriptingContainerClass.getClassLoader());
+```
 
+Finally we can create the ```ScriptingContainer```!
+
+```Java
                 ruby = scriptingContainerClass
                          .getConstructor(scopeClass, behaviorClass)
                          .newInstance(Enum.valueOf(scopeClass, localContextScope), 
                                       Enum.valueOf(behaviorClass, localVariableBehavior));
+```
 
-                // FIXME(uwe): Write tutorial on profiling.
-                // container.getProvider().getRubyInstanceConfig().setProfilingMode(mode);
+Even more settings...
 
-                // callScriptingContainerMethod(Void.class, "setClassLoader", classLoader);
+```Java
                 Method setClassLoaderMethod = ruby.getClass().getMethod("setClassLoader", ClassLoader.class);
                 setClassLoaderMethod.invoke(ruby, classLoader);
 
                 Thread.currentThread().setContextClassLoader(classLoader);
+```
 
+Set up load path.
+
+```Java
                 if (appContext.getFilesDir() != null) {
                     String defaultCurrentDir = appContext.getFilesDir().getPath();
                     Log.d("Setting JRuby current directory to " + defaultCurrentDir);
@@ -286,7 +286,11 @@ First we have an optional section to force expansion of the object heap.  You ca
 
                 addLoadPath(scriptsDirName(appContext));
     	          put("$package_name", appContext.getPackageName());
+```
 
+Finally we are done!
+
+```Java
                 initialized = true;
             } catch (ClassNotFoundException e) {
                 handleInitException(e);
