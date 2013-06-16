@@ -79,16 +79,15 @@ public class RubotoActivity extends android.app.Activity implements org.ruboto.R
 }
 ```
 
-* Next the **object constructor** with no arguments is called.  It is usually not implemented.  When no constructor is defined, a default public no-args constructor is created implicitly.
+* Next the **object constructor** with no arguments is called.  It is usually **not implemented**.  When no constructor is defined, a default public no-args constructor is created implicitly.
 
-* After the object is instantiated, Android calls ```onCreate(bundle)``` on the object.  This happens before the object is displayed.  As of Ruboto 0.13.0, the launcher activity has no custom ```onCreate``` method.  The magic starts in ```EntryPointActivity```.
+* After the object is instantiated, Android calls ```onCreate(bundle)``` on the object.  This happens before the object is displayed.  As of Ruboto 0.13.0, the launcher activity has no custom ```onCreate``` method.  The magic starts in ```EntryPointActivity```.  Here we set the **class name** of the Ruby class that will be created for this Activity.  This will implicitly set the name of the **script file** that the Ruby code will be loaded from.  We also detect if we should display a progress dialog or a splash layout during JRuby initialization.  This is done by checking if ```res/layout/splash.xml``` is defined.  Last we check if JRuby is already initialised.  In our case it is not, so we fire the ```initJRuby(true)```method before calling ```onCreate()``` on our super class.  The super call is required, or Android will kill our Activity.
 ```Java
 package org.ruboto;
 
 public class EntryPointActivity extends org.ruboto.RubotoActivity {
 ...
     public void onCreate(Bundle bundle) {
-        Log.d("EntryPointActivity onCreate:");
         getScriptInfo().setRubyClassName(getClass().getSimpleName());
 
         localFile = new java.io.File(getFilesDir(), RUBOTO_APK);
