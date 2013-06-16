@@ -311,3 +311,8 @@ Finally we are done!
         return initialized;
     }
 ```
+
+### Further reading
+
+* [[ScriptingContainer Startup]]
+* [[JRuby Runtime Startup]]
