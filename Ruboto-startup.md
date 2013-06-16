@@ -67,6 +67,7 @@ public class EntryPointActivity extends org.ruboto.RubotoActivity {
     protected boolean appStarted = false;
 ...
 }
+```
 ```Java
 package org.ruboto;
 
@@ -74,5 +75,39 @@ public class RubotoActivity extends android.app.Activity implements org.ruboto.R
     private final ScriptInfo scriptInfo = new ScriptInfo();
     private String remoteVariable = null;
     Bundle[] args;
+...
+}
 ```
 
+* Next the **object constructor** with no arguments is called.  It is usually not implemented.  When no constructor is defined, a default public no-args constructor is created implicitly.
+
+* After the object is instantiated, Android calls ```onCreate(bundle)``` on the object.  This happens before the object is displayed.  As of Ruboto 0.13.0, the launcher activity has no custom ```onCreate``` method.  The magic starts in ```EntryPointActivity```.
+```Java
+package org.ruboto;
+
+public class EntryPointActivity extends org.ruboto.RubotoActivity {
+...
+    public void onCreate(Bundle bundle) {
+        Log.d("EntryPointActivity onCreate:");
+        getScriptInfo().setRubyClassName(getClass().getSimpleName());
+
+        localFile = new java.io.File(getFilesDir(), RUBOTO_APK);
+        try {
+            splash = Class.forName(getPackageName() + ".R$layout").getField("splash").getInt(null);
+            requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        } catch (Exception e) {
+            splash = -1;
+        }
+
+        if (JRubyAdapter.isInitialized()) {
+            appStarted = true;
+        } else {
+            initJRuby(true);
+        }
+        super.onCreate(bundle);
+    }
+...
+}
+```
+
+To be continued.
