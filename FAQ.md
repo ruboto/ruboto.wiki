@@ -12,7 +12,7 @@ Yes.  A Ruboto project **IS** an Android Java project.  You can choose which par
 
 ### Does Ruboto support JIT compilation to Dalvik byte code?
 
-No, not yet.  There is a Google Summer of Code 2012 project underway to explore this.
+No, not yet.  There is a Google Summer of Code 2013 project underway to explore this.
 
 Right now we have the dexmaker.jar based Dalvik byte code generation which is used for generating subclasses of Java classes.  This will be used for JIT compilation in the future.
 
