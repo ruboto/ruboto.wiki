@@ -108,9 +108,8 @@ require 'ruboto/util/toast'
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 class WifiDetectorActivity
-  def on_create(bundle)
-    
-    super   # needed to prevent force-close upon screen orientation change or keyboard opening on some devices
+  def onCreate(bundle)
+    super
     
     set_title 'My WIFI Detector'
 
@@ -164,7 +163,7 @@ import android.util.Log
 class WifiReceiver
   HELLO_ID = 1
 
-  def on_receive(context, intent)
+  def onReceive(context, intent)
     Log.v 'WifiDetector', 'Woohoo!  Network event!'
     if intent.action == WifiManager::NETWORK_STATE_CHANGED_ACTION
       wifi_service = context.getSystemService(Context::WIFI_SERVICE)
@@ -212,13 +211,15 @@ end
 Insert the following code into ```src/wifi_detector_activity.rb``` inside the ```WifiDetectorActivity``` class, just before the ```private``` line.
 
 ```ruby
-  def on_resume
+  def onResume
+    super
     @receiver = $package.WifiReceiver.new
     filter = android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION)
     registerReceiver(@receiver, filter)
   end
 
-  def on_pause
+  def onPause
+    super
     unregisterReceiver(@receiver)
     @receiver = nil
   end
@@ -249,16 +250,18 @@ Change the content of ```src/wifi_detector_service.rb``` to this
 import android.util.Log
 
 class WifiDetectorService
-  def on_start_command(intent, flags, startId)
+  def onStartCommand(intent, flags, startId)
     Log.i("WifiDetector", "Service command started")
+    super
     @receiver = $package.WifiReceiver.new
     registerReceiver(@receiver, android.content.IntentFilter.new(android.net.wifi.WifiManager::WIFI_STATE_CHANGED_ACTION))
     registerReceiver(@receiver, android.content.IntentFilter.new(android.net.wifi.WifiManager::NETWORK_STATE_CHANGED_ACTION))
     android.app.Service::START_STICKY
   end
 
-  def on_destroy
+  def onDestroy
     Log.i("WifiDetector", "Service destroyed")
+    super
     unregisterReceiver(@receiver)
     @receiver = nil
   end
@@ -295,7 +298,7 @@ Change the generated file ```src/boot_receiver.rb``` to
 import android.util.Log
 
 class BootReceiver
-  def on_receive(context, intent)
+  def onReceive(context, intent)
     Log.v "WifiDetector", "Boot detected!"
     $package_name = context.package_name
     $package      = eval("Java::#{$package_name}")
