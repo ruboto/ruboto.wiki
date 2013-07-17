@@ -1,5 +1,3 @@
-# Tutorial: Detect and display the connected WIFI network
-
 ## Our goal
 
 We want to detect and display the currently connected WIFI network.  On the way we will learn how to change the app name and icon.
