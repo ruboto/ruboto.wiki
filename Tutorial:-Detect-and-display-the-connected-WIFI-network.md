@@ -293,6 +293,8 @@ ruboto gen class BroadcastReceiver --name BootReceiver
 Change the generated file ```src/boot_receiver.rb``` to
 
 ```ruby
+require 'ruboto/base'
+
 import android.util.Log
 
 class BootReceiver
