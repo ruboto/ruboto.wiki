@@ -11,8 +11,9 @@ This tutorial has been tested with the following setups
 
  Platform  |    JDK   |  ant  |   Ruby   |  ruboto  | jruby-jars | Device        | API level | Tester |
 -----------|----------|-------|----------|----------|------------|:-------------:|-----------|--------|
-OS X 10.8.0| 1.6.0_33 | 1.8.2 |MRI 1.8.7 |0.7.1.rc.0|            | HTC Desire HD | android-10|[donv](https://github.com/donv)|
+OS X 10.8.3| 1.7.0_21 | 1.8.4 |MRI 2.0.0 |  0.13.0  | RubotoCore |Samsung Glxy S3| android-16|[donv](https://github.com/donv)|
 OS X 10.7.4| 1.6.0_33 | 1.8.4 |MRI 1.8.7 |0.7.0.rc.1|            | ASUS TF101    | android-15|[donv](https://github.com/donv)|
+OS X 10.8.0| 1.6.0_33 | 1.8.2 |MRI 1.8.7 |0.7.1.rc.0|            | HTC Desire HD | android-10|[donv](https://github.com/donv)|
 
 # Setup
 
@@ -112,7 +113,7 @@ class WifiDetectorActivity
     set_title 'My WIFI Detector'
 
     self.content_view = linear_layout :orientation => :vertical, :gravity => android.view.Gravity::CENTER do
-      button :text => "Show WIFI state", :width => :wrap_content, :on_click_listener => proc{show_wifi_state}
+      button :text => 'Show WIFI state', :width => :wrap_content, :on_click_listener => proc{show_wifi_state}
     end
   end
 
@@ -124,7 +125,7 @@ class WifiDetectorActivity
     if ssid
       toast "Connected to #{ssid}"
     else
-      toast "Not connected to any WIFI network"
+      toast 'Not connected to any WIFI network'
     end
   end
 
@@ -165,7 +166,7 @@ class WifiReceiver
     Log.v 'WifiDetector', 'Woohoo!  Network event!'
     if intent.action == WifiManager::NETWORK_STATE_CHANGED_ACTION
       wifi_service = context.getSystemService(Context::WIFI_SERVICE)
-      if ssid = wifi_service.connection_info.getSSID
+      if (ssid = wifi_service.connection_info.getSSID)
         if ssid != @ssid
           Toast.makeText(context, "Connected to #{ssid}", 5000).show
           @notification_manager = context.getSystemService(Context::NOTIFICATION_SERVICE)
@@ -249,7 +250,7 @@ import android.util.Log
 
 class WifiDetectorService
   def onStartCommand(intent, flags, startId)
-    Log.i("WifiDetector", "Service command started")
+    Log.i('WifiDetector', 'Service command started')
     super
     @receiver = $package.WifiReceiver.new
     registerReceiver(@receiver, android.content.IntentFilter.new(android.net.wifi.WifiManager::WIFI_STATE_CHANGED_ACTION))
@@ -258,7 +259,7 @@ class WifiDetectorService
   end
 
   def onDestroy
-    Log.i("WifiDetector", "Service destroyed")
+    Log.i('WifiDetector', 'Service destroyed')
     super
     unregisterReceiver(@receiver)
     @receiver = nil
@@ -299,7 +300,7 @@ import android.util.Log
 
 class BootReceiver
   def onReceive(context, intent)
-    Log.v "WifiDetector", "Boot detected!"
+    Log.v 'WifiDetector', 'Boot detected!'
     $package_name = context.package_name
     $package      = eval("Java::#{$package_name}")
     context.startService(android.content.Intent.new(context, $package.WifiDetectorService.java_class))
