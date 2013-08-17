@@ -32,4 +32,4 @@ Ruboto IRB is still faster for tweaking your Ruby code because you do not have t
 
 ### Example: 
 
-To try out an AIDE Ruboto project, clone the repository for [Ruboto IRB](https://github.com/ruboto/ruboto-irb). You can then use this project to develop within your own custom IRB. Note: If you have a problem installing your custom IRB build, make sure you've uninstalled the old Ruboto IRB before building your AIDE IRB version. AIDE will use a debug key that is not compatible with the key used in the Play Store.
+To try out an AIDE Ruboto project, clone the repository for [Ruboto IRB](https://github.com/ruboto/ruboto-irb). You can then use this project to develop within your own custom IRB. Note: If you have a problem installing your custom IRB build, make sure you've uninstalled the old Ruboto IRB before building your AIDE IRB version. AIDE will use a debug key to sign your app. The debug key is not compatible with the production key used to sign app in the Play Store.
