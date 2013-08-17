@@ -1,5 +1,3 @@
-# Setting Up a Ruboto Development Environment
-
 ## Prerequisites
 
 You should be familiar with the command line of your system.  This tutorial has been tested with the following setups
