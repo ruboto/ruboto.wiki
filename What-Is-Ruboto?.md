@@ -8,7 +8,7 @@ Most of the objectives of the Ruboto project have been met. You can ship Android
 
 ###Reasons To Use Ruboto
 
-* You Prefer Ruby: Whether you have a significant investment in Ruby or you just need a more flexible programming language, programming in in Ruby while still having access to Java provides significant benefits. 
+* You Prefer Ruby: Whether you have a significant investment in Ruby or you just need a more flexible programming language, programming in Ruby while still having access to Java provides significant benefits. 
 
 * You Need a Rapid Development Environment: Ruby is an interpreted language. This allows you to run small sections of code without compiling and deploying a new application. 
 
