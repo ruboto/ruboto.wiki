@@ -32,7 +32,7 @@ h2. Add the menu
 Add a callback for opening the menu.  Edit the *src/menu_example_activity.rb*, and add the following method:
 
 ```
-  def on_create_options_menu(menu)
+  def onCreateOptionsMenu(menu)
     menu.add('Action 1').set_on_menu_item_click_listener do |menu_item|
       @text_view.text = menu_item.title
       toast menu_item.title
