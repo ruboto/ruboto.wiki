@@ -9,6 +9,7 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  You can
 This tutorial has been tested on the following configurations
 
 |_.ruboto     |_.jruby-jars|_.Device         |_.api-level|_.Tester |
+|    0.13.0   |    1.7.4   |Samsung Galaxy S3|     16    | "donV":https://github.com/donv |
 |    0.10.0   |    1.7.1   |Samsung Galaxy S3|     15    | |
 |    0.10.0   |    1.7.1   |Emulator         |     15    | |
 |    0.10.0   |    1.7.1   |Emulator         |     10    | |
@@ -28,7 +29,7 @@ You should now see the familiar "What hath Matz wrought?".
 
 h2. Add the menu
 
-Add a callback for opening the menu.  Edit the *assets/scripts/menu_example_activity.rb*, and add the following method:
+Add a callback for opening the menu.  Edit the *src/menu_example_activity.rb*, and add the following method:
 
 ```
   def on_create_options_menu(menu)
