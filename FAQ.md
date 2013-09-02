@@ -39,3 +39,8 @@ Yes. You can include JRuby in your app in two ways:
 2. After generating an app you can type ```ruboto gen jruby``` and the two jars will be included in your libs directory.  You will have to have the **jruby-jars** gem installed in your Ruby installation.
 
 If you would like to remove JRuby from your app, just delete **libs/jruby-*.jar** from your project.
+
+
+### Can I write apps with encrypted communication with Ruboto?  Are the Ruby SSL and HTTPS standard libraries available to Ruboto apps?
+
+No. This is planned for Ruboto 1.1.
