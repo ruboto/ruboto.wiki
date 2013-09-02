@@ -50,3 +50,9 @@ There are two limitations we need to solve:
 * The Android APK file format only supports up to 65535 methods in the same file.
 
 Both these limitations are broken if we add SSL/HTTPS to JRuby now.
+
+If you target your app at Android 4.0.3 or newer (API level android-15 or higher), and run your app standalone (including JRuby in your app), and prune the set of methods in your APK, you should be able to make it work.
+
+#### Workaround
+
+You ***can*** use the Android libraries from Ruboto to get the same functionality.
