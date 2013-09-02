@@ -44,3 +44,9 @@ If you would like to remove JRuby from your app, just delete **libs/jruby-*.jar*
 ### Can I write apps with encrypted communication with Ruboto?  Are the Ruby SSL and HTTPS standard libraries available to Ruboto apps?
 
 No. This is planned for Ruboto 1.1.
+
+There are two limitations we need to solve:
+* Android 2.3.7 and older have a limitation on the class/interface complexity it can handle.
+* The Android APK file format only supports up to 65535 methods in the same file.
+
+Both these limitations are broken if we add SSL/HTTPS to JRuby now.
