@@ -3,7 +3,7 @@
 * [[Gsoc-2012]]
 * [[Gsoc-2013]]
 * [[Articles and Talks]]
-* [[Video Mentions]]
+* [[Podcast and Video Mentions]]
 * [[Blogs]]
 * [[Support]]
 * [[Contributing]]
