@@ -3,6 +3,7 @@
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
 * [[Tutorial: Get current GPS position]]
 * [[Tutorial: Using Bundler]]
+* [[Tutorial: Fragments]]
 * [[Tutorial: Making a Spycam]]
 * [[Publishing to the Market]]
 * [[Tutorial: Using ViewInflater]] for XML GUIs
