@@ -1,0 +1,23 @@
+## Our goal  ***INCOMPLETE***
+
+Use fragments in a Ruboto activity.
+
+## Prerequisites
+
+* You should have completed the [[Getting started with Ruboto]].
+* Have an emulator running or a device with USB debugging connected.
+
+This tutorial has been tested with the following setups:
+
+ruboto|RubotoCore| Device | Android|Android SDK| Tester |
+------|----------|--------|--------|-----------|--------|
+0.15.0|   0.5.6  |Emulator|  4.1.2 |   22.2.1  |[donv](https://github.com/donv)|
+
+
+## Create your project
+
+```
+ruboto gen app --package org.ruboto.example.fragments
+cd fragments
+```
+
