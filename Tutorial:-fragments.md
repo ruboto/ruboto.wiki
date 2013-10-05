@@ -8,6 +8,7 @@ Use fragments in a Ruboto activity.
 * Read about fragments in the Android developer docs:  http://developer.android.com/guide/components/fragments.html
 * Have an emulator running or a device with USB debugging connected.
 * The emulator/device must have **Android 3** or later.
+* Relevant reading https://github.com/jruby/jruby/wiki/GeneratingJavaClasses
 
 This tutorial has been tested with the following setups:
 
