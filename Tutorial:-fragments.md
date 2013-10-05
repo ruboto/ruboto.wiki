@@ -21,3 +21,16 @@ ruboto|RubotoCore| Device | Android|Android SDK| Tester |
 ruboto gen app --package org.ruboto.example.fragments
 cd fragments
 ```
+
+## Add the fragment class file
+
+Add a new file **src/example_fragment.rb``` with the following content:
+
+```Ruby
+class ExampleFragment < android.app.Fragment
+  def onCreateView(inflater, container, savedInstanceState)
+    # Inflate the layout for this fragment
+    inflater.inflate($package.R.layout.example_fragment, container, false)
+  end
+end
+```
