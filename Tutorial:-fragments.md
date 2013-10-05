@@ -199,3 +199,31 @@ class DetailsFragment < android.app.Fragment
   end
 end
 ```
+
+
+## Add the details activity
+
+Add a new file **src/details_activity.rb** with the following content:
+
+```Ruby
+class DetailsActivity < android.app.Activity
+  def onCreate(savedInstanceState)
+    super
+
+    if (resources.configuration.orientation
+                == Configuration::ORIENTATION_LANDSCAPE)
+      # If the screen is now in landscape mode, we can show the
+      # dialog in-line with the list so we don't need this activity.
+      finish
+      return
+    end
+
+    if savedInstanceState == nil
+      # During initial setup, plug in the details fragment.
+      details = DetailsFragment.new
+      details.setArguments(getIntent().getExtras())
+      getFragmentManager().beginTransaction().add(android.R.id.content, details).commit()
+    end
+  end
+end
+```
