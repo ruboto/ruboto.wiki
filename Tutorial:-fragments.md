@@ -1,4 +1,4 @@
-## Our goal  ***INCOMPLETE***
+## Our goal
 
 Use fragments in a Ruboto activity.
 
@@ -7,6 +7,7 @@ Use fragments in a Ruboto activity.
 * You should have completed the [[Getting started with Ruboto]].
 * Read about fragments in the Android developer docs:  http://developer.android.com/guide/components/fragments.html
 * Have an emulator running or a device with USB debugging connected.
+* The emulator/device must have **Android 3** or later.
 
 This tutorial has been tested with the following setups:
 
@@ -18,7 +19,7 @@ ruboto|RubotoCore| Device | Android|Android SDK| Tester |
 ## Create your project
 
 ```
-ruboto gen app --package org.ruboto.example.fragments
+ruboto gen app --package org.ruboto.example.fragments -t android-11
 cd fragments
 ```
 
