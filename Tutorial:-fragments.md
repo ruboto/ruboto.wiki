@@ -26,6 +26,8 @@ cd fragments
 
 ## Load the XML layout in the activity
 
+> Note:  Referring to the fragment from the layout XML currently does not work.  Feel free to add a fix :)  To see how to do it programmatically, scroll down to the end of this tutorial.
+
 Change **src/fragments_activity.rb** to this
 
 ```Ruby
