@@ -26,7 +26,7 @@ cd fragments
 
 ## Load the XML layout in the activity
 
-Change **src/fragments_activity.rb to this
+Change **src/fragments_activity.rb** to this
 
 ```Ruby
 require 'ruboto/package'
