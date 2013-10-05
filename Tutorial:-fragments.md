@@ -29,6 +29,10 @@ cd fragments
 Change **src/fragments_activity.rb to this
 
 ```Ruby
+require 'ruboto/package'
+require 'titles_fragment'
+require 'details_fragment'
+
 class FragmentsActivity
   def onCreate(savedInstanceState)
     super
@@ -38,6 +42,7 @@ class FragmentsActivity
     puts $!.backtrace.join("\n")
   end
 end
+
 ```
 
 ## Add the main activity layout XMLs
@@ -49,7 +54,7 @@ Add a new file **res/layout-land/fragment_layout.xml** for the landscape layout.
     android:orientation="horizontal"
     android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <fragment class="com.example.android.apis.app.FragmentLayout$TitlesFragment"
+    <fragment class="RubyTitlesFragment"
             android:id="@+id/titles" android:layout_weight="1"
             android:layout_width="0px" android:layout_height="match_parent" />
 
@@ -65,7 +70,7 @@ Add a new file **res/layout/fragment_layout.xml** for layout for other configura
 ```XML
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
-    <fragment class="com.example.android.apis.app.FragmentLayout$TitlesFragment"
+    <fragment class="RubyTitlesFragment"
             android:id="@+id/titles"
             android:layout_width="match_parent" android:layout_height="match_parent" />
 </FrameLayout>
