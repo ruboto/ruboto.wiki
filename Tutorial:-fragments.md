@@ -70,7 +70,7 @@ Add a new file **res/layout/fragment_layout.xml** for layout for other configura
 ```
 
 
-## Add the fragment class file
+## Add the titles fragment class file
 
 Add a new file **src/titles_fragment.rb** with the following content:
 
@@ -149,6 +149,53 @@ class TitlesFragment < android.app.ListFragment
       intent.putExtra("index", index)
       startActivity(intent)
     end
+  end
+end
+```
+
+## Add the details fragment class file
+
+Add a new file **src/details_fragment.rb** with the following content:
+
+```Ruby
+class DetailsFragment < android.app.Fragment
+  # Create a new instance of DetailsFragment, initialized to
+  # show the text at 'index'.
+  def self.newInstance(index)
+    f = DetailsFragment.new
+
+    # Supply index input as an argument.
+    args = Bundle.new
+    args.putInt("index", index)
+    f.setArguments(args)
+
+    return f
+  end
+
+  def getShownIndex
+    return getArguments().getInt("index", 0)
+  end
+
+  def onCreateView(inflater, container, savedInstanceState)
+    if container == nil
+      # We have different layouts, and in one of them this
+      # fragment's containing frame doesn't exist.  The fragment
+      # may still be created from its saved state, but there is
+      # no reason to try to create its view hierarchy because it
+      # won't be displayed.  Note this is not needed -- we could
+      # just run the code below, where we would create and return
+      # the view hierarchy; it would just never be used.
+      return nil
+    end
+
+    scroller = ScrollView.new(getActivity())
+    text = TextView.new(getActivity())
+    padding = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+                4, getActivity().getResources().getDisplayMetrics())
+    text.setPadding(padding, padding, padding, padding)
+    scroller.addView(text)
+    text.setText(Shakespeare.DIALOGUE[getShownIndex()])
+    return scroller
   end
 end
 ```
