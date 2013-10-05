@@ -288,7 +288,6 @@ The above example should work, but you may prefer building your UI programmatica
 Change **src/fragments_activity.rb** to this
 
 ```Ruby
-require 'ruboto/activity/reload'
 require 'ruboto/widget'
 require 'titles_fragment'
 require 'details_fragment'
@@ -296,8 +295,6 @@ require 'details_fragment'
 ruboto_import_widgets :LinearLayout, :FrameLayout
 
 class FragmentsActivity
-  include Ruboto::Activity::Reload
-
   def onCreate(savedInstanceState)
     super
     self.content_view = linear_layout :orientation => :horizontal, :id => 42 do
@@ -308,28 +305,13 @@ class FragmentsActivity
                    :layout => {:weight= => 1,:width= => 0, :height= => :match_parent}
 
     end
-      fragmentTransaction = fragment_manager.begin_transaction
-      tf = TitlesFragment.new
-      fragmentTransaction.add($package.R.id.titles, tf)
-      fragmentTransaction.commit
-
-      #tf.id = $package.R.id.titles
-      # tf.layout_weight="1"
-      # layout_width="0px"
-      # layout_height="match_parent"
-      #@view_parent.addView(tf, @view_parent.child_count)
-
+    fragmentTransaction = fragment_manager.begin_transaction
+    tf = TitlesFragment.new
+    fragmentTransaction.add($package.R.id.titles, tf)
+    fragmentTransaction.commit
   rescue Exception
     puts "Exception creating activity: #{$!}"
     puts $!.backtrace.join("\n")
-  end
-
-  def onResume
-    super
-  end
-
-  def onPause
-    super
   end
 end
 ```
