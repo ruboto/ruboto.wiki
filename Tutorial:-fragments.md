@@ -227,3 +227,9 @@ class DetailsActivity < android.app.Activity
   end
 end
 ```
+
+## Try it!
+
+```bash
+rake install start
+```
