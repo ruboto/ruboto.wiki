@@ -1,4 +1,4 @@
-## Our goal
+## Our goal (not working, yet)
 
 Use fragments in a Ruboto activity.
 
