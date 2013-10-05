@@ -24,12 +24,17 @@ cd fragments
 
 ## Load the XML layout in the activity
 
-Change the onCreate method in **src/fragments_activity.rb to this
+Change **src/fragments_activity.rb to this
 
 ```Ruby
-def onCreate(savedInstanceState)
-  super
-  setContentView($package.R.layout.fragment_layout)
+class FragmentsActivity
+  def onCreate(savedInstanceState)
+    super
+    setContentView($package.R.layout.fragment_layout)
+  rescue Exception
+    puts "Exception creating activity: #{$!}"
+    puts $!.backtrace.join("\n")
+  end
 end
 ```
 
