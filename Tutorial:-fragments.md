@@ -72,7 +72,7 @@ Add a new file **res/layout/fragment_layout.xml** for layout for other configura
 
 ## Add the fragment class file
 
-Add a new file **src/titles_fragment.rb``` with the following content:
+Add a new file **src/titles_fragment.rb** with the following content:
 
 ```Ruby
 class TitlesFragment < android.app.ListFragment
