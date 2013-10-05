@@ -28,8 +28,8 @@ Change the onCreate method in **src/fragments_activity.rb to this
 
 ```Ruby
 def onCreate(savedInstanceState)
-    super
-    setContentView($package.R.layout.fragment_layout)
+  super
+  setContentView($package.R.layout.fragment_layout)
 end
 ```
 
