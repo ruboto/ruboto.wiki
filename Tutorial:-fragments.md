@@ -40,7 +40,7 @@ end
 
 ## Add the main activity layout XMLs
 
-Add a new file **res/layout-land/fragment_layout.xml** for the landscape layout
+Add a new file **res/layout-land/fragment_layout.xml** for the landscape layout.  You will have to create the new directory **res/layout-land**.
 
 ```XML
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
