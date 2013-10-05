@@ -77,6 +77,8 @@ Add a new file **res/layout/fragment_layout.xml** for layout for other configura
 Add a new file **src/titles_fragment.rb** with the following content:
 
 ```Ruby
+require 'jruby/core_ext'
+
 class TitlesFragment < android.app.ListFragment
   def onActivityCreated(savedInstanceState)
     @curCheckPosition = 0
@@ -127,7 +129,7 @@ class TitlesFragment < android.app.ListFragment
       # Check what fragment is currently shown, replace if needed.
       DetailsFragment details = (DetailsFragment)
                     getFragmentManager().findFragmentById($package.R.id.details)
-      if (details == null || details.getShownIndex() != index) {
+      if (details == null || details.getShownIndex() != index)
         # Make new fragment to show this selection.
         details = DetailsFragment.newInstance(index)
 
@@ -153,6 +155,8 @@ class TitlesFragment < android.app.ListFragment
     end
   end
 end
+
+TitlesFragment.become_java!
 ```
 
 ## Add the details fragment class file
