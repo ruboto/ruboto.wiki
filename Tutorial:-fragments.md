@@ -1,4 +1,4 @@
-## Our goal (not working, yet)
+## Our goal
 
 Use fragments in a Ruboto activity.
 
@@ -82,7 +82,11 @@ Add a new file **res/layout/fragment_layout.xml** for layout for other configura
 Add a new file **src/titles_fragment.rb** with the following content:
 
 ```Ruby
+require 'ruboto/base'
 require 'jruby/core_ext'
+require 'shakespeare'
+
+import android.widget.ArrayAdapter
 
 class TitlesFragment < android.app.ListFragment
   def onActivityCreated(savedInstanceState)
@@ -96,16 +100,16 @@ class TitlesFragment < android.app.ListFragment
     # Check to see if we have a frame in which to embed the details
     # fragment directly in the containing UI.
     detailsFrame = activity.findViewById($package.R.id.details)
-    mDualPane = detailsFrame != nil && detailsFrame.visibility == android.view.View::VISIBLE
+    @dualPane = detailsFrame != nil && detailsFrame.visibility == android.view.View::VISIBLE
 
     if savedInstanceState != nil
       # Restore last state for checked position.
       @curCheckPosition = savedInstanceState.getInt("curChoice", 0)
     end
 
-    if mDualPane
+    if @dualPane
       # In dual-pane mode, the list view highlights the selected item.
-      getListView().setChoiceMode(ListView::CHOICE_MODE_SINGLE)
+      getListView().setChoiceMode(android.widget.ListView::CHOICE_MODE_SINGLE)
       # Make sure our UI is in the correct state.
       showDetails(@curCheckPosition)
     end
@@ -126,27 +130,22 @@ class TitlesFragment < android.app.ListFragment
   def showDetails(index)
     @curCheckPosition = index
 
-    if mDualPane
+    if @dualPane
       # We can display everything in-place with fragments, so update
       # the list to highlight the selected item and show the data.
       getListView().setItemChecked(index, true)
 
       # Check what fragment is currently shown, replace if needed.
-      DetailsFragment details = (DetailsFragment)
-                    getFragmentManager().findFragmentById($package.R.id.details)
-      if (details == null || details.getShownIndex() != index)
+      details = getFragmentManager().findFragmentById($package.R.id.details)
+      if details == nil || details.getShownIndex() != index
         # Make new fragment to show this selection.
         details = DetailsFragment.newInstance(index)
 
         # Execute a transaction, replacing any existing fragment
         # with this one inside the frame.
         ft = fragment_manager.beginTransaction
-        if index == 0
-          ft.replace($package.R.id.details, details)
-        else
-          ft.replace($package.R.id.a_item, details)
-        end
-        ft.setTransition(FragmentTransaction::TRANSIT_FRAGMENT_FADE)
+        ft.replace($package.R.id.details, details)
+        ft.setTransition(android.app.FragmentTransaction::TRANSIT_FRAGMENT_FADE)
         ft.commit
       end
 
@@ -162,6 +161,12 @@ class TitlesFragment < android.app.ListFragment
 end
 
 TitlesFragment.become_java!
+
+puts "$LOAD_PATH: #{$LOAD_PATH}"
+puts __FILE__
+puts "X TitlesFragment: #{TitlesFragment}"
+puts "Java::ruby.TitlesFragment: #{Java::ruby.TitlesFragment}"
+puts "Java::RubyTitlesFragment: #{Java::RubyTitlesFragment}"
 ```
 
 ## Add the details fragment class file
@@ -176,7 +181,7 @@ class DetailsFragment < android.app.Fragment
     f = DetailsFragment.new
 
     # Supply index input as an argument.
-    args = Bundle.new
+    args = android.os.Bundle.new
     args.putInt("index", index)
     f.setArguments(args)
 
@@ -199,13 +204,13 @@ class DetailsFragment < android.app.Fragment
       return nil
     end
 
-    scroller = ScrollView.new(getActivity())
-    text = TextView.new(getActivity())
-    padding = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+    scroller = android.widget.ScrollView.new(getActivity())
+    text = android.widget.TextView.new(getActivity())
+    padding = android.util.TypedValue.applyDimension(android.util.TypedValue::COMPLEX_UNIT_DIP,
                 4, getActivity().getResources().getDisplayMetrics())
     text.setPadding(padding, padding, padding, padding)
     scroller.addView(text)
-    text.setText(Shakespeare.DIALOGUE[getShownIndex()])
+    text.setText(Shakespeare::DIALOGUE[getShownIndex()])
     return scroller
   end
 end
@@ -221,8 +226,7 @@ class DetailsActivity < android.app.Activity
   def onCreate(savedInstanceState)
     super
 
-    if (resources.configuration.orientation
-                == Configuration::ORIENTATION_LANDSCAPE)
+    if resources.configuration.orientation == Configuration::ORIENTATION_LANDSCAPE
       # If the screen is now in landscape mode, we can show the
       # dialog in-line with the list so we don't need this activity.
       finish
@@ -238,6 +242,36 @@ class DetailsActivity < android.app.Activity
   end
 end
 ```
+
+## Add the actual content
+
+The example in the Android developer documentation refers to a Shakespear class.  We have reconstructed it here.  Feel free to add more to it.
+
+```Ruby
+class Shakespeare
+  TITLES = [
+      'Title 1',
+      'Title 2',
+      'Title 3',
+      'Title 4',
+      'Title 5',
+      'Title 6',
+      'Title 7',
+      'Title 8',
+  ]
+  DIALOGUE = [
+      'Dialogue 1',
+      'Dialogue 2',
+      'Dialogue 3',
+      'Dialogue 4',
+      'Dialogue 5',
+      'Dialogue 6',
+      'Dialogue 7',
+      'Dialogue 8',
+  ]
+end
+```
+
 
 ## Try it!
 
@@ -264,21 +298,36 @@ class FragmentsActivity
 
   def onCreate(savedInstanceState)
     super
-    setContentView linear_layout :orientation => :horizontal,
-        :layout => {:width= => :match_parent, :height= => :match_parent} do
+    self.content_view = linear_layout :orientation => :horizontal, :id => 42 do
+      frame_layout :id=>$package.R.id.titles,
+                   :layout => {:weight= => 1,:width= => 0, :height= => :match_parent}
+
+      frame_layout :id=>$package.R.id.details,
+                   :layout => {:weight= => 1,:width= => 0, :height= => :match_parent}
+
+    end
+      fragmentTransaction = fragment_manager.begin_transaction
       tf = TitlesFragment.new
-      tf.id = $package.R.id.titles
+      fragmentTransaction.add($package.R.id.titles, tf)
+      fragmentTransaction.commit
+
+      #tf.id = $package.R.id.titles
       # tf.layout_weight="1"
       # layout_width="0px"
       # layout_height="match_parent"
+      #@view_parent.addView(tf, @view_parent.child_count)
 
-      frame_layout :id=>$package.R.id.details,
-                   :layout => {:weight= => 1,:width= => "0px", :height= => :match_parent},
-                :background=> android.R::attr::detailsElementBackground
-    end
   rescue Exception
     puts "Exception creating activity: #{$!}"
     puts $!.backtrace.join("\n")
+  end
+
+  def onResume
+    super
+  end
+
+  def onPause
+    super
   end
 end
 ```
