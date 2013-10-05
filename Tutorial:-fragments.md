@@ -22,6 +22,37 @@ ruboto gen app --package org.ruboto.example.fragments
 cd fragments
 ```
 
+## Load the XML layout in the activity
+
+Change the onCreate method in **src/fragments_activity.rb to this
+
+```Ruby
+def onCreate(savedInstanceState)
+    super
+    setContentView($package.R.layout.fragment_layout)
+end
+```
+
+## Add the main activity layout XML
+
+Add a new file **res/layout/fragment_layout.xml**
+
+```XML
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <fragment class="com.example.android.apis.app.FragmentLayout$TitlesFragment"
+            android:id="@+id/titles" android:layout_weight="1"
+            android:layout_width="0px" android:layout_height="match_parent" />
+
+    <FrameLayout android:id="@+id/details" android:layout_weight="1"
+            android:layout_width="0px" android:layout_height="match_parent"
+            android:background="?android:attr/detailsElementBackground" />
+
+</LinearLayout>
+```
+
 ## Add the fragment class file
 
 Add a new file **src/example_fragment.rb``` with the following content:
