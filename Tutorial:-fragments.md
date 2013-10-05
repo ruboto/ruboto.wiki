@@ -244,3 +244,47 @@ end
 ```bash
 rake install start
 ```
+
+## Hate XML?
+
+The above example should work, but you may prefer building your UI programmatically instead of using XML.  Builsing the UI using Ruby code enables a rapid change cycle by just reloading the Ruby code without having to building, installing, and restarting the app.
+
+Change **src/fragments_activity.rb** to this
+
+```Ruby
+require 'ruboto/activity/reload'
+require 'ruboto/widget'
+require 'titles_fragment'
+require 'details_fragment'
+
+ruboto_import_widgets :LinearLayout, :FrameLayout
+
+class FragmentsActivity
+  include Ruboto::Activity::Reload
+
+  def onCreate(savedInstanceState)
+    super
+    setContentView linear_layout :orientation => :horizontal,
+        :layout => {:width= => :match_parent, :height= => :match_parent} do
+      tf = TitlesFragment.new
+      tf.id = $package.R.id.titles
+      # tf.layout_weight="1"
+      # layout_width="0px"
+      # layout_height="match_parent"
+
+      frame_layout :id=>$package.R.id.details,
+                   :layout => {:weight= => 1,:width= => "0px", :height= => :match_parent},
+                :background=> android.R::attr::detailsElementBackground
+    end
+  rescue Exception
+    puts "Exception creating activity: #{$!}"
+    puts $!.backtrace.join("\n")
+  end
+end
+```
+
+## Try it again
+
+```
+rake update_scripts_restart
+```
