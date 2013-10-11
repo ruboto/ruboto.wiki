@@ -45,15 +45,10 @@ class DialogFragmentActivity
           text_view :id => 42, :text => title, :text_size => 48.0,
                     :gravity => android.view.Gravity::CENTER
         end
+    ft = getFragmentManager.beginTransaction
+    ft.addToBackStack(nil)
+    ExampleDialogFragment.new.show(ft, 'example_dialog')
   end
-
-  def onResume
-     super
-     ft = getFragmentManager.beginTransaction
-     ft.addToBackStack(nil)
-     ExampleDialogFragment.new.show(ft, 'example_dialog')
-  end
-
 end
 
 class ExampleDialogFragment < android.app.DialogFragment
