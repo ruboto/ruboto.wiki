@@ -41,9 +41,9 @@ class DialogFragmentActivity
     set_title 'Dialog Fragment Example'
 
     self.content_view =
-        linear_layout :orientation => :vertical, :gravity => android.view.Gravity::CENTER do
+        linear_layout :orientation => :vertical, :gravity => :center do
           text_view :id => 42, :text => title, :text_size => 48.0,
-                    :gravity => android.view.Gravity::CENTER
+                    :gravity => :center
         end
     ft = getFragmentManager.beginTransaction
     ft.addToBackStack(nil)
@@ -61,9 +61,9 @@ class ExampleDialogFragment < android.app.DialogFragment
     dialog.title = @some_var
 
     linear_layout :orientation => :vertical do
-      linear_layout :gravity => Gravity::CENTER, :layout => {:width= => :fill_parent} do
+      linear_layout :gravity => :center, :layout => {:width= => :fill_parent} do
         text_view :text => @some_var, :id => 43, :text_size => 40.0,
-                  :gravity => android.view.Gravity::CENTER
+                  :gravity => :center
       end
     end
   end
