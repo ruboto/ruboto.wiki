@@ -30,7 +30,7 @@ cd dialog_fragment
 
 Change **src/dialog_fragment_activity.rb** to this
 
-```Ruby
+```ruby
 require 'ruboto/widget'
 
 ruboto_import_widgets :LinearLayout, :TextView
