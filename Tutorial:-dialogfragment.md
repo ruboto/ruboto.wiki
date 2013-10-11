@@ -22,7 +22,7 @@ ruboto|RubotoCore| Device | Android|Android SDK| Tester |
 
 ```
 ruboto gen app --package org.ruboto.example.dialog_fragment -t android-11
-cd fragments
+cd dialog_fragment
 ```
 
 ## Prepare the activity and add the dialog fragment
