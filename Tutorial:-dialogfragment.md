@@ -1,6 +1,6 @@
 ## Our goal
 
-Use display a dialog fragment in a Ruboto activity.
+Display a dialog fragment in a Ruboto activity.
 
 ## Prerequisites
 
