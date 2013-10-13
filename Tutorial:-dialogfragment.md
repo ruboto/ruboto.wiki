@@ -21,8 +21,8 @@ ruboto|RubotoCore| Device | Android|Android SDK| Tester |
 ## Create your project
 
 ```
-ruboto setup -y -t 11
-ruboto gen app --package org.ruboto.example.dialog_fragment -t android-11
+ruboto setup -y -t 15
+ruboto gen app --package org.ruboto.example.dialog_fragment -t 15
 cd dialog_fragment
 ```
 
