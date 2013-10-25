@@ -14,7 +14,7 @@ For this example:
 
 3- insert the certificate to project with the command:
 
-`keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt"
+`keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt"`
 `-alias IntermediateCA -keystore` `"res/raw/client.bks" -provider` `org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath`
 `"/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)`
 
