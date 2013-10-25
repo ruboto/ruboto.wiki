@@ -16,9 +16,11 @@ For this example:
 
     keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt" -alias IntermediateCA -keystore "res/raw/client.bks" -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)
 
-4- Paste RequestHTTPS.java inside your project 
+4- Paste RequestHTTPS.java inside your project
+
 download here
-    https://gist.github.com/lucaspiressimao/6499643
+https://gist.github.com/lucaspiressimao/6499643
+
 5- call all requires inside you main file Activity
 
     require 'java'
