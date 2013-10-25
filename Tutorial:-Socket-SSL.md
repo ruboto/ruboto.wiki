@@ -16,9 +16,12 @@ For this example:
 
 3- insert the certificate to project with the command:
 
-keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt" -alias IntermediateCA -keystore "res/raw/client.bks" -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)
+    keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt" -alias IntermediateCA -keystore "res/raw/client.bks" -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)
 
 4- Paste SocketSSL.java and MySSLSocketFactory.java inside your project
+
+download here https://gist.github.com/lucaspiressimao/6467806
+
 5- call all requires inside you main file Activity
 
 require 'java'
@@ -50,5 +53,4 @@ Create a new thread
           #and close
           new_sock.close
      end
-
 
