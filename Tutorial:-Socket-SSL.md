@@ -28,7 +28,7 @@ java_import "yourpackage.RequestHTTPS"
 
 Now you are ready to use it. How to?
 
-`thread = Thread.new do`
+`thread = Thread.new do \n`
 `   request = RequestHTTPS.new(self)`
 `   request.start(Ruboto::R::raw::client)`
 `   #Here you have to do something to wait loading certificate`
