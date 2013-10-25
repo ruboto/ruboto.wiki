@@ -17,6 +17,7 @@
 * [[Tutorial: Make a widget]]
 * [[Tutorial: List received SMSs]]
 * [[Tutorial: Write a Gosu game]]
+* [[Tutorial: Socket SSL]]
 * [[Tutorial: Debugging]] - *WANTED!*
 * [[Example: Spinner]]
 
