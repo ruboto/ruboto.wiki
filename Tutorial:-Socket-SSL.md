@@ -1,4 +1,6 @@
-First off all, you need to insert the keys in you project. Use the client certificate, that there are two entries:
+First off all, you need to insert the keys in you project.
+For this case we used One-Way SSL authentication
+Use the client certificate, that there are two entries:
 
 -----BEGIN CERTIFICATE-----
 
@@ -14,24 +16,39 @@ For this example:
 
 3- insert the certificate to project with the command:
 
-    keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt" -alias IntermediateCA -keystore "res/raw/client.bks" -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)
+keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt" -alias IntermediateCA -keystore "res/raw/client.bks" -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)
 
-4- Paste RequestHTTPS.java inside your project
-
-download here
-https://gist.github.com/lucaspiressimao/6499643
-
+4- Paste SocketSSL.java and MySSLSocketFactory.java inside your project
 5- call all requires inside you main file Activity
 
-    require 'java'
-    java_require 'yourpath/RequestHTTPS'
-    java_import "yourpackage.RequestHTTPS"
+require 'java'
 
-Now you are ready to use it. How to?
+java_require 'yourpath/SocketSSL'
 
-    thread = Thread.new do
-       request = RequestHTTPS.new(self)
-       request.start(Ruboto::R::raw::client)
-       #Here you have to do something to wait loading certificate
-       retorno = request.GET("https://YOUR URL HERE")
-    end
+java_import "yourpackage.SocketSSL"
+
+Now you are ready to use it.
+How to?
+
+Create a new thread
+
+
+     @eth_thread = Thread.with_large_stack(512) 
+          #create a new socket - pass the context      
+          new_sock = SocketSSL.new(self)
+
+          new_sock.start(Ruboto::R::raw::client)
+          
+          #here you need to create something to wait the socket load CA it will take 1 or 2 seconds
+     
+          #Send message
+          new_sock.send("Hello World")
+     
+          #read it
+          retorno = new_sock.receive
+     
+          #and close
+          new_sock.close
+     end
+
+
