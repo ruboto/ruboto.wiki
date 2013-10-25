@@ -14,9 +14,7 @@ For this example:
 
 3- insert the certificate to project with the command:
 
-`keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt"`
-`-alias IntermediateCA -keystore` `"res/raw/client.bks" -provider` `org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath`
-`"/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)`
+keytool -importcert -v -trustcacerts -file "/path/to/certificate/ca.crt" -alias IntermediateCA -keystore "res/raw/client.bks" -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "/path/to/jarfile/bcprov-jdk16-145.jar" -storetype BKS -storepass (password)
 
 4- Paste RequestHTTPS.java inside your project 5- call all requires inside you main file Activity
 
@@ -28,9 +26,9 @@ java_import "yourpackage.RequestHTTPS"
 
 Now you are ready to use it. How to?
 
-`thread = Thread.new do \n`
-`   request = RequestHTTPS.new(self)`
-`   request.start(Ruboto::R::raw::client)`
-`   #Here you have to do something to wait loading certificate`
-`   retorno = request.GET("https://YOUR URL HERE")`
-`end`
+    thread = Thread.new do
+       request = RequestHTTPS.new(self)
+       request.start(Ruboto::R::raw::client)
+       #Here you have to do something to wait loading certificate
+       retorno = request.GET("https://YOUR URL HERE")
+    end
