@@ -18,11 +18,9 @@ For this example:
 
 4- Paste RequestHTTPS.java inside your project 5- call all requires inside you main file Activity
 
-require 'java'
-
-java_require 'yourpath/RequestHTTPS'
-
-java_import "yourpackage.RequestHTTPS"
+    require 'java'
+    java_require 'yourpath/RequestHTTPS'
+    java_import "yourpackage.RequestHTTPS"
 
 Now you are ready to use it. How to?
 
