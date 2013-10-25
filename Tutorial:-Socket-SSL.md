@@ -24,11 +24,9 @@ download here https://gist.github.com/lucaspiressimao/6467806
 
 5- call all requires inside you main file Activity
 
-require 'java'
-
-java_require 'yourpath/SocketSSL'
-
-java_import "yourpackage.SocketSSL"
+    require 'java'
+    java_require 'yourpath/SocketSSL'
+    java_import "yourpackage.SocketSSL"
 
 Now you are ready to use it.
 How to?
