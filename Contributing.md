@@ -3,7 +3,7 @@
 All are welcome with whatever you can do.  We have a few guidelines we work by:
 
 * Guidelines
-  * Two pair of eyes on every commit.  Use Pull Requests to get a review of you change before merging.
+  * Two pair of eyes on every commit.  Use Pull Requests to get a review of your change before merging.
     Owners may merge their changes after a 24 hour waiting period if nobody responds to the merge request.
   * Tests should work on every commit to master.
   * Experiments should be done on a fork or topic branch.
