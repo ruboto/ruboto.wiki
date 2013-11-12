@@ -1,6 +1,8 @@
 **We need more people to contribute to our project!**
 
-All are welcome with whatever you can do.  We have a few guidelines we work by:
+All are welcome with whatever you can do.  If you want to help out, open an issue in the [issue tracker](https://github.com/ruboto/ruboto/issues) with the title "How can I help?"
+
+We have a few guidelines we work by:
 
 * Guidelines
   * Two pair of eyes on every commit.  Use Pull Requests to get a review of your change before merging.
