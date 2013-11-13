@@ -1,6 +1,6 @@
 ## Register as an Android developer
 
-http://market.android.com/publish
+https://play.google.com/apps/publish
 
 ## Get informed
 
