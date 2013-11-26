@@ -71,24 +71,24 @@ Within your on_create method you can call setContentView (or self.content_view =
 
 ```ruby
 linear_layout(:orientation => :vertical, :padding => [5,5,5,5]) do
-  linear_layout(:layout => {:width= => :fill_parent, :height= => :wrap_content}) do
+  linear_layout(:layout => {:width => :fill_parent, :height => :wrap_content}) do
     edit_text(:single_line => true, :hint => "Enter search criteria", 
-                :layout => {:width= => :fill_parent, :height= => :wrap_content, :weight= => 1.0})
+                :layout => {:width => :fill_parent, :height => :wrap_content, :weight => 1.0})
     button(:text => "Search",
                 :on_click_listener => RubotoOnClickListener.new.handle_click{|view| do_something},
-                :layout => {:width= => :wrap_content, :height= => :wrap_content})
+                :layout => {:width => :wrap_content, :height => :wrap_content})
   end
   # Still need to set up the contents of the ListView, but that will have to be covered elsewhere
-  list_view(:layout => {:width= => :fill_parent, :height= => :fill_parent, :weight= => 1.0})
+  list_view(:layout => {:width => :fill_parent, :height => :fill_parent, :weight => 1.0})
 end
 ```
 
 Better! Here's what's happening behind the scenes:
 
 + ruboto_import_widgets imports the widget and sets up a method on activities to build the UI element
-+ Each widget then takes a hash of parameters that get converted into "set" calls on the new widget
++ Each widget then takes a hash of parameters. The keys gets converted into a method call (either with "=" or a direct method call) on the new widget.
 + You can either specify a single value (e.g., :orientation => :vertical) or an array for methods that take multiple parameters (e.g., :padding => [5, 5, 5, 5])
-+ The :layout key of the hash holds special properties to be passed to the LayoutParams (after addView). Most LayoutParams are fields or methods that don't start with set (e.g., addRule). For this reason, "set" will not be added. Also note the need to add the "=" as the setter for fields (i.e., it is :width= => :fill_parent not :width => :fill_parent)
++ The :layout key of the hash holds special properties to be passed to the LayoutParams (after addView). Note: Up to 0.16.0, you needed to add an "=" for directly setting values (e.g., :width= => :fill_parent). As of 0.16.1, that restriction has been removed (e.g., :width => :fill_parent) works.
 + Layouts can take advantage of a block to add widgets created in the block as child views
 + The method or block returns the new widget so it can be sent to setContentView, used to addView, and/or captured in a variable.
 
