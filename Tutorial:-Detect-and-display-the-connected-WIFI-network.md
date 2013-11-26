@@ -113,7 +113,7 @@ class WifiDetectorActivity
     set_title 'My WIFI Detector'
 
     self.content_view = linear_layout :orientation => :vertical, :gravity => android.view.Gravity::CENTER do
-      button :text => 'Show WIFI state', :width => :wrap_content, :on_click_listener => proc{show_wifi_state}
+      button :text => 'Show WIFI state', :layout => {:width => :wrap_content}, :on_click_listener => proc{show_wifi_state}
     end
   end
 
