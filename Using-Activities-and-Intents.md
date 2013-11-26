@@ -115,8 +115,8 @@ $activity.start_ruboto_activity("$activity_example") do
 
     self.content_view = linear_layout(:orientation => :vertical) do
       @text_view = text_view :text => "Welcome"
-      button :text => "Capture", :width => :wrap_content, :on_click_listener => @on_capture_click
-      button :text => "Edit", :width => :wrap_content, :on_click_listener => @on_edit_click
+      button :text => "Capture", :layout => {:width => :wrap_content}, :on_click_listener => @on_capture_click
+      button :text => "Edit", :layout => {:width => :wrap_content}, :on_click_listener => @on_edit_click
     end
   end
 
