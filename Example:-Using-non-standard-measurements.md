@@ -36,7 +36,7 @@ $activity.start_ruboto_activity "$sample_activity" do
       px = TypedValue.applyDimension(TypedValue::COMPLEX_UNIT_PT, 20,
                                      getResources.getDisplayMetrics)
       image_view(:image_resource => $package::R.drawable.logo,
-                 :width => px)
+                 :layout => {:width => px})
     end
   end
 end
