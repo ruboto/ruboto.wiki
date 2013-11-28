@@ -299,10 +299,10 @@ class FragmentsActivity
     super
     self.content_view = linear_layout :orientation => :horizontal, :id => 42 do
       frame_layout :id=>$package.R.id.titles,
-                   :layout => {:weight= => 1,:width= => 0, :height= => :match_parent}
+                   :layout => {:weight => 1,:width => 0, :height => :match_parent}
 
       frame_layout :id=>$package.R.id.details,
-                   :layout => {:weight= => 1,:width= => 0, :height= => :match_parent}
+                   :layout => {:weight => 1,:width => 0, :height => :match_parent}
 
     end
     fragmentTransaction = fragment_manager.begin_transaction
