@@ -250,10 +250,12 @@ class WidgetConfigure
 
     self.content_view =
         linear_layout :orientation => :vertical do
-          @text_view = text_view :text => 'Configure me!', :id => 42, :width => :match_parent,
+          @text_view = text_view :text => 'Configure me!', :id => 42, 
+                                 :layout => {:width => :match_parent},
                                  :gravity => :center, :text_size => 48.0
-          @mAppWidgetPrefix = edit_text :id => 43, :width => :match_parent
-          button :text => 'Save', :width => :match_parent, :id => 44, :on_click_listener => proc {|v| configure(v) }
+          @mAppWidgetPrefix = edit_text :id => 43, :layout => {:width => :match_parent}
+          button :text => 'Save', :layout => {:width => :match_parent}, 
+                                  :id => 44, :on_click_listener => proc {|v| configure(v) }
         end
     intent = getIntent()
     extras = intent.getExtras()
@@ -329,8 +331,8 @@ class WidgetActivity
     self.content_view =
         linear_layout :orientation => :vertical do
           @text_view = text_view :text => flash_available ? 'Place the Flashlight widget on your home screen.' : 'No flash available.',
-                                 :id => 42, :width => :match_parent, :gravity => :center,
-                                 :text_size => 48.0
+                                 :id => 42, :layout => {:width => :match_parent}, 
+                                 :gravity => :center, :text_size => 48.0
         end
   rescue
     puts "Exception creating activity: #{$!}"
