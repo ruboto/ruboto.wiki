@@ -17,8 +17,8 @@ Ruboto works with all major implementations.  Take your pick:
 
 You can download Ruby from any of these sources, or you can install them using a Ruby environment manager:
 
-* rvm https://rvm.io
-* pik https://github.com/vertiginous/pik
+* rvm https://rvm.io (*nix)
+* pik https://github.com/vertiginous/pik (Windows)
 
 
 ## Install ruboto
