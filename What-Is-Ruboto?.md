@@ -40,9 +40,11 @@ More details on the ruboto command are coming soon.
 
 ###The Ruboto Core Application
 
-Because JRuby is an interpreted language there must be a copy of JRuby on the Android device. Ruboto achieves this with ruboto-core which provides a single copy of JRuby for use by all the Ruboto apps on the Android device. This makes life easier for the developer because individual apps are smaller and quicker to build and deploy. The first time a Ruboto app is installed on an Android device the user will be prompted to download and install ruboto-core from the Google Play store. However, if you prefer, it is also possible with Ruboto to include the JRuby code directly within an application.
+Because JRuby is an interpreted language there must be a copy of JRuby on the Android device. Ruboto achieves this with Ruboto Core which provides a single copy of JRuby for use by all the Ruboto apps on the Android device. This makes life easier for the developer because individual apps are smaller and quicker to build and deploy. The first time a Ruboto app is installed on an Android device the user will be prompted to download and install [Ruboto Core from the Google Play store](https://play.google.com/store/apps/details?id=org.ruboto.core). However, if you prefer, it is also possible with Ruboto to include the JRuby code directly within an application.
 
 ###The Ruboto IRB Application
+
+Ruboto IRB is a separate application on the [Google Play store](https://play.google.com/store/apps/details?id=org.ruboto.irb). It offers you the ability to interact directly with JRuby's script container on your device. You can evaluate single lines of code or create/run full scripts. One of the demo scripts uses webrick to create a server, allowing you to interact with Ruboto on your device through a browser on your local network. For more information on Ruboto IRB, check out the [[Using-Ruboto-IRB-to-jump-start-development]] page.  
 
 ##Creating a Ruboto Application
 
