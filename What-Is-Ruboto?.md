@@ -29,12 +29,12 @@ The primary result of installing the ruboto gem is a new command line script `ru
     ruboto --version # Prints the version of your ruboto gem
 
 Through `ruboto` you can:
+- Set up or check your development environment
+- Set up and/or launch an emulator
 - Generate a new Ruboto/Android application directory
 - Generate additional Ruboto components for your exisiting application
 - Update the Ruboto components of an existing application
 - Add JRuby to your existing application
-- Set up or check your development environment
-- Set up and/or launch an emulator
 
 More details on the ruboto command are coming soon.
 
@@ -44,7 +44,7 @@ Because JRuby is an interpreted language there must be a copy of JRuby on the An
 
 ###The Ruboto IRB Application
 
-Ruboto IRB is a separate application on the [Google Play store](https://play.google.com/store/apps/details?id=org.ruboto.irb). It offers you the ability to interact directly with JRuby's script container on your device. You can evaluate single lines of code or create/run full scripts. One of the demo scripts uses webrick to create a server, allowing you to interact with Ruboto on your device through a browser on your local network. For more information on Ruboto IRB, check out the [[Using-Ruboto-IRB-to-jump-start-development]] page.  
+Ruboto IRB is a separate application on the [Google Play store](https://play.google.com/store/apps/details?id=org.ruboto.irb). It offers you the ability to interact directly with JRuby's script container on your device. You can evaluate single lines of code or create/run full scripts. One of the demo scripts uses webrick to create a server, allowing you to interact with Ruboto on your device through a browser on your local network. For more information on Ruboto IRB, check out the [[Using Ruboto IRB to jump start development]] page.  
 
 ##Creating a Ruboto Application
 
@@ -76,7 +76,7 @@ _instructions for building and deploying the basic application with as much hand
 
 Extending the basic application to include your own code
 
-_some simple and easily understood examples of modifying the app to do other stuff - with the emphasis on clarity andsimplicity_
+_some simple and easily understood examples of modifying the app to do other stuff - with the emphasis on clarity and simplicity_
 
 _advice about how to develop your app with several .rb files (as is common with JRuby)_
 
