@@ -8,7 +8,7 @@ The following apps use Ruboto and we will ensure they work well with each new re
 ### Ruboto Core
 * Home page: http://ruboto.org/
 * Market: https://play.google.com/store/apps/details?id=org.ruboto.core
-* Manual download: https://github.com/ruboto/ruboto/downloads
+* Manual download: http://ruboto.org/downloads/index.html
 
 ### Android API Browser
 * Home page: https://github.com/rscottm/Android-API-Browser
