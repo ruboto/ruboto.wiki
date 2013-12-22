@@ -48,7 +48,7 @@ Ruboto IRB is a separate application on the [Google Play store](https://play.goo
 
 ##Creating a Ruboto Application
 
-The instructions for setting up your PC as a development platform for Ruboto apps are in the [[Getting started with Ruboto]] page.
+The instructions for setting up your PC as a development platform for Ruboto apps are in the [[Setting Up a Ruboto Development Environment]] page.
 
 If you are testing your Ruboto apps on the Android emulator you will be free to choose any Android version. However if you wish to try your apps on an Android device you will need to know the version of the Android OS on that device and include the appropriate Android package for that OS version.
 
