@@ -49,13 +49,17 @@ Other options for `ruboto gen app`:
 * Subclass of EntryPointActivity
 
 #### EntryPointActivity.java
-* Manages the JRuby start up within the context of the Android Activity lifecycle
+* Checks to see if JRuby is running. If not, creates a SplashActivity and then finishes
+* Subclass of RubotoActivity
+
+#### SplashActivity.java
+* Manages the JRuby start up
 * While JRuby is starting up, this class can display either a splash screen or a progress dialog
 * Insures that start up happens in secondary thread, to insure that the UI does not hang while waiting
-* EntryPointActivity has an added responsibility in relation to apps that need RubotoCore. If RubotoCore is not present:
+* SplashActivity has an added responsibility in relation to apps that need RubotoCore. If RubotoCore is not present:
     * Changes the display to prompt users to load it from the Play Store.
     * Starts a BroadcastReceiver to be notified when installation is complete
-* Subclass of RubotoActivity
+* Once JRuby is started, SplashActivity refires the EntryPointActivity and finishes
 
 #### RubotoActivity.java
 * Primarily responsible for allowing a specific Activity instance to interact with its counterpart in JRuby
@@ -95,9 +99,3 @@ Other options for `ruboto gen app`:
 * Defines a Ruby class called NewDemoActivity
 * An instance of this class becomes the companion to the Java instance of NewDemoActivity
 * Start to customize your app by modifying the contents of this script
-
-
-***
-
-### Extending Your App
-* Coming soon...
