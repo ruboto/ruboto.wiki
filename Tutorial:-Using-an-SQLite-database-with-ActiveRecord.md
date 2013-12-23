@@ -1,6 +1,6 @@
 ## Our goal
 
-We want to access an SQLite database using ActiveRecord.
+We want to access an SQLite database using ActiveRecord.  We will be using the [SQLDroid](https://github.com/SQLDroid/SQLDroid) jar distributed by the [sqldroid](http://rubygems.org/gems/sqldroid) gem.
 
 ## Prerequisites
 
