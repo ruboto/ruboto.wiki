@@ -126,6 +126,27 @@ class BarcodeScanningActivity
 end
 ```
 
+## Add Activity, Feature, and Permission declarations to the manifest
+
+Edit **AndroidManifest.xml**.
+
+Add this activity declaration inside the ```application```tag:
+```xml
+<activity android:name="jim.h.common.android.lib.zxing.CaptureActivity"
+    android:screenOrientation="landscape" android:configChanges="orientation|keyboardHidden"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+    android:windowSoftInputMode="stateAlwaysHidden" />        
+```
+
+Add these feature and permission declarations just below the ```uses-sdk```tag:
+
+```xml
+<uses-feature android:name="android.hardware.camera" />
+<uses-feature android:name="android.hardware.camera.autofocus" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.FLASHLIGHT" />
+```
+
 ## Go!
 
 Update the scripts and restart the application:
