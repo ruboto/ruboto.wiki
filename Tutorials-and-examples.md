@@ -20,6 +20,6 @@
 * [[Tutorial: Socket SSL]]
 * [[Tutorial: Debugging]] - *WANTED!*
 * [[Example: Spinner]]
-* [[Tutorial: Barcode scanning]] - ***NEW***
+* [[Tutorial: Barcode scanning]] using a utility project - ***NEW***
 
 We run automated tests at https://travis-ci.org/ruboto/ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
