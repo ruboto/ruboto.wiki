@@ -37,6 +37,10 @@ cd barcode_scanning
 
 Download https://android-zxinglib.googlecode.com/files/android-zxinglib-1.0.zip, unpack it and copy ```android-zxinglib-1.0/ZXingLib/libs/core.jar``` to the ```libs``` directory in your project.
 
+## Add the zxinglib helper classes
+
+Copy the ```android-zxinglib-1.0/ZXingLib/src/jim``` directory to the ```src``` directory in your project.
+
 ## Add the primary activity
 
 Edit *src/barcode_scanning_activity.rb* to this:
