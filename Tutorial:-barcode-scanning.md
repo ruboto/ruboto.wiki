@@ -25,13 +25,13 @@ This tutorial has been tested with the following setups:
 Our app will use Android 4.1, api level 16, and the zxinglib uses api level 13.
 
 ```
-ruboto setup -t 13 -t 16
+ruboto setup -t 13 -t 15
 ```
 
 ## Create your project
 
 ```
-ruboto gen app -t 16 --package org.ruboto.example.barcode_scanning
+ruboto gen app -t 15 --package org.ruboto.example.barcode_scanning
 cd barcode_scanning
 ```
 
