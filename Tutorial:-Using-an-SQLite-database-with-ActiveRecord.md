@@ -12,7 +12,7 @@ This tutorial has been tested with the following setups:
 
   ruboto  |RubotoCore| ActiveRecord | ARJDBC |SQLDroid| Device              | Android|Android SDK| Tester |
 ----------|----------|--------------|--------|--------|---------------------|--------|-----------|--------|
-   1.0.0  |          |    3.2.16    |  1.3.4 |  1.0.0 |Emulator             |  4.1.2 |    22.3   |[donv](https://github.com/donv)|
+   1.0.0  |          |    3.2.16    |  1.2.9 |  1.0.0 |Emulator             |  4.0.3 |    22.3   |[donv](https://github.com/donv)|
 0.16.0.dev|   0.5.6  |    3.2.15    |  1.2.9 |1.0.0.RC11|Emulator           |  4.1.2 |    23     |[donv](https://github.com/donv)|
 0.11.0.dev|   0.5.3  |    3.2.13    |  1.2.9 |1.0.0.RC11|Emulator           |  4.0.3 |    21.1   |[donv](https://github.com/donv)|
 0.10.2    |   0.5.3  |    3.1.11    |1.2.2.1|1.0.0.RC7| Emulator            |  3.0.2 |    21.1   |[donv](https://github.com/donv)|
@@ -22,7 +22,7 @@ This tutorial has been tested with the following setups:
 ## Create your project
 
 ```
-ruboto gen app --package org.ruboto.example.sqlite_ar --with-jruby
+ruboto gen app -t 15 --package org.ruboto.example.sqlite_ar --with-jruby
 cd sqlite_ar
 ```
 
