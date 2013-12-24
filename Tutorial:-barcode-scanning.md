@@ -15,9 +15,9 @@ We will be using ZXing and ZXingLib:
 
 This tutorial has been tested with the following setups:
 
-  ruboto  |RubotoCore| ZXing | Device              | Android|Android SDK| Tester                        |
-----------|----------|-------|---------------------|--------|-----------|-------------------------------|
-   1.0.0  |   0.5.6  | 2.3.0 |Samsung Galaxy S3    |  4.1.2 |    22.3   |[donv](https://github.com/donv)|
+|ruboto|RubotoCore|ZXing|ZXingLib| Device          | Android|Android SDK| Tester                        |
+|------|----------|-----|--------|-----------------|--------|-----------|-------------------------------|
+| 1.0.0|   0.5.6  |2.3.0|   1.0  |Samsung Galaxy S3|  4.1.2 |    22.3   |[donv](https://github.com/donv)|
 
 
 ## Setup environment
