@@ -75,7 +75,7 @@ class BarcodeScanningActivity
 
     self.content_view =
         linear_layout :orientation => :vertical do
-          @text_view = text_view :text => 'What hath Matz wrought?', :id => 42, 
+          @text_view = text_view :text => 'Awaiting scan...', :id => 42, 
                                  :layout => {:width => :match_parent},
                                  :gravity => :center, :text_size => 48.0
           button :text => 'Barcode scan', :layout => {:width => :match_parent},
