@@ -2,7 +2,7 @@
 
 We want to scan barcodes and display their content.
 
-We will be using ZXing and ZXingLib:
+We will be using ZXing and ZXingLib as an Android utility project:
 
 * http://code.google.com/p/zxing/
 * http://code.google.com/p/android-zxinglib/
