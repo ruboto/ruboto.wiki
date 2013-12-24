@@ -76,21 +76,6 @@ class BarcodeScanningActivity
 
   def onCreateOptionsMenu(menu)
     puts 'onCreateOptionsMenu'
-    @save_button = menu.add('Save').set_enabled(false).setOnMenuItemClickListener do
-      save
-      true
-    end
-    @save_button.show_as_action = android.view.MenuItem::SHOW_AS_ACTION_IF_ROOM
-
-    menu.add('Update poles').setOnMenuItemClickListener do
-      get_poles_from_server
-      true
-    end
-    
-    menu.add('Send poles').setOnMenuItemClickListener do
-      send_poles_to_server
-      true
-    end
     
     menu.add('Use flash').set_checkable(true).set_checked(@use_flash).setOnMenuItemClickListener do |mi|
       mi.set_checked(@use_flash = !@use_flash)
@@ -116,9 +101,6 @@ class BarcodeScanningActivity
       if scan_content = scan_result.contents
         run_on_ui_thread { @lcu_text.text = scan_content }
       end
-    elsif request_code == RadioScanActivity::REQUEST_CODE && result_code == RadioScanActivity::OK
-      mac = data.getStringExtra("mac")
-      run_on_ui_thread { @lcu_text.text = mac }
     end
   end
 
@@ -137,7 +119,7 @@ end
 Update the scripts and restart the application:
 
 ```
-rake update_scripts:restart
+rake install start
 ```
 
 You should see a progress dialog and then a button that will start the barcode scanning.
