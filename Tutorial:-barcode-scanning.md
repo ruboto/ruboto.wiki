@@ -75,7 +75,7 @@ class BarcodeScanningActivity
 
     self.content_view =
         linear_layout :orientation => :vertical do
-          @text_view = text_view :text => 'Awaiting scan...', :id => 42, 
+          @scan_result = text_view :text => 'Awaiting scan...', :id => 42, 
                                  :layout => {:width => :match_parent},
                                  :gravity => :center, :text_size => 48.0
           button :text => 'Barcode scan', :layout => {:width => :match_parent},
@@ -111,7 +111,7 @@ class BarcodeScanningActivity
       return unless scan_result
 
       if scan_content = scan_result.contents
-        run_on_ui_thread { @lcu_text.text = scan_content }
+        run_on_ui_thread { @scan_result.text = scan_content }
       end
     end
   end
