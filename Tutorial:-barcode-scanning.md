@@ -22,14 +22,16 @@ This tutorial has been tested with the following setups:
 
 ## Setup environment
 
+Our app will use Android 4.1, api level 16, and the zxinglib uses api level 13.
+
 ```
-ruboto setup -t 15
+ruboto setup -t 13 -t 16
 ```
 
 ## Create your project
 
 ```
-ruboto gen app -t 15 --package org.ruboto.example.barcode_scanning
+ruboto gen app -t 16 --package org.ruboto.example.barcode_scanning
 cd barcode_scanning
 ```
 
@@ -37,9 +39,15 @@ cd barcode_scanning
 
 Download https://android-zxinglib.googlecode.com/files/android-zxinglib-1.0.zip, unpack it and copy ```android-zxinglib-1.0/ZXingLib/libs/core.jar``` to the ```libs``` directory in your project.
 
-## Add the zxinglib helper classes
+## Add the zxinglib utility project
 
-Copy the ```android-zxinglib-1.0/ZXingLib/src/jim``` directory to the ```src``` directory in your project.
+Copy the ```android-zxinglib-1.0/ZXingLib``` directory besides your project.
+
+Link the ZXingLib utility project by adding this line to your *project.properties*
+
+```properties
+android.library.reference.1=../ZXingLib
+```
 
 ## Add the primary activity
 
