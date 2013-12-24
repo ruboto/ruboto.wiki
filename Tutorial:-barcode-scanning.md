@@ -133,7 +133,7 @@ Edit **AndroidManifest.xml**.
 Add this activity declaration inside the ```application```tag:
 ```xml
 <activity android:name="jim.h.common.android.lib.zxing.CaptureActivity"
-    android:screenOrientation="portrait" android:configChanges="orientation|keyboardHidden"
+    android:screenOrientation="landscape" android:configChanges="orientation|keyboardHidden"
     android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
     android:windowSoftInputMode="stateAlwaysHidden" />        
 ```
