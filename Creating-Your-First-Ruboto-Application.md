@@ -77,4 +77,4 @@ If your app is already installed, and you only have Ruby script changes, you can
 
 For more information, see [the README](https://github.com/ruboto/ruboto#readme)
 
-For the file generated, please visit [QuickStart Ruboto Project](https://github.com/jinleileiking/ruboto-example)
+For the file generated, please visit [QuickStart Ruboto Project](https://github.com/jinleileiking/ruboto-example). Note: This project is out of date.
