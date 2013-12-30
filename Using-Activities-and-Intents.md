@@ -4,12 +4,10 @@ This page will explore the basics of using activities and intents in the context
 
 * [[Setting Up a Ruboto Development Environment]]
 * [[Creating Your First Ruboto Application]]
-* _To follow the camera example:_ A connected Android device with display and camera.
 
-## *New Activity Usage
+## Intent Basics
 
-* Important Note!  The sections below this document the old style of writing an Activity.
-* We have awesome new ways to use activities and intents and the best way to read about them is in Ruboto's test for them here: [ruboto/test/activity/navigation_activity.rb](https://github.com/ruboto/ruboto/blob/master/test/activity/navigation_activity.rb).
+_Coming soon_
 
 ## Activity Basics
 
@@ -32,6 +30,8 @@ This page will explore the basics of using activities and intents in the context
     * Call start_ruboto_activity method with a Ruby block
 
 ## Class-based Activities 
+
+_Coming soom_
 
 ## Block-based Activities
 
