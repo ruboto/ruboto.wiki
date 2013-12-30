@@ -111,6 +111,7 @@ java_import 'android.util.Log'
 
 $activity.start_ruboto_activity("$activity_example") do
   def on_create(bundle)
+    super
     setTitle 'Image Capture'
 
     self.content_view = linear_layout(:orientation => :vertical) do
