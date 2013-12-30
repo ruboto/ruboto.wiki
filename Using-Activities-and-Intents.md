@@ -54,3 +54,31 @@ _Coming soom_
 * One reason to use a block-based activity is that it is slightly simpler for for the creation of small activities (e.g., displaying a list to pick from).
 
 * Another reason to use block-based activities is for ease of creating an activity that needs outside information (e.g., an array of strings to display in a list and a block to call with the selected string). 
+
+* Sample:
+
+    ```ruby
+    def pick_from_list(title, list, &block)
+      ruboto_import_widgets :ListView
+
+      start_ruboto_activity do
+        @@list = list
+        @@result_block = block
+
+        def on_create(bundle)
+          super
+          setTitle title
+          setContentView(
+            list_view(:list => @@list, 
+                      :on_item_click_listener => (proc{|av, v, p, i| @@result_block(v.text.to_s)}))
+          )
+        end
+      end
+    end
+
+    def pick_option
+      pick_from_list("Options List", %w(Option1 Option2 Option3)) do |o|
+        puts "You picked: #{o}"
+      end
+    end
+    ```
