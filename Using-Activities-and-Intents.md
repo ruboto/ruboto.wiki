@@ -61,11 +61,11 @@ As you can see above, Intents work as normal within Android applications. Ruboto
     * Create a Ruby class and relate it to a new activity using the start_ruboto_activity method 
     * Call start_ruboto_activity method with a Ruby block
 
-## Class-based Activities 
+### Class-based Activities 
 
 _Coming soom_
 
-## Block-based Activities
+### Block-based Activities
 
 * Call start_ruboto_activity with a block
 
@@ -117,6 +117,8 @@ _Coming soom_
     end
     ```
 
-## Additional start_ruboto_activity Options
+### Additional start_ruboto_activity Options
 
-_Coming soon_
+* Instead of start_ruboto_activity, you can use start_ruboto_dialog.
+
+_More coming soon_
