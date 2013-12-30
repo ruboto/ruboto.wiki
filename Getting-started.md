@@ -1,4 +1,4 @@
-* [[What Is Ruboto?]] - _Coming Soon_
+* [[What Is Ruboto?]]
 * [[Setting Up a Ruboto Development Environment]]
 * [[Creating Your First Ruboto Application]]
 * [[How Ruboto Works]]
