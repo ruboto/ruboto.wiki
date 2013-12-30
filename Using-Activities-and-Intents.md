@@ -1,4 +1,4 @@
-Activities and Intents are two of the main components of an Android application. This page will explore the basics of using activities and intents in the context of a Ruboto app. 
+Activities and Intents are two of the main components of an Android application. Activities generally correspond to a single screen on your device. Intents are fired to indicate what you want to do next (e.g., open another Activity). This page will explore the basics of using Activities and Intents in the context of a Ruboto app. 
 
 ## Prerequisites
 
@@ -7,7 +7,39 @@ Activities and Intents are two of the main components of an Android application.
 
 ## Intent Basics
 
-_Coming soon_
+You will need to use an Intent to start one of your own Activities, but you can also utilize Activities that are shared from other applications:
+
+### Opening 3rd-Party Apps (Called in the context of an Activity)
+
+* Camera
+
+    ```ruby
+    startActivity(
+      android.content.Intent.new(
+        android.provider.MediaStore::ACTION_IMAGE_CAPTURE))
+    ```
+
+* Browser (similar to above, but using java_import)
+
+    ```ruby
+    java_import "android.content.Intent"
+    java_import "android.net.Uri"
+
+    startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("http://ruboto.org")))
+    ```
+
+* Map
+
+    ```ruby
+    java_import "android.content.Intent"
+    java_import "android.net.Uri"
+
+    startActivity(Intent.new(Intent::ACTION_VIEW, Uri.parse("geo:0,0?q=google+headquarters")))
+    ```
+
+###Opening Internal Activities
+
+As you can see above, Intents work as normal within Android applications. Ruboto uses a few short-cut methods to manage the start up of Ruboto Activities. These methods handle the Intents required without you having to create them explicitly. See below...  
 
 ## Activity Basics
 
@@ -58,6 +90,8 @@ _Coming soom_
 * Sample:
 
     ```ruby
+    # Called in the context of an Activity
+
     def pick_from_list(title, list, &block)
       ruboto_import_widgets :ListView
 
