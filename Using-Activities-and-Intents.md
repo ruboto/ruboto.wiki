@@ -1,4 +1,4 @@
-This page will explore the basics of using activities and intents in the context of a Ruboto app. Following the basics, you'll find an example using three activities for a camera app.
+Activities and Intents are two of the main components of an Android application. This page will explore the basics of using activities and intents in the context of a Ruboto app. 
 
 ## Prerequisites
 
