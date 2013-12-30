@@ -82,3 +82,7 @@ _Coming soom_
       end
     end
     ```
+
+## Additional start_ruboto_activity Options
+
+_Coming soon_
