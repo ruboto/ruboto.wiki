@@ -4,7 +4,7 @@ _This is a rough sketch of what we plan to do here. Please stay tuned._
 
 ###Status
 
-Most of the objectives of the Ruboto project have been met. You can ship Android applications developed using Ruboto. The primary limitation of Ruboto applications is start up speed. It will take 4-10 seconds for the JRuby components of your application to become available. We are working to remove this limitation.
+Most of the objectives of the Ruboto project have been met. You can ship Android applications developed using Ruboto. The primary limitation of Ruboto applications has been start up speed. Currently, our target (< 4 sec.) has been achieved on the latest generation of hardware. We will continue to improve this as new optimizations are uncovered.
 
 ###Reasons To Use Ruboto
 
