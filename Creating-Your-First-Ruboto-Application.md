@@ -1,3 +1,9 @@
+## Prerequisites
+
+* You should a Ruboto development environment set up (see [[Setting Up a Ruboto Development Environment]])
+
+## Creating Your First Ruboto Application
+
 ### Generate it
 
     ruboto gen app --package org.ruboto.example.quick_start
