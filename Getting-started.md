@@ -1,5 +1,6 @@
 * [[What Is Ruboto?]] - _Coming Soon_
 * [[Setting Up a Ruboto Development Environment]]
+* [[Creating Your First Ruboto Application]]
 * [[How Ruboto Works]]
 * [[FAQ]]
 * [[Using Activities and Intents]] - _Updated_
