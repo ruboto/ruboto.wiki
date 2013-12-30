@@ -19,7 +19,7 @@ This page will explore the basics of using activities and intents in the context
 
     * RubotoActivity: a subclass of Activity with special hooks for calling code within the JRuby script container.
 
-    * <<YourAppActivity>>: the main launcher Activity for your app. It is a subclass of RubotoActivity (inheriting the ability to call into your script) and also handles start-up tasks (e.g., splash screen and initializing the script container).
+    * _YourAppActivity_: the main launcher Activity for your app. It is a subclass of RubotoActivity (inheriting the ability to call into your script) and also handles start-up tasks (e.g., splash screen and initializing the script container).
 
 * You can create other RubotoActivity subclasses through ```ruboto gen class``` or use the generic RubotoActivity. 
 
@@ -33,5 +33,24 @@ This page will explore the basics of using activities and intents in the context
 
 ## Class-based Activities 
 
-## Block-based Activities 
+## Block-based Activities
 
+* Call start_ruboto_activity with a block
+
+    ```ruby
+    # start_ruboto_activity is a method on Activity, so it must be called in that context
+    start_ruboto_activity do
+      def on_create(bundle)
+        super
+        ## Set up the activity
+      end
+
+      ## Other unique activity code
+    end
+    ```
+
+* Behind the scenes, there is very little difference between a block-based activity and a class-based activity. The start_ruboto_activity method just generates a custom class from the block.
+
+* One reason to use a block-based activity is that it is slightly simpler for for the creation of small activities (e.g., displaying a list to pick from).
+
+* Another reason to use block-based activities is for ease of creating an activity that needs outside information (e.g., an array of strings to display in a list and a block to call with the selected string). 
