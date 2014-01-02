@@ -152,6 +152,6 @@ Note:
 
 * :theme => To specify a theme for your activity.
 
-* :extras => TO pass additional information to the new activity.
+* :extras => To pass additional information to the new activity.
 
 * Instead of start_ruboto_activity, you can use start_ruboto_dialog when you need a transparent or semi-transparent Activity. In this case, the theme is set in the AndroidManifest (allowing it to work). This basically forces :java_class => RubotoDialog.
