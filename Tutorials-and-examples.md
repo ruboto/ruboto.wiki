@@ -21,5 +21,6 @@
 * [[Tutorial: Debugging]] - *WANTED!*
 * [[Example: Spinner]]
 * [[Tutorial: Barcode scanning]] using a utility project - ***NEW***
+* [[Tutorial: Detect incoming phone calls]] using a BroadcastReceiver - ***NEW***
 
 We run automated tests at https://travis-ci.org/ruboto/ruboto .  You can find some useful examples of Ruboto activities [here](https://github.com/ruboto/ruboto/tree/master/test/activity).
