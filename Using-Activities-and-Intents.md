@@ -73,6 +73,7 @@ class MyActivity
   end
 end
 
+# To start MyActivity, call the following method from the context of an Activity.
 start_ruboto_activity "MyActivity"
 ```
 
@@ -84,9 +85,12 @@ Note:
 
 * The Java instance can also differentiate between calls made to "on" methods from Java and from Ruby. This allows the Java instance to handle calls to super from Ruby.
 
-* You can use the Ruby instance in most cases where you need the Java instance, but there are some Java methods that will need direct access to the Java instance. 
+* You can use the Ruby instance in most cases where you need the Java instance, but there are some Java methods that will need direct access to the Java instance. In those cases, pass the @ruboto_java_instance variable.
 
-_Working on this_
+    ```
+    # Need to pass the Activity context when directly creating a Widget
+    TextView.new(@ruboto_java_instance)
+    ```
   
 ### Block-based Activities
 
@@ -142,6 +146,12 @@ _Working on this_
 
 ### Additional start_ruboto_activity Options
 
-* Instead of start_ruboto_activity, you can use start_ruboto_dialog.
+* :java_class => Specifies the Java Class to use for the activity (default: RubotoActivity).
 
-_More coming soon_
+* :script => Specifies the script file to use. By default, if Ruboto can't find the class in the current code, it will look for a snake-case script (e.g., my_activity.rb).
+
+* :theme => To specify a theme for your activity.
+
+* :extras => TO pass additional information to the new activity.
+
+* Instead of start_ruboto_activity, you can use start_ruboto_dialog when you need a transparent or semi-transparent Activity. In this case, the theme is set in the AndroidManifest (allowing it to work). This basically forces :java_class => RubotoDialog.
