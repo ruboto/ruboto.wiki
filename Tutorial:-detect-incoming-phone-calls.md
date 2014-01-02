@@ -28,6 +28,7 @@ ruboto setup -y -t 15
 ```
 ruboto gen app -t 15 --package org.ruboto.example.call_detector
 cd call_detector
+ruboto emulator
 ```
 
 ## Add the BroadcastReceiver to your project
