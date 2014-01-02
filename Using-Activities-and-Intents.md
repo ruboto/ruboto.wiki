@@ -43,7 +43,7 @@ As you can see above, Intents work as normal within Android applications. Ruboto
 
 ## Activity Basics
 
-* All Activities in Android need to be registered in an applications AndroidManifest.
+* All Activities in Android need to be registered in an application's AndroidManifest.
 
 * ```ruboto gen app``` creates two primary Activities and registers them in the AndroidManifest:
 
@@ -63,8 +63,31 @@ As you can see above, Intents work as normal within Android applications. Ruboto
 
 ### Class-based Activities 
 
-_Coming soom_
+For most Activities, you'll create a Ruby class. RubotoActivity will find that class and create an instance of it to associate it with Java instance.
 
+```ruby
+class MyActivity
+  def on_create(bundle)
+    super
+    set_content_view(text_view(:text => "Hello, World"))
+  end
+end
+
+start_ruboto_activity "MyActivity"
+```
+
+Note:
+ 
+* This Ruby instance will forward missing method calls to the Java instance.
+
+* The Java instance will handle checking to see if "on" methods (e.g., onCreate, onResume) are handled by the Ruby instance.
+
+* The Java instance can also differentiate between calls made to "on" methods from Java and from Ruby. This allows the Java instance to handle calls to super from Ruby.
+
+* You can use the Ruby instance in most cases where you need the Java instance, but there are some Java methods that will need direct access to the Java instance. 
+
+_Working on this_
+  
 ### Block-based Activities
 
 * Call start_ruboto_activity with a block
