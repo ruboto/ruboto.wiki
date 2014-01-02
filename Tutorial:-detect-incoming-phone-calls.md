@@ -62,7 +62,7 @@ Edit **AndroidManifest.xml**.
 
 Add this intent filter to the ```receiver``` tag for PhoneStateReceiver:
 ```xml
-<receiver android:name=".PhoneStateReceiver" android:enabled="true" android:exported="true">
+<receiver android:name=".PhoneStateReceiver">
     <intent-filter>
         <action android:name="android.intent.action.PHONE_STATE" />
     </intent-filter>
