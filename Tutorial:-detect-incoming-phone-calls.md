@@ -28,7 +28,6 @@ ruboto setup -y -t 16
 ```
 ruboto gen app -t 16 --package org.ruboto.example.call_detector
 cd call_detector
-ruboto emulator
 ```
 
 ## Add the BroadcastReceiver to your project
@@ -63,9 +62,11 @@ Edit **AndroidManifest.xml**.
 
 Add this intent filter to the ```receiver``` tag for PhoneStateReceiver:
 ```xml
-<intent-filter>
-    <action android:name="android.intent.action.PHONE_STATE" />
-</intent-filter>
+<receiver android:name=".PhoneStateReceiver" android:enabled="true" android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.PHONE_STATE" />
+    </intent-filter>
+</receiver>
 ```
 
 Add this permission declaration just below the ```uses-sdk```tag:
@@ -79,6 +80,7 @@ Add this permission declaration just below the ```uses-sdk```tag:
 Install the application:
 
 ```
+ruboto emulator
 rake install
 ```
 
