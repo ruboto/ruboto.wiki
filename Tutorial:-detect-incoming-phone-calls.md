@@ -10,9 +10,9 @@ We will be using a BroadcastReceiver registered in the AndroidManifest.xml
 
 This tutorial has been tested with the following setups:
 
-|ruboto|RubotoCore| Device          | Android|Android SDK| Tester                        |
-|------|----------|-----------------|--------|-----------|-------------------------------|
-| 1.0.0|   0.5.6  |Samsung Galaxy S3|  4.3.? |    22.3   |[donv](https://github.com/donv)|
+|ruboto|RubotoCore| Device  | Android|Android SDK| Tester                        |
+|------|----------|---------|--------|-----------|-------------------------------|
+| 1.0.0|   0.5.6  |Emulator |  4.1.2 |    22.3   |[donv](https://github.com/donv)|
 
 
 ## Setup environment
@@ -20,13 +20,13 @@ This tutorial has been tested with the following setups:
 Our app will use Android 4.1, api level 16.
 
 ```
-ruboto setup -y -t 15
+ruboto setup -y -t 16
 ```
 
 ## Create your project
 
 ```
-ruboto gen app -t 15 --package org.ruboto.example.call_detector
+ruboto gen app -t 16 --package org.ruboto.example.call_detector
 cd call_detector
 ruboto emulator
 ```
