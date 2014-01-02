@@ -34,8 +34,6 @@ Through `ruboto` you can:
 - Update the Ruboto components of an existing application
 - Add JRuby to your existing application
 
-More details on the ruboto command are coming soon.
-
 ###The Ruboto Core Application
 
 Because JRuby is an interpreted language there must be a copy of JRuby on the Android device. Ruboto achieves this with Ruboto Core which provides a single copy of JRuby for use by all the Ruboto apps on the Android device. This makes life easier for the developer because individual apps are smaller and quicker to build and deploy. The first time a Ruboto app is installed on an Android device the user will be prompted to download and install [Ruboto Core from the Google Play store](https://play.google.com/store/apps/details?id=org.ruboto.core). However, if you prefer, it is also possible with Ruboto to include the JRuby code directly within an application.
