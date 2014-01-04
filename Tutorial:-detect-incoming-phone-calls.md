@@ -95,6 +95,8 @@ telnet localhost 5554
 gsm call 5554242
 ```
 
-You should see an incoming call in your emulator, and a toast with the number "Phone state: RINGING 5554242".
+You should see an incoming call in your emulator, and a toast with the state and the number
+
+    "Phone state: RINGING 5554242".
 
 Enjoy!
