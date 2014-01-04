@@ -41,17 +41,17 @@ ruboto gen class BroadcastReceiver --name PhoneStateReceiver
 Edit *src/phone_state_receiver.rb* to this:
 
 ```ruby
-require 'ruboto/broadcast_receiver'
+rrequire 'ruboto/broadcast_receiver'
 require 'ruboto/util/toast'
 
+import android.telephony.TelephonyManager
 import android.util.Log
 
 class PhoneStateReceiver
   def onReceive(context, intent)
-    Log.i 'CallDetector', 'PhoneStateReceiver called!'
-    $package_name = context.package_name
-    $package = eval("Java::#{$package_name}")
-    context.toast "Phone state: "
+    state = intent.getStringExtra(TelephonyManager::EXTRA_STATE)
+    Log.i 'CallDetector', "PhoneStateReceiver called: #{state}"
+    context.toast "Phone state: #{state}"
   end
 end
 ```
@@ -94,6 +94,6 @@ telnet localhost 5554
 gsm call 5554242
 ```
 
-You should see an incoming call in your emulator, and a toast with the number "5554242".
+You should see an incoming call in your emulator, and a toast with the number "Phone state: 5554242".
 
 Enjoy!
