@@ -70,7 +70,7 @@ Input your GitHub user name, password, and the GitHub milestone number.
 
 Release announcement should be posted on
 
-* [Ruboto mailing list](http://groups.google.com/group/ruboto)
+* [Ruboto mailing list](https://groups.google.com/forum/#!newtopic/ruboto)
 * [JRuby mailing list](mailto:user@jruby.codehaus.org?subject=[ANN] Ruboto M.m.p released!)
 * Ruby lang mailing list?
 * [reddit](http://www.reddit.com/r/ruby/submit?title=Ruboto+%28JRuby+on+Android%29+x.x.x+released!+Adds+support+for+Android+4.1.&url=http://ruboto.org/2013/05/11/Ruboto-x.x.x-release-doc.html) (make sure you submit a **public** link like the release blog post)
