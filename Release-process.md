@@ -57,7 +57,7 @@ The gem is released to rubygems.org ( https://rubygems.org/gems/ruboto ) with
 
 ## Post release announcement
 
-The **release** task automatically posts the **release blog post** on http://ruboto.org/news
+The **release** task automatically posts the **release blog post** on http://ruboto.org/news.html
 
 The release announcement should include the short description of Ruboto, the list of features and bugfixes in this release, and how to install and use Ruboto.
 
