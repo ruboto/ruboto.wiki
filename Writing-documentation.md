@@ -4,12 +4,14 @@ The main entry points into our documentation are
 
 * http://ruboto.org
 * https://github.com/ruboto/ruboto
+    * README for the project
+    * Wiki pages
 
 Different types of guests:
 
 * Ruby developers interested in learning how to develop Android apps.
 * Java developers interested in learning how to develop or test Android apps using Ruby.
-* Ruboto developers wanting to se new developments.
+* Ruboto developers wanting to see new developments.
 * Ruboto developers wanting to improve their skills.
 * Ruboto developers seeking to solve a specific problem.
 * Managers looking to investigate if Ruboto is a viable platform.
