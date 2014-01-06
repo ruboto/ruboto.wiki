@@ -1,7 +1,6 @@
 * [[Getting Started]]
 * [[Using Ruboto]]
-* [[Gsoc-2012]]
-* [[Gsoc-2013]]
+* [[Google Summer of Code]]
 * [[Articles and Talks]]
 * [[Podcast and Video Mentions]]
 * [[Blogs]]
