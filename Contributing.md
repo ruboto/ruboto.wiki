@@ -1,6 +1,6 @@
 **We need more people to contribute to our project!**
 
-All are welcome with whatever you can do.  If you want to help out, open an issue in the [issue tracker](https://github.com/ruboto/ruboto/issues/new?title=How can I help?) with the title "[How can I help?](https://github.com/ruboto/ruboto/issues/new?labels=community&title=How can I help?&body=My earlier experience with Ruby, Java, Android and Ruboto is...%0A%0A)"
+All are welcome with whatever you can do.  If you want to help out, open an issue in the issue tracker with the title "[How can I help?](https://github.com/ruboto/ruboto/issues/new?labels=community&title=How can I help?&body=Hi!%0A%0AI'd like to contribute to the Ruboto project.%0A%0AMy earlier experience with Ruby, Java, Android and Ruboto:%0A%0AMy experience with HTML, CSS, JavaScript, and Jekyll:%0A%0AMy experience using git and GitHub:%0A%0AMy other interests and passions:%0A%0A)"
 
 We have a few guidelines we work by:
 
