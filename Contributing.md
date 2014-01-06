@@ -15,4 +15,5 @@ We have a few guidelines we work by:
   * Give generous access by adding new committers to the relevant GitHub Team.
 * [[Testing Ruboto|Testing-ruboto]]
 * [[Release Process]]
+* [[Writing documentation]]
 * [[Ruboto Startup]] - A description of the most common startup use case:  Starting the initial Activity.
