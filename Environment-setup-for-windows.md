@@ -1,6 +1,6 @@
 This is a basic environment set up from a clean build of Windows 7. I used the trial version (Windows 7 Enterprise) and installed it in a VMWare Player. 
 
-* First, decide where you want to install software. Many installer packages will default to installing in C:\Program Files, but others will avoid that to avoid problems with spaces in path names or way Windows deals with large file name. I prefer to avoid the problem and force a common simple path. I'll use c:\dev for this setup.
+* First, decide where you want to install software. Many installer packages will default to installing in ```C:\Program Files```, but others will avoid that to avoid problems with spaces in path names or the way Windows deals with a large file name. I prefer to avoid the problem and force a common simple path. I'll use ```c:\dev``` for this setup.
 
 * Install Ruby. You've got a bunch of options for getting ruby. I'll use the [RubyInstaller](http://rubyinstaller.org/downloads/). Download and run the desired installer and make sure you change the default install location. This installer will update the PATH for you. I used the following installer:
 
