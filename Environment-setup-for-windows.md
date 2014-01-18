@@ -17,13 +17,13 @@ gem install rake
 * Install the [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Again, change the default install location. I typically create a java directory to put the JDK and JRE inside.  I used the following installer:
 
 ```
-http://download.oracle.com/otn-pub/java/jdk/6u26-b03/jdk-6u26-windows-i586.exe
+http://download.oracle.com/otn-pub/java/jdk/7u51-b13/jdk-7u51-windows-i586.exe
 ```
 
 * Install [Ant](http://ant.apache.org/bindownload.cgi). Select a mirror to download from. Here you're just downloading an archive, so you'll need to extract it into C:\dev.  I used the following archive:
 
 ```
-http://www.eng.lsu.edu/mirrors/apache/ant/binaries/apache-ant-1.8.2-bin.zip
+http://mirror.reverse.net/pub/apache//ant/binaries/apache-ant-1.9.3-bin.zip
 ```
 
 * And now get [Android](http://developer.android.com/sdk/index.html). I ended up just using the archive. The installer failed to find the JDK I had installed (even when it was in the PATH), so I'm guessing it just checks the default installation location. Extract the archive into c:\dev. Open up the android-sdk_r15-windows directory and move the android-sdk-windows directory up into c:\dev, and then remove android-sdk_r15-windows.  I used the following archive:
@@ -38,7 +38,7 @@ http://dl.google.com/android/android-sdk_r15-windows.zip
 DEV_HOME=c:\Dev
 ANDROID_HOME=%DEV_HOME%\android-sdk-windows
 JAVA_HOME=%DEV_HOME%\Java\jdk1.6.0_26
-ANT_HOME=%DEV_HOME%\apache-ant-1.8.2
+ANT_HOME=%DEV_HOME%\apache-ant-1.9.3
 ANT_OPTS=-Xmx256M
 ```
 
