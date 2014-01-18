@@ -5,7 +5,7 @@ This is a basic environment set up from a clean build of Windows 7. I used the t
 * Install Ruby. You've got a bunch of options for getting ruby. I'll use the [RubyInstaller](http://rubyinstaller.org/downloads/). Download and run the desired installer and make sure you change the default install location. This installer will update the PATH for you. I used the following installer:
 
 ```
-http://rubyforge.org/frs/download.php/75107/rubyinstaller-1.8.7-p352.exe
+http://dl.bintray.com/oneclick/rubyinstaller/rubyinstaller-2.0.0-p353.exe
 ```
 
 * Install Rake. Rubygems comes with the installer, but you'll need to get rake:
