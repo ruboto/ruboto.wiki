@@ -37,7 +37,7 @@ http://dl.google.com/android/android-sdk_r15-windows.zip
 ```
 DEV_HOME=c:\Dev
 ANDROID_HOME=%DEV_HOME%\android-sdk-windows
-JAVA_HOME=%DEV_HOME%\Java\jdk1.6.0_26
+JAVA_HOME=%DEV_HOME%\Java\jdk1.7.0_51
 ANT_HOME=%DEV_HOME%\apache-ant-1.9.3
 ANT_OPTS=-Xmx256M
 ```
