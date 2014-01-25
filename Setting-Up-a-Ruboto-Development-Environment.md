@@ -4,8 +4,8 @@ You should be familiar with the command line of your system.  This tutorial has 
 
 **Platform** | **JDK**  |**JRuby**| **ruboto**|**ant**|**Device**|**API level**|**Tester**|
 ------------ |----------|---------|-----------|-------|----------|-------------|----------|
-  Win XP     | 1.6.0_35 |  1.7.3  | 0.10.2     | 1.8.4 | Bluestacks | android-8   |[ashes999](https://github.com/ashes999)|
-  OS X       | 1.6.0_37 | 1.6.7   | 0.10.1    | 1.8.2 | emulator | android-16  |[0rca](https://github.com/0rca)|
+  Win XP     |  |    |      |  |  |    ||
+  OS X       | 1.6.0_65 | 1.7.10   | 1.0.1    | 1.9.3 | emulator | android-10  |[KCE](https://github.com/KCE)|
 
 ## Install a Ruby implementation
 
