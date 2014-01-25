@@ -43,40 +43,19 @@ Older guides for setting up the environment are here:
 * [[Environment setup for Windows]]
 
 
-## Environment Check
+## Generate an AVD
+Next you'll want to generate an [android virtual device](http://developer.android.com/guide/developing/tools/emulator.html) (AVD) unless you want to develop using your phone.
 
-* If it's not on your system already, install the JDK from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html]].
-See what version you have installed:
-
-```
-javac -version
-```
-
-* Install [[ant|http://ant.apache.org/bindownload.cgi]] if needed, version >=1.8.1 is required.
-See what version you have installed:
+You can create an AVD for API level 10 (which 'ruboto setup' gives you by default) via:
 
 ```
-ant -version
+android -s create avd -f -n Android_2.3.3 -t android-10 --sdcard 64M --abi armeabi
 ```
-
-* Install [the Android SDK](http://developer.android.com/sdk/index.html), including SDK platforms (Android versions) that you want your app to run on.
-
-* In the Android SDK [installing guide](http://developer.android.com/sdk/installing.html), step 5 tells you how to optionally add the sdk's `tools/` and `platform-tools/` directory to your `$PATH`. Do that.  Make sure you have the *android*, *adb*, and *dx* commands on your path:
-
-```
-android list
-adb devices
-dx -version
-```
-
-* Generate an [Emulator](http://developer.android.com/guide/developing/tools/emulator.html) image unless you want to develop using your phone.
-
-```
-android -s create avd -f -n Android_4.1 -t android-16 --sdcard 64M
-```
+* You now have a device named Android_2.3.3. It can be run via the emulator command.
 
 * Start your emulator unless you want to develop using your actual device. (The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
 ```
-emulator -avd Android_4.1
+emulator -avd Android_2.3.3
 ```
+- Note to build a device for a higher API you'll need to get the SDK for that platform. The best way to manage which SDK's you have is via the [SDK manager](http://developer.android.com/tools/help/sdk-manager.html).
