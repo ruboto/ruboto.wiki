@@ -38,10 +38,12 @@ import "android.net.Uri"
 
 class RubotoHomePageActivity
   def on_create(bundle)
+    super
   end
 
   def on_resume
-     intent = Intent.new(Intent::ACTION_VIEW)
+    super
+    intent = Intent.new(Intent::ACTION_VIEW)
 
     intent.setData(Uri.parse("http://ruboto.org/"))
     startActivity(intent)
