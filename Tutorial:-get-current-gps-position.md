@@ -10,12 +10,13 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  To get 
 
 This tutorial has been tested with the following setups
 
-|_. Platform  |_.  JDK   |_.JRuby         |_.ruboto|_.Device         |_.API level| <br/>
-| OS X        | 1.7.0_45 |RubotoCore 0.5.6|  1.0.0 |Samsung Galaxy S3|>.    16   | <br/>
-| OS X        | 1.7.0_15 |RubotoCore 0.5.3| 0.11.0 |Samsung Galaxy S3|>.    16   | <br/>
-| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire HD    |>.    10   | <br/>
-| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire S     |>.    10   | <br/>
-| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 | Emulator        |>.    16   | <br/>
+|_. Platform  |_.  JDK   |_.JRuby         |_.ruboto|_.Device         |_.API level|
+|-------------|----------|----------------|--------|-----------------|-----------|
+| OS X        | 1.7.0_45 |RubotoCore 0.5.6|  1.0.0 |Samsung Galaxy S3|>.    16   | 
+| OS X        | 1.7.0_15 |RubotoCore 0.5.3| 0.11.0 |Samsung Galaxy S3|>.    16   | 
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire HD    |>.    10   |
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 |Htc Desire S     |>.    10   | 
+| OS X        | 1.6.0_33 |RubotoCore 0.4.7|  0.8.0 | Emulator        |>.    16   |
 
 Create the app and install it
 ------
