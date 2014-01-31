@@ -31,9 +31,7 @@ rake install start
 
 You should see the standard "What hath Matz wrought?" screen.
 
-![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
-
-!(https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png "A fresh app")
+![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png "A fresh app")
 
 
 Code
