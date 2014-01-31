@@ -10,7 +10,7 @@ You should have completed the [[Getting started with Ruboto]] tutorial.  To get 
 
 This tutorial has been tested with the following setups
 
-|_. Platform  |_.  JDK   |_.JRuby         |_.ruboto|_.Device         |_.API level|
+| Platform    |  JDK     |  JRuby         |  ruboto|  Device         |  API level|
 |-------------|----------|----------------|--------|-----------------|-----------|
 | OS X        | 1.7.0_45 |RubotoCore 0.5.6|  1.0.0 |Samsung Galaxy S3|>.    16   | 
 | OS X        | 1.7.0_15 |RubotoCore 0.5.3| 0.11.0 |Samsung Galaxy S3|>.    16   | 
