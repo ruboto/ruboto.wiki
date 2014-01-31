@@ -1,10 +1,10 @@
 Goal
-======
+------
 
 Retrieve the current GPS position of the device, or indicate that we have no GPS hardware or no fix.
 
 Prerequisites
-======
+------
 
 You should have completed the [[Getting started with Ruboto]] tutorial.  To get any interresting results, you should use a device with GPS and have a fix.
 
