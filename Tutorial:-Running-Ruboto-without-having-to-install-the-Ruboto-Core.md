@@ -138,4 +138,10 @@ followed by
 ```ruby 
 ruboto gen jruby
 ```
+And as you go on developing, keep using
+```ruby 
+rake install start
+```
+as you normally would.
+
 Enjoy :)
