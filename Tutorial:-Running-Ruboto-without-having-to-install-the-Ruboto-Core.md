@@ -124,3 +124,18 @@ Then goto the /bin directory and install the new .apk file.
 Note: I tried to use "rake reinstall" but failed, maybe you can try to reinstall using the command-line.
 
 After the app has started, you can see the same page like the Ruboto Core is installed. But this time, we didn't install it, but only put the Ruboto Core .apk file in the SDcard.
+
+## Update ** a much simpler solution !
+
+For the latest Ruboto version, simply:
+
+in your prompt:
+```ruby 
+gem install jruby-jars
+```
+
+followed by
+```ruby 
+ruboto gen jruby
+```
+Enjoy :)
