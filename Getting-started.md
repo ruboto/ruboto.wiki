@@ -5,7 +5,7 @@
 * [[FAQ]]
 * [[Using Activities and Intents]] - _Updated_
 * [[Building a UI]]
-* [[Using Services and BroadcastReceivers]] - _Coming Soon_
+* [[Using Services and BroadcastReceivers]] - _In Progress_
 * [[Generating classes for callbacks]]
 * [[Using Ruboto IRB to jump start development]]
 * [[Developing on the device using AIDE]]
