@@ -14,7 +14,7 @@ Your project is created in the *quick_start* directory below your current direct
 
 ### Edit the main activity
 
-The Ruby script powering the main Activity will be in your project at `src/quick_start_activity.rb`. Open that file in your favorite text editor and make it do whatever you want. The README has a good rundown of how the scripts work, including links to examples.
+The Ruby script powering the main Activity will be in your project at `src/quick_start_activity.rb`. Open that file in your favorite text editor and make it do whatever you want. The [README](https://github.com/ruboto/ruboto#readme) has a good rundown of how the scripts work, including links to examples.
 
 ### Build an .apk
 
