@@ -9,10 +9,10 @@ You should have completed the [[Getting started with Ruboto]] tutorial.
 
 This tutorial has been tested with the following setups
 
-| Platform  |  JDK   |Ruby |Ruboto    |Ruboto Core| Gosu |Device  |API level|Tester|
-|-----------|--------|-----|----------|-----------|----------|----------|--------|----------|
-|OS X 10.9.2|  1.8.0 |2.1.1|   1.0.3  |   0.5.3   | 0.0.5 | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
-|Ubuntu 12.04|6b27-1.12.3|1.8.7|0.10.2|   0.5.3   | 0.0.5 | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
+| Platform  |  JDK   |Ruby |Ruboto    |Ruboto Core| Gosu  |Device  |API level|Tester|
+|-----------|--------|-----|----------|-----------|-------|----------|--------|----------|
+|OS X 10.9.2|  1.8.0 |2.1.1|   1.0.3  |   0.5.3   | 0.0.5 | Emulator |   15   |[donV](https://github.com/donv)|
+|Ubuntu 12.04|6b27-1.12.3|1.8.7|0.10.2|   1.0.0   | 0.0.5 | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
 
 
 ## Further reading
