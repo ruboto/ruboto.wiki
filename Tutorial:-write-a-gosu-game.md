@@ -11,6 +11,7 @@ This tutorial has been tested with the following setups
 
 | Platform  |  JDK   |Ruby |Ruboto    |Ruboto Core| Gosu |Device  |API level|Tester|
 |-----------|--------|-----|----------|-----------|----------|----------|--------|----------|
+|OS X 10.9.2|  1.8.0 |2.1.1|   1.0.3  |   0.5.3   | 0.0.5 | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
 |Ubuntu 12.04|6b27-1.12.3|1.8.7|0.10.2|   0.5.3   | 0.0.5 | Point of View, Mobii 10.1 |   11   |[neochuky](https://github.com/neochuky)|
 
 
@@ -177,9 +178,15 @@ end
 
 ## Add the game resources
 
-Go to https://github.com/neochuky/gosu-android/tree/master/res
+Download these images to your **res/drawable** folder:
 
-Copy the two directories **drawable-nodpi** and **raw** to the **res** directory of your app.
+* https://github.com/Garoe/gosu-android/raw/master/res/drawable-nodpi/space.png
+* https://github.com/Garoe/gosu-android/raw/master/res/drawable-nodpi/star.png
+* https://github.com/Garoe/gosu-android/raw/master/res/drawable-nodpi/star_fighter.png
+
+Download this sound file to your **res/raw** folder:
+
+* https://github.com/Garoe/gosu-android/raw/master/res/raw/beep.wav
 
 
 ## Try it!
