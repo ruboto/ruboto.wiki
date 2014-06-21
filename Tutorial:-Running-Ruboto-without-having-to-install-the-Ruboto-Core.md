@@ -136,7 +136,7 @@ gem install jruby-jars
 
 followed by
 ```ruby 
-ruboto gen jruby
+ruboto gen jruby  # in the app directory
 ```
 And as you go on developing, keep using
 ```ruby 
