@@ -28,7 +28,7 @@ cd sqlite_ar
 
 ## Add the gems to your Gemfile
 
-Create a new file **Gemfile.apk**, and add the following:
+Create a new file **Gemfile**, and add the following:
 
 ```
 source "http://rubygems.org"
