@@ -56,6 +56,7 @@ ruboto_import_widgets :Button, :EditText, :LinearLayout, :TextView
 
 class UsingBundlerActivity
   def on_create(bundle)
+    super
     setTitle 'Ruboto Bundler Example'
 
     self.content_view = linear_layout :orientation => :vertical do
