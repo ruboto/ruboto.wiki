@@ -41,7 +41,7 @@ Older guides for setting up the environment are here:
 * [[Environment setup for Ubuntu]]
 * [[Environment setup for Gentoo]]
 * [[Environment setup for Windows]]
-* [[Environment setup for MacOS Ox]]
+* [[Environment setup for MacOSx]]
 
 
 ## Generate an AVD
