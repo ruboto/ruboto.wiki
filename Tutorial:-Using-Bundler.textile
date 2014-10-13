@@ -19,6 +19,7 @@ Connect your device or start the emulator.
 ```
 ruboto gen app --package org.ruboto.example.using_bundler
 cd using_bundler
+ruboto emulator
 rake install start
 ```
 
