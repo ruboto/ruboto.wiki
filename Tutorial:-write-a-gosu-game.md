@@ -201,5 +201,6 @@ You should now see a simple game with a star-fighter that must collect stars.
 
 Enjoy!
 
-I had to fetch the png character_atlas8.png and copy it to res/drawable to get it run
+**Comment**
+I had to fetch the png character_atlas8.png and copy it to res/drawable to get it run. FJ
 https://github.com/Garoe/gosu-android/blob/master/res/drawable-nodpi/character_atlas8.png
