@@ -50,13 +50,15 @@ Next you'll want to generate an [android virtual device](http://developer.androi
 You can create an AVD for API level 10 (which 'ruboto setup' gives you by default) via:
 
 ```
-android -s create avd -f -n Android_2.3.3 -t android-10 --sdcard 64M --abi armeabi
+ android -s create avd -f -n Android_4.0.3 -t android-15 --sdcard 64M --abi armeabi-v7a
 ```
-* You now have a device named Android_2.3.3. It can be run via the emulator command.
+* Try match the name, type and ABI's found in 'android list targets' if there are problems
+
+* You now have a device named Android_4.0.3. It can be run via the emulator command.
 
 * Start your emulator unless you want to develop using your actual device. (The emulator boot hasn't completed until you see the Android home screen with icons; this might take a couple minutes.)
 
 ```
-emulator -avd Android_2.3.3
+emulator -avd Android_4.0.3
 ```
 - Note to build a device for a higher API you'll need to get the SDK for that platform. The best way to manage which SDK's you have is via the [SDK manager](http://developer.android.com/tools/help/sdk-manager.html).
