@@ -19,10 +19,11 @@ All [issues](https://github.com/ruboto/ruboto/issues) for the upcoming version s
 ### TODO/FIXME markers
 All TODO/FIXME should be reviewed and either removed, fixed, or postponed.
 
-### Automated tests
+
+### Automated tests [![Build Status](https://travis-ci.org/ruboto/ruboto.png?branch=master)](https://travis-ci.org/ruboto/ruboto)
+
 All the automated tests should be green.  Tests are run with `rake test`, `./run_tests.sh` or `./matrix_tests.sh`.  
-A matrix build has been set up at https://travis-ci.org/ruboto/ruboto
-[![Build Status](https://travis-ci.org/ruboto/ruboto.png?branch=master)](https://travis-ci.org/ruboto/ruboto)
+A matrix build has been set up at https://travis-ci.org/ruboto/ruboto .
 
 ### Update the milestone description
 **Before generating the release docs update the general description and date of the release.**
