@@ -10,11 +10,11 @@ Create a [GitHub Milestone](https://github.com/ruboto/ruboto/milestones) with th
 
 ### Check contributions
 
-Check the GitHub Pull Requests to see if there are changes to pull from forks.
+Check the GitHub [Pull Requests](https://github.com/ruboto/ruboto/pulls) to see if there are changes to pull from forks.
 
 ### Issues
 
-All issues for the upcoming version should be closed or moved to a later version before release is performed.
+All [issues](https://github.com/ruboto/ruboto/issues) for the upcoming version should be closed or moved to a later version before release is performed.
 
 ### TODO/FIXME markers
 All TODO/FIXME should be reviewed and either removed, fixed, or postponed.
