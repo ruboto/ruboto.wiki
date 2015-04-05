@@ -28,7 +28,7 @@ A matrix build has been set up at https://travis-ci.org/ruboto/ruboto .
 ### Update the milestone description
 **Before generating the release docs update the general description and date of the release.**
 
-Example:  https://github.com/ruboto/ruboto/issues/milestones/16/edit
+Example:  https://github.com/ruboto/ruboto/milestones/17/edit
 
 The milestone description will be inserted in the release docs.
 
