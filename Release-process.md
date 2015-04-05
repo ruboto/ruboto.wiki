@@ -24,8 +24,6 @@ All the automated tests should be green.  Tests are run with `rake test`, `./run
 A matrix build has been set up at https://travis-ci.org/ruboto/ruboto
 [![Build Status](https://travis-ci.org/ruboto/ruboto.png?branch=master)](https://travis-ci.org/ruboto/ruboto)
 
-The old matrix build was at http://ci.jruby.org/view/Ruboto/
-
 ### Update the milestone description
 **Before generating the release docs update the general description and date of the release.**
 
