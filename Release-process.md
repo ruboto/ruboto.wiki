@@ -4,7 +4,7 @@ Ruboto is released as a RubyGem.  We plan to release minor level versions when J
 
 ### Milestone and Issues
 
-Create a GitHub Milestone with the name of the release version and set the planned release date.  Issues in the issue tracker should be marked with the upcoming version as Milestone.  This will help in writing the release doc.  Add a placeholder issue called "Release M.m.p gem" as a placeholder to keep the milestone open until the gem is released.
+Create a [GitHub Milestone](https://github.com/ruboto/ruboto/milestones) with the name of the release version and set the planned release date.  Issues in the issue tracker should be marked with the upcoming version as Milestone.  This will help in writing the release doc.  Add a placeholder issue called "Release M.m.p gem" as a placeholder to keep the milestone open until the gem is released.
 
 ## Before release
 
