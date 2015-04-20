@@ -23,7 +23,7 @@ rake install start
 ```
 
 You should see an application called "Run Without Core Install" in your application list on the device.
-If you lunch your app now with Ruboto-Core installed, You should get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
+If you launch your app now with Ruboto-Core installed, You should get "What hath Matz wrought?" and a button.  Clicking the button displays a short notification (toast) "Flipped a bit via butterfly".
 
 ![A fresh app](https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png)
 
