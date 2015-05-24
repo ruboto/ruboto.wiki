@@ -226,7 +226,11 @@ end
 ```shell
 rake clean debug reinstall log
 ``` 
-Menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image... except it doesn't work! The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the javascript function returns before the image has finished loading. It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
+Menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image... except it doesn't work!
+
+The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the Javascript function returns before the image has finished loading.
+
+It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
 
 ## Executing Ruby in the activity from the webview
 ...more to come...
