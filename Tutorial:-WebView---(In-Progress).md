@@ -200,3 +200,34 @@ Menu action 'Add item return count' adds an item to a list in the webview and di
 ## Evaluate asynchronous javascript and return value
 To evaluate asynchronous javascript in the webview from the activity and return the result to the activity...
 
+Add functions ```load_image_return_size()``` and ```remove_image()``` to file ./assets/js/tutorial.js:
+```javascript
+function load_image_return_size() {
+  var image = document.createElement('img')
+  var images = document.getElementById( 'tutorial-images' )
+  images.appendChild(image)
+  image.src = 'file:///android_res/drawable/get_ruboto_core.png'
+  return { 'width': image.width, 'height': image.height }
+}
+
+function remove_image() {
+  var images = document.getElementById( 'tutorial-images' )
+  images.removeChild(images.lastChild)
+}
+```
+Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
+```ruby
+menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_return_size ; true } 
+menu.add( 'Remove image' ).set_on_menu_item_click_listener proc { |item| eval_js_remove_image ; true } 
+```
+Add methods ```eval_js_load_image_return_size``` and ```eval_js_remove_image``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
+```ruby
+def eval_js_load_image_return_size
+  @webview.clear_cache true
+  @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
+end
+
+def eval_js_remove_image
+  @webview.evaluate_javascript "remove_image()", nil
+end
+```
