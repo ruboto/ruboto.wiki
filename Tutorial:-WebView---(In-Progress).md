@@ -119,17 +119,17 @@ class WebviewtutorialActivity
 
 end
 ```
-###Build
+### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 rake clean debug reinstall log
 ``` 
 When run the app should display a simple white page with the title "Webview Tutorial"
 
-## Execute javascript
-To execute javascript in the WebView from the activity...
+## Evaluate javascript
+To evaluate javascript in the WebView from the activity...
 
-Add to file ./assets/js/tutorial.js:
+Add function ```add_item()``` to file ./assets/js/tutorial.js:
 ```javascript
 function add_item(text) {
   var content = document.createTextNode(text); 
@@ -144,30 +144,32 @@ Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 menu.add( 'Add item' ).set_on_menu_item_click_listener proc { |item| eval_js_add_item ; true } 
 ```
-Add method to class ```Webviewtutorial``` in file ./src/webviewtutorial_activity.rb:
+Add method ```eval_js_add_item``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_add_item
   @webview.evaluate_javascript "add_item('#{Time.now}')", nil
 end
 ```
-### Build & Run
+### Build & run
 ```shell
 rake clean debug reinstall log
 ``` 
-An action on the menu 'Add Item" adds an item to a list in the webview when chosen.
+Menu action 'Add Item' adds an item to a list in the webview when chosen.
 
-## Evaluate javascript and return value
+## Evaluate synchronous javascript and return value
+To evaluate synchronous javascript in the webview from the activity and return the result to the activity...
+
 Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { |item| eval_js_add_item_return_count ; true } 
 ```
-Add method to class ```Webviewtutorial``` in file ./src/webviewtutorial_activity.rb:
+Add method ```eval_js_add_item_return_count``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_add_item_return_count
   @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
 end
 ```
-Add to beginning of file ./src/webviewtutorial_activity.rb: 
+Add ```require``` to beginning of file ./src/webviewtutorial_activity.rb: 
 ```ruby
 require_relative 'jscallback.rb'
 ```
@@ -189,8 +191,12 @@ class Jscallback
 
 end
 ```
-### Build & Run
+### Build & run
 ```shell
 rake clean debug reinstall log
 ``` 
-An action on the menu 'Add item return count' adds an item to a list in the webview and displays a toast containing the number of items in the list.
+Menu action 'Add item return count' adds an item to a list in the webview and displays a toast containing the number of items in the list.
+
+## Evaluate asynchronous javascript and return value
+To evaluate asynchronous javascript in the webview from the activity and return the result to the activity...
+
