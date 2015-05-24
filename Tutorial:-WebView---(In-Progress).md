@@ -47,5 +47,82 @@ ruboto gen jruby 1.7.19
 ```
 Compile and install default demo app, verify it runs. 
 
+## WebView App
+
+### Layout
+File ./res/layout/webviewtutorial.xml:
+```xml
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+    <WebView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:id="@+id/webview" />
+</RelativeLayout>
+```
+
+### Assets
+File ./assets/html/tutorial.html:
+```html
+<html>
+  <head>
+    <script src="../js/tutorial.js"></script>
+  </head>
+  <body>
+    <h1>Webview Tutorial</h1>
+    <div id="tutorial-images" ></div>
+    <ul id='tutorial-list'> </ul>
+  </body>
+</html>
+```
+
+### Activity
+File ./src/webviewtutorial_activity.rb:
+```ruby
+require 'ruboto/widget'
+require 'ruboto/util/toast'
+
+class WebviewtutorialActivity
+
+  def onCreate(bundle)
+    super
+    set_title 'Webview Tutorial'
+    setup_webview
+  end
+
+  def on_create_options_menu menu
+    super
+    setup_menu menu
+    true
+  end
+
+  def setup_webview
+    android::webkit::WebView.web_contents_debugging_enabled = true
+    self.content_view = Ruboto::R::layout::webviewtutorial
+    @webview = self.find_view_by_id Ruboto::R::id::webview
+    set = @webview.settings
+    set.use_wide_view_port = true
+    set.load_with_overview_mode = true
+    set.java_script_enabled = true
+    set.loads_images_automatically = true
+    set.support_zoom = true            # enable zoom
+    set.built_in_zoom_controls = true  # includes pinch gesture
+    set.display_zoom_controls = false  # do not display +/- zoom controls
+    @webview.load_url "file:///android_asset/html/tutorial.html"
+  end
+
+  def setup_menu menu
+  end
+
+end
+```
+
+
+
+
+
+
 
 
