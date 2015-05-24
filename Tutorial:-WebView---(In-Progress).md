@@ -140,11 +140,11 @@ function add_item(text) {
   return list.childElementCount
 }
 ```
-Add to method ```setup menu``` in file ./src/webviewtutorial_activity.rb:
+Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 menu.add( 'Add item' ).set_on_menu_item_click_listener proc { |item| eval_js_add_item ; true } 
 ```
-Add to file ./src/webviewtutorial_activity.rb:
+Add method to class ```Webviewtutorial``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_add_item
   @webview.evaluate_javascript "add_item('#{Time.now}')", nil
@@ -154,14 +154,43 @@ end
 ```shell
 rake clean debug reinstall log
 ``` 
-The app should display a simple white page with the title "Webview Tutorial". An action on the menu 'Add Item" adds an item to a list in the webview when chosen.
+An action on the menu 'Add Item" adds an item to a list in the webview when chosen.
 
-## Evaluate javascript for return value
+## Evaluate javascript and return value
+Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
+```ruby
+menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { |item| eval_js_add_item_return_count ; true } 
+```
+Add method to class ```Webviewtutorial``` in file ./src/webviewtutorial_activity.rb:
+```ruby
+def eval_js_add_item_return_count
+  @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
+end
+```
+Add to beginning of file ./src/webviewtutorial_activity.rb: 
+```ruby
+require_relative 'jscallback.rb'
+```
+Create file ./src/jscallback.rb:
+```ruby
+require 'json'
 
+class Jscallback
 
+  def initialize context
+    @context = context
+  end
 
+  def onReceiveValue json
+    android::util::Log.i "Webviewtutorial", "Jscallback#onReceiveValue: #{json}"
+    value = JSON.load( json, nil, symbolize_names: true )
+    @context.toast "Received value: #{value.inspect}"
+  end
 
-
-
-
-
+end
+```
+### Build & Run
+```shell
+rake clean debug reinstall log
+``` 
+An action on the menu 'Add item return count' adds an item to a list in the webview and displays a toast containing the number of items in the list.
