@@ -6,7 +6,8 @@ You should have completed the [[Setting Up a Ruboto Development Environment]] tu
 
 ## Android WebView docs
 The Android developer documentation includes a useful guide to web apps and using WebView: http://developer.android.com/guide/webapps/index.html
-The WebView API reference: http://developer.android.com/reference/android/webkit/WebView.html
+
+WebView API reference: http://developer.android.com/reference/android/webkit/WebView.html
 
 ## Install API 19 
 Since Android 4.4 KitKat (API 19), the WebView component has been based on the Chromium browser.
@@ -32,13 +33,19 @@ If necessary, download and install an up to date version of Ruboto.
 
 ## Create Ruboto App
 
+Create a Ruboto project targeting API 19:
 ```
 ruboto gen app --package=org.ruboto.webviewtutorial --target=19
+```
+Change into project diectory:
+```
 cd webviewtutorial
+```
+Install JRuby jars in project:
+```
 ruboto gen jruby 1.7.19
 ```
-
-compile, install, run
+Compile and install default demo app, verify it runs. 
 
 
 
