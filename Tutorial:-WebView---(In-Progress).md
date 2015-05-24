@@ -31,7 +31,7 @@ ruboto --version
 ```
 If necessary, download and install an up to date version of Ruboto.
 
-## Create Ruboto App
+## Create Ruboto app
 
 Create a Ruboto project targeting API 19:
 ```
@@ -47,11 +47,11 @@ ruboto gen jruby 1.7.19
 ```
 Compile and install default demo app, verify it runs. 
 
-## Initial WebView App
-Create or replace these files with these contents... 
+## Initial WebView app
+Create or replace these files with contents... 
 
-### Layout
-File ./res/layout/webviewtutorial.xml:
+### Files
+Layout file ./res/layout/webviewtutorial.xml:
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -63,9 +63,7 @@ File ./res/layout/webviewtutorial.xml:
       android:id="@+id/webview" />
 </RelativeLayout>
 ```
-
-### Assets
-File ./assets/html/tutorial.html:
+Asset file ./assets/html/tutorial.html:
 ```html
 <html>
   <head>
@@ -78,13 +76,11 @@ File ./assets/html/tutorial.html:
   </body>
 </html>
 ```
-File ./assets/js/tutorial.js:
+Asset file ./assets/js/tutorial.js:
 ```javascript
 // initially tutorial.js contains no code
 ```
-
-### Activity
-File ./src/webviewtutorial_activity.rb:
+Activity file ./src/webviewtutorial_activity.rb:
 ```ruby
 require 'ruboto/widget'
 require 'ruboto/util/toast'
@@ -124,18 +120,43 @@ class WebviewtutorialActivity
 end
 ```
 ###Build
-
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
-rake clean
-rake debug
-rake reinstall
-rake log
+rake clean debug reinstall log
 ``` 
 When run the app should display a simple white page with the title "Webview Tutorial"
 
-## Executing Javascript
+## Execute javascript
+To execute javascript in the WebView from the activity...
 
+Add to file ./assets/js/tutorial.js:
+```javascript
+function add_item(text) {
+  var content = document.createTextNode(text); 
+  var item = document.createElement('li')
+  var list = document.getElementById('tutorial-list')
+  item.appendChild(content)
+  list.appendChild(item)
+  return list.childElementCount
+}
+```
+Add to method ```setup menu``` in file ./src/webviewtutorial_activity.rb:
+```ruby
+menu.add( 'Add item' ).set_on_menu_item_click_listener proc { |item| eval_js_add_item ; true } 
+```
+Add to file ./src/webviewtutorial_activity.rb:
+```ruby
+def eval_js_add_item
+  @webview.evaluate_javascript "add_item('#{Time.now}')", nil
+end
+```
+### Build & Run
+```shell
+rake clean debug reinstall log
+``` 
+The app should display a simple white page with the title "Webview Tutorial". An action on the menu 'Add Item" adds an item to a list in the webview when chosen.
+
+## Evaluate javascript for return value
 
 
 
