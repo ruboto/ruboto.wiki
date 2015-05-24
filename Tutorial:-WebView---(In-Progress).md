@@ -47,7 +47,8 @@ ruboto gen jruby 1.7.19
 ```
 Compile and install default demo app, verify it runs. 
 
-## WebView App
+## Initial WebView App
+Create or replace these files with these contents... 
 
 ### Layout
 File ./res/layout/webviewtutorial.xml:
@@ -76,6 +77,10 @@ File ./assets/html/tutorial.html:
     <ul id='tutorial-list'> </ul>
   </body>
 </html>
+```
+File ./assets/js/tutorial.js:
+```javascript
+// initially tutorial.js contains no code
 ```
 
 ### Activity
@@ -118,6 +123,19 @@ class WebviewtutorialActivity
 
 end
 ```
+###Build
+
+To ensure changes to assets are included in package, clean old files before each build:
+```shell
+rake clean
+rake debug
+rake reinstall
+rake log
+``` 
+When run the app should display a simple white page with the title "Webview Tutorial"
+
+## Executing Javascript
+
 
 
 
