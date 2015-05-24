@@ -209,25 +209,25 @@ function load_image_return_size() {
   image.src = 'file:///android_res/drawable/get_ruboto_core.png'
   return { 'width': image.width, 'height': image.height }
 }
-
-function remove_image() {
-  var images = document.getElementById( 'tutorial-images' )
-  images.removeChild(images.lastChild)
-}
 ```
 Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_return_size ; true } 
-menu.add( 'Remove image' ).set_on_menu_item_click_listener proc { |item| eval_js_remove_image ; true } 
 ```
-Add methods ```eval_js_load_image_return_size``` and ```eval_js_remove_image``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
+Add method ```eval_js_load_image_return_size``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_load_image_return_size
-  @webview.clear_cache true
+  # ensure this doesn't accidentally work if image loaded from cache wins race
+  @webview.clear_cache true    
   @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
 end
-
-def eval_js_remove_image
-  @webview.evaluate_javascript "remove_image()", nil
-end
 ```
+### Build & run
+```shell
+rake clean debug reinstall log
+``` 
+Menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image... except it doesn't work! The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the javascript function returns before the image has finished loading. It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
+
+## Executing Ruby in the activity from the webview
+...more to come...
+    
