@@ -168,7 +168,8 @@ class WebviewtutorialActivity
 
 end
 ```
-#### Ruby file ./src/jscallback.rb:
+#### Ruby file ./src/jscallback.rb
+Ruby class implementing Java interface ```ValueCallback``` required to obtain a return value when evaluating Javascript in the webview from the activity.
 ```ruby
 require 'json'
 
@@ -194,19 +195,21 @@ rake clean debug reinstall log
 When run the app should display a simple white page with the title "Webview Tutorial" and a menu.
 
 ### Evaluate Javascript
-The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method evaluateJavascript documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
+The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method ```evaluateJavascript``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
 
 #### Simple evaluation
-Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. There is no intention handle a return value so no callback is provided.
+Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. The Javascript function ```add_item(text)``` adds an item to a list in the HTML page. There is no intention to handle the return value so no callback is provided.
 ```ruby
 @webview.evaluate_javascript "add_item('#{Time.now}')", nil
 ```
 #### Evaluation of synchronous Javascript with return value
-Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. Because the return value will be used, a callback object is provided.
+Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. The Javascript function ```add_item(text)``` returns the size of the list after adding the item. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
 ```ruby
 @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
 ```
-The callback object's method ```Jscallback.onReceiveValue(json)``` in file ```./src/jscallback.rb``` accepts a json string provided by the webview containing the return value of the function. It is parsed and into a Ruby object and displayed in a toast. 
+The callback object (see file ```./src/jscallback.rb```) implements Android Java interface ```ValueCallback``` documented [here](http://developer.android.com/reference/android/webkit/ValueCallback.html). 
+
+Method ```Jscallback.onReceiveValue(json)``` in file ```./src/jscallback.rb``` accepts a json string provided by the webview containing the return value of the Javascript function. It is parsed and converted to a Ruby object and displayed in a toast. 
 ```ruby
 value = JSON.load( json, nil, symbolize_names: true )
 @context.toast "Received value: #{value.inspect}"
