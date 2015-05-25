@@ -255,7 +255,7 @@ end
 ```
 Javascript function ```load_image_return_size()``` in file ./assets/js/tutorial.js loads an image, adds it to a div, and returns an object (hash) containing the image's width and height.
 
-Note the image URL begins with the special absolute path ```file://android_res/...``` because the image is a resource file from the ```./res``` directory not the ```./assets``` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path ```../../res/drawatle/get_ruboto_core.png``` does not work.
+Note the image URL begins with the special absolute path ```file://android_res/...``` because the image is a resource file from the ```./res``` directory not the ```./assets``` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path ```../../res/drawable/get_ruboto_core.png``` does not work.
 ```javascript
 function load_image_return_size() {
   var image = document.createElement('img')
@@ -272,10 +272,10 @@ This kind of problem can be difficult to detect. In this case it occurs every ti
 # ensure a cached image does not ruin this example
 @webview.clear_cache true
 ```
-If that line is removed, the incorrect return value is only evident for the first image loaded. Subsequent return values are for the cached image. This can easily be missed when testing.
+If that line is removed, the incorrect return value is only evident for the first image loaded. Subsequent return values are for the cached image. The asynchronous nature of many Javascript operations in webview makes this a common issue.
 
-It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
+It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution more in keeping with Javascript's asynchronous nature will be presented later.
 
-## Executing Ruby in the activity from the webview
+## Execute Ruby from webview
+
 ...more to come...
-    
