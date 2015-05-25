@@ -102,7 +102,7 @@ function remove_image() {
   images.removeChild(images.lastChild)
 }
 ```
-#### Activity file ./src/webviewtutorial_activity.rb:
+#### Ruby file ./src/webviewtutorial_activity.rb:
 Ruboto app activity. Initializes webview and menu of actions that illustrate interaction between the activity and webview.
 ```ruby
 require 'ruboto/widget'
@@ -142,10 +142,10 @@ class WebviewtutorialActivity
   end
   
   def setup_menu menu
-    menu.add( 'Add item'               ).set_on_menu_item_click_listener proc { |item| eval_js_add_item                 ; true } 
-    menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { |item| eval_js_add_item_return_count    ; true } 
-    menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_return_size   ; true } 
-    menu.add( 'Remove image'           ).set_on_menu_item_click_listener proc { |item| eval_js_remove_image             ; true } 
+    menu.add( 'Add item'               ).set_on_menu_item_click_listener proc { eval_js_add_item               ; true } 
+    menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { eval_js_add_item_return_count  ; true } 
+    menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { eval_js_load_image_return_size ; true } 
+    menu.add( 'Remove image'           ).set_on_menu_item_click_listener proc { eval_js_remove_image           ; true } 
   end
 
   def eval_js_add_item
@@ -168,38 +168,55 @@ class WebviewtutorialActivity
 
 end
 ```
+#### Ruby file ./src/jscallback.rb:
+```ruby
+require 'json'
+
+class Jscallback
+
+  def initialize context
+    @context = context
+  end
+
+  def onReceiveValue json
+    android::util::Log.i "Webviewtutorial", "Jscallback#onReceiveValue: #{json}"
+    value = JSON.load( json, nil, symbolize_names: true )
+    @context.toast "Received value: #{value.inspect}"
+  end
+
+end
+```
 ## Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 rake clean debug reinstall log
 ``` 
-When run the app should display a simple white page with the title "Webview Tutorial"
+When run the app should display a simple white page with the title "Webview Tutorial" and a menu.
+
+### Evaluate Javascript
+The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method evaluateJavascript documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
+
+#### Simple evaluation
+Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. There is no intention handle a return value so no callback is provided.
+```ruby
+@webview.evaluate_javascript "add_item('#{Time.now}')", nil
+```
+#### Evaluation of synchronous Javascript with return value
+Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. Because the return value will be used, a callback object is provided.
+```ruby
+@webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
+```
+The callback object's method ```Jscallback.onReceiveValue(json)``` in file ```./src/jscallback.rb``` accepts a json string provided by the webview containing the return value of the function. It is parsed and into a Ruby object and displayed in a toast. 
+```ruby
+value = JSON.load( json, nil, symbolize_names: true )
+@context.toast "Received value: #{value.inspect}"
+```
 
 ***
 
-## Evaluate javascript
-To evaluate javascript in the WebView from the activity...
-
-Method ```eval_js_add_item``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
-```ruby
-def eval_js_add_item
-  @webview.evaluate_javascript "add_item('#{Time.now}')", nil
-end
-```
-### Evaluate synchronous javascript and return value
 To evaluate synchronous javascript in the webview from the activity and return the result to the activity...
 
-```require``` at beginning of file ./src/webviewtutorial_activity.rb: 
-```ruby
-require_relative 'jscallback.rb'
-```
 
-Method ```eval_js_add_item_return_count``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
-```ruby
-def eval_js_add_item_return_count
-  @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
-end
-```
 
 Menu action 'Add item return count' adds an item to a list in the webview and displays a toast containing the number of items in the list.
 
