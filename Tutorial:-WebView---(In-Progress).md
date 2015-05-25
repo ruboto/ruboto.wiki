@@ -1,5 +1,11 @@
 ##  Goal
 Utilize the Android WebView component to display and interact with content.
+Specifically addressing:
+* Evaluation of webview Javascript in from activity Ruby
+* Evaluation of activity Ruby from webview Javascript
+* Project assets and resources
+* Scaling webview content 
+* Activity lifecycle
 
 ## Prerequisites
 You should have completed the [[Setting Up a Ruboto Development Environment]] tutorial.
