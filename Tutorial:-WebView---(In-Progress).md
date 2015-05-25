@@ -169,7 +169,7 @@ class WebviewtutorialActivity
 end
 ```
 #### Ruby file ./src/jscallback.rb
-Ruby class implementing Java interface ```ValueCallback``` required to obtain a return value when evaluating Javascript in the webview from the activity.
+Ruby class implementing Java interface ```ValueCallback```. Required to obtain a return value when evaluating Javascript in the webview from the activity.
 ```ruby
 require 'json'
 
@@ -198,35 +198,63 @@ When run the app should display a simple white page with the title "Webview Tuto
 The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method ```evaluateJavascript``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
 
 #### Simple evaluation
-Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. The Javascript function ```add_item(text)``` adds an item to a list in the HTML page. There is no intention to handle the return value so no callback is provided.
+Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call function ```add_item(text)```. There is no intention to handle the return value so no callback object is provided (nil).
 ```ruby
-@webview.evaluate_javascript "add_item('#{Time.now}')", nil
+def eval_js_add_item
+  @webview.evaluate_javascript "add_item('#{Time.now}')", nil
+end
 ```
+The Javascript function ```add_item(text)``` adds an item to a list in the HTML page.
+```javascript
+function add_item(text) {
+  var content = document.createTextNode(text); 
+  var item = document.createElement('li')
+  var list = document.getElementById('tutorial-list')
+  item.appendChild(content)
+  list.appendChild(item)
+  return list.childElementCount
+}
+```
+
 #### Evaluation of synchronous Javascript with return value
-Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call a function. The Javascript function ```add_item(text)``` returns the size of the list after adding the item. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
+Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call function ```add_item(text)```. The return value will be used so a callback object ```Jscallback.new( self )``` is provided as required by ```evaluateJavascript```. 
 ```ruby
-@webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
+def eval_js_add_item_return_count
+  @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
+end
+```
+The Javascript function ```add_item(text)``` returns the size of the list after adding the item. 
+```javascript
+function add_item(text) {
+  var content = document.createTextNode(text); 
+  var item = document.createElement('li')
+  var list = document.getElementById('tutorial-list')
+  item.appendChild(content)
+  list.appendChild(item)
+  return list.childElementCount
+}
 ```
 The callback object (see file ```./src/jscallback.rb```) implements Android Java interface ```ValueCallback``` documented [here](http://developer.android.com/reference/android/webkit/ValueCallback.html). 
 
-Method ```Jscallback.onReceiveValue(json)``` in file ```./src/jscallback.rb``` accepts a json string provided by the webview containing the return value of the Javascript function. It is parsed and converted to a Ruby object and displayed in a toast. 
+Method ```Jscallback.onReceiveValue(json)``` in file ```./src/jscallback.rb``` accepts a json string provided by the webview containing the return value of the evaluated Javascript function. It is parsed and converted to a Ruby object and displayed in a toast. 
 ```ruby
-value = JSON.load( json, nil, symbolize_names: true )
-@context.toast "Received value: #{value.inspect}"
+def onReceiveValue json
+  android::util::Log.i "Webviewtutorial", "Jscallback#onReceiveValue: #{json}"
+  value = JSON.load( json, nil, symbolize_names: true )
+  @context.toast "Received value: #{value.inspect}"
+end
 ```
-
-***
-
-To evaluate synchronous javascript in the webview from the activity and return the result to the activity...
-
-
-
-Menu action 'Add item return count' adds an item to a list in the webview and displays a toast containing the number of items in the list.
-
-## Evaluate asynchronous javascript and return value
-To evaluate asynchronous javascript in the webview from the activity and return the result to the activity...
-
-Function ```load_image_return_size()``` in file ./assets/js/tutorial.js:
+#### Evaluation of asynchronous Javascript with return value
+Method ```WebviewtutorialActivity#eval_js_load_image_return_size``` in file ```./src/webviewtutorial_activity.rb``` passes a string of Javascript code to call function ```load_image_return_size()```. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
+```ruby
+def eval_js_load_image_return_size
+  # ensure a cached image does not ruin this example
+  @webview.clear_cache true
+  @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
+end
+```
+Javascript function ```load_image_return_size()``` in file ./assets/js/tutorial.js loads an image, adds it to a div, and returns an object (hash) containing the image's width and height.
+> Note the image URL begins with the special absolute path ```file://android_res/...``` because the image is a resource file from the ```./res``` directory not the ```./assets``` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path ```../../res/drawatle/get_ruboto_core.png``` does not work.
 ```javascript
 function load_image_return_size() {
   var image = document.createElement('img')
@@ -236,20 +264,13 @@ function load_image_return_size() {
   return { 'width': image.width, 'height': image.height }
 }
 ```
-Method ```eval_js_load_image_return_size``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
-```ruby
-def eval_js_load_image_return_size
-  # ensure this doesn't accidentally work if image loaded from cache wins race
-  @webview.clear_cache true    
-  @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
-end
-```
+
 Menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image... except it doesn't work!
 
 The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the Javascript function returns before the image has finished loading.
 
 It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
 
-### Executing Ruby in the activity from the webview
+## Executing Ruby in the activity from the webview
 ...more to come...
     
