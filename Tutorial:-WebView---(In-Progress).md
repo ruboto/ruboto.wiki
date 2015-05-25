@@ -146,7 +146,6 @@ class WebviewtutorialActivity
     menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { |item| eval_js_add_item_return_count    ; true } 
     menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_return_size   ; true } 
     menu.add( 'Remove image'           ).set_on_menu_item_click_listener proc { |item| eval_js_remove_image             ; true } 
-    menu.add( 'Load image jsi size'    ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_jsi_size      ; true } 
   end
 
   def eval_js_add_item
@@ -158,17 +157,13 @@ class WebviewtutorialActivity
   end
 
   def eval_js_load_image_return_size
+    # ensure a cached image does not ruin this example
     @webview.clear_cache true
     @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
   end
 
   def eval_js_remove_image
     @webview.evaluate_javascript "remove_image()", nil
-  end
-
-  def eval_js_load_image_jsi_size
-    @webview.clear_cache true
-    @webview.evaluate_javascript "load_image_jsi_size()", nil
   end
 
 end
