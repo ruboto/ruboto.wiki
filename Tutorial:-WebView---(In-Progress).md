@@ -244,7 +244,7 @@ def onReceiveValue json
   @context.toast "Received value: #{value.inspect}"
 end
 ```
-#### Evaluation of asynchronous Javascript with return value
+#### Evaluation of asynchronous Javascript with return value - problematic
 Method ```WebviewtutorialActivity#eval_js_load_image_return_size``` in file ```./src/webviewtutorial_activity.rb``` passes a string of Javascript code to call function ```load_image_return_size()```. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
 ```ruby
 def eval_js_load_image_return_size
@@ -254,7 +254,8 @@ def eval_js_load_image_return_size
 end
 ```
 Javascript function ```load_image_return_size()``` in file ./assets/js/tutorial.js loads an image, adds it to a div, and returns an object (hash) containing the image's width and height.
-> Note the image URL begins with the special absolute path ```file://android_res/...``` because the image is a resource file from the ```./res``` directory not the ```./assets``` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path ```../../res/drawatle/get_ruboto_core.png``` does not work.
+
+Note the image URL begins with the special absolute path ```file://android_res/...``` because the image is a resource file from the ```./res``` directory not the ```./assets``` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path ```../../res/drawatle/get_ruboto_core.png``` does not work.
 ```javascript
 function load_image_return_size() {
   var image = document.createElement('img')
@@ -264,10 +265,14 @@ function load_image_return_size() {
   return { 'width': image.width, 'height': image.height }
 }
 ```
+When chosen, menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image. The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the Javascript function returns before the image has finished loading.
 
-Menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image... except it doesn't work!
-
-The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the Javascript function returns before the image has finished loading.
+This kind of problem can be difficult to detect. In this case it occurs every time the action is excecuted because the cache is purposefully cleared each time:
+```ruby
+# ensure a cached image does not ruin this example
+@webview.clear_cache true
+```
+If that line is removed, the incorrect return value is only evident for the first image loaded. Subsequent return values are for the cached image. This can easily be missed when testing.
 
 It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
 
