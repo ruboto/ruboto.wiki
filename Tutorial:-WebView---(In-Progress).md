@@ -33,25 +33,22 @@ If necessary, download and install an up to date version of Ruboto.
 
 ## Create Ruboto app
 
-Create a Ruboto project targeting API 19:
+Create a Ruboto project targeting API 19, including JRuby jars: 
 ```
 ruboto gen app --package=org.ruboto.webviewtutorial --target=19
-```
-Change into project diectory:
-```
 cd webviewtutorial
-```
-Install JRuby jars in project:
-```
 ruboto gen jruby 1.7.19
 ```
-Compile and install default demo app, verify it runs. 
+Compile and install this default app, verify it runs. 
 
-## WebView app
+## WebView app code
 Create or replace these files with contents... 
 
-### Files
-Layout file ./res/layout/webviewtutorial.xml:
+### Layout
+
+#### Activity view layout file ./res/layout/webviewtutorial.xml
+Simple Android UI layout file for webview component to fill the activity view.
+
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -63,7 +60,11 @@ Layout file ./res/layout/webviewtutorial.xml:
       android:id="@+id/webview" />
 </RelativeLayout>
 ```
-Asset file ./assets/html/tutorial.html:
+### Assets
+Assets for use by webview are placed in an ```assets``` directory in the project root. These files may be referenced from the activity with a URL beginning with: ```file:///android_asset/...```.
+
+#### HTML file ./assets/html/tutorial.html
+HTML file to be initially loaded by webview. Note the source URL for Javascript file specified with a relative path. This works to access other files in the ```assets``` directories.
 ```html
 <html>
   <head>
@@ -76,7 +77,8 @@ Asset file ./assets/html/tutorial.html:
   </body>
 </html>
 ```
-Asset file ./assets/js/tutorial.js:
+#### Javascript file ./assets/js/tutorial.js
+Javascript file containing functions that will be called from the activity.
 ```javascript
 function add_item(text) {
   var content = document.createTextNode(text); 
@@ -100,7 +102,8 @@ function remove_image() {
   images.removeChild(images.lastChild)
 }
 ```
-Activity file ./src/webviewtutorial_activity.rb:
+#### Activity file ./src/webviewtutorial_activity.rb:
+Ruboto app activity. Initializes webview and menu of actions that illustrate interaction between the activity and webview.
 ```ruby
 require 'ruboto/widget'
 require 'ruboto/util/toast'
@@ -170,12 +173,14 @@ class WebviewtutorialActivity
 
 end
 ```
-### Build & run
+## Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 rake clean debug reinstall log
 ``` 
 When run the app should display a simple white page with the title "Webview Tutorial"
+
+***
 
 ## Evaluate javascript
 To evaluate javascript in the WebView from the activity...
