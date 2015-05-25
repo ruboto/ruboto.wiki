@@ -47,7 +47,7 @@ ruboto gen jruby 1.7.19
 ```
 Compile and install default demo app, verify it runs. 
 
-## Initial WebView app
+## WebView app
 Create or replace these files with contents... 
 
 ### Files
@@ -78,12 +78,34 @@ Asset file ./assets/html/tutorial.html:
 ```
 Asset file ./assets/js/tutorial.js:
 ```javascript
-// initially tutorial.js contains no code
+function add_item(text) {
+  var content = document.createTextNode(text); 
+  var item = document.createElement('li')
+  var list = document.getElementById('tutorial-list')
+  item.appendChild(content)
+  list.appendChild(item)
+  return list.childElementCount
+}
+
+function load_image_return_size() {
+  var image = document.createElement('img')
+  var images = document.getElementById( 'tutorial-images' )
+  images.appendChild(image)
+  image.src = 'file:///android_res/drawable/get_ruboto_core.png'
+  return { 'width': image.width, 'height': image.height }
+}
+
+function remove_image() {
+  var images = document.getElementById( 'tutorial-images' )
+  images.removeChild(images.lastChild)
+}
 ```
 Activity file ./src/webviewtutorial_activity.rb:
 ```ruby
 require 'ruboto/widget'
 require 'ruboto/util/toast'
+
+require_relative 'jscallback.rb'
 
 class WebviewtutorialActivity
 
@@ -99,6 +121,8 @@ class WebviewtutorialActivity
     true
   end
 
+  private
+  
   def setup_webview
     android::webkit::WebView.web_contents_debugging_enabled = true
     self.content_view = Ruboto::R::layout::webviewtutorial
@@ -113,8 +137,35 @@ class WebviewtutorialActivity
     set.display_zoom_controls = false  # do not display +/- zoom controls
     @webview.load_url "file:///android_asset/html/tutorial.html"
   end
-
+  
   def setup_menu menu
+    menu.add( 'Add item'               ).set_on_menu_item_click_listener proc { |item| eval_js_add_item                 ; true } 
+    menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { |item| eval_js_add_item_return_count    ; true } 
+    menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_return_size   ; true } 
+    menu.add( 'Remove image'           ).set_on_menu_item_click_listener proc { |item| eval_js_remove_image             ; true } 
+    menu.add( 'Load image jsi size'    ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_jsi_size      ; true } 
+  end
+
+  def eval_js_add_item
+    @webview.evaluate_javascript "add_item('#{Time.now}')", nil
+  end
+
+  def eval_js_add_item_return_count
+    @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
+  end
+
+  def eval_js_load_image_return_size
+    @webview.clear_cache true
+    @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
+  end
+
+  def eval_js_remove_image
+    @webview.evaluate_javascript "remove_image()", nil
+  end
+
+  def eval_js_load_image_jsi_size
+    @webview.clear_cache true
+    @webview.evaluate_javascript "load_image_jsi_size()", nil
   end
 
 end
@@ -129,78 +180,33 @@ When run the app should display a simple white page with the title "Webview Tuto
 ## Evaluate javascript
 To evaluate javascript in the WebView from the activity...
 
-Add function ```add_item()``` to file ./assets/js/tutorial.js:
-```javascript
-function add_item(text) {
-  var content = document.createTextNode(text); 
-  var item = document.createElement('li')
-  var list = document.getElementById('tutorial-list')
-  item.appendChild(content)
-  list.appendChild(item)
-  return list.childElementCount
-}
-```
-Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
-```ruby
-menu.add( 'Add item' ).set_on_menu_item_click_listener proc { |item| eval_js_add_item ; true } 
-```
-Add method ```eval_js_add_item``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
+Method ```eval_js_add_item``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_add_item
   @webview.evaluate_javascript "add_item('#{Time.now}')", nil
 end
 ```
-### Build & run
-```shell
-rake clean debug reinstall log
-``` 
-Menu action 'Add Item' adds an item to a list in the webview when chosen.
-
-## Evaluate synchronous javascript and return value
+### Evaluate synchronous javascript and return value
 To evaluate synchronous javascript in the webview from the activity and return the result to the activity...
 
-Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
+```require``` at beginning of file ./src/webviewtutorial_activity.rb: 
 ```ruby
-menu.add( 'Add item return count'  ).set_on_menu_item_click_listener proc { |item| eval_js_add_item_return_count ; true } 
+require_relative 'jscallback.rb'
 ```
-Add method ```eval_js_add_item_return_count``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
+
+Method ```eval_js_add_item_return_count``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_add_item_return_count
   @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
 end
 ```
-Add ```require``` to beginning of file ./src/webviewtutorial_activity.rb: 
-```ruby
-require_relative 'jscallback.rb'
-```
-Create file ./src/jscallback.rb:
-```ruby
-require 'json'
 
-class Jscallback
-
-  def initialize context
-    @context = context
-  end
-
-  def onReceiveValue json
-    android::util::Log.i "Webviewtutorial", "Jscallback#onReceiveValue: #{json}"
-    value = JSON.load( json, nil, symbolize_names: true )
-    @context.toast "Received value: #{value.inspect}"
-  end
-
-end
-```
-### Build & run
-```shell
-rake clean debug reinstall log
-``` 
 Menu action 'Add item return count' adds an item to a list in the webview and displays a toast containing the number of items in the list.
 
 ## Evaluate asynchronous javascript and return value
 To evaluate asynchronous javascript in the webview from the activity and return the result to the activity...
 
-Add functions ```load_image_return_size()``` and ```remove_image()``` to file ./assets/js/tutorial.js:
+Function ```load_image_return_size()``` in file ./assets/js/tutorial.js:
 ```javascript
 function load_image_return_size() {
   var image = document.createElement('img')
@@ -210,11 +216,7 @@ function load_image_return_size() {
   return { 'width': image.width, 'height': image.height }
 }
 ```
-Add to method ```setup_menu``` in file ./src/webviewtutorial_activity.rb:
-```ruby
-menu.add( 'Load image return size' ).set_on_menu_item_click_listener proc { |item| eval_js_load_image_return_size ; true } 
-```
-Add method ```eval_js_load_image_return_size``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
+Method ```eval_js_load_image_return_size``` to class ```WebviewtutorialActivity``` in file ./src/webviewtutorial_activity.rb:
 ```ruby
 def eval_js_load_image_return_size
   # ensure this doesn't accidentally work if image loaded from cache wins race
@@ -222,16 +224,12 @@ def eval_js_load_image_return_size
   @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
 end
 ```
-### Build & run
-```shell
-rake clean debug reinstall log
-``` 
 Menu action 'Load image return size' adds an image to the page and displays a toast containing the dimensions of the image... except it doesn't work!
 
 The image loads but the returned dimensions are zero (0). This happens because images are loaded asynchronously and the Javascript function returns before the image has finished loading.
 
 It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution will be presented later...
 
-## Executing Ruby in the activity from the webview
+### Executing Ruby in the activity from the webview
 ...more to come...
     
