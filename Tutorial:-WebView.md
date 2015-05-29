@@ -581,23 +581,23 @@ Replace the ```<table>``` element with:
 ```
 
 ### Returning values from Ruby to Javascript
+The additional methods in ```Jsi.java``` illustrate calling corresponding Ruby methods, expecting a return value from them and returning the value to the Javascript caller. WebView only supports return values of type ```String```. The Javascript caller may need to extract a value from the returned string, JSON parsing is the usual approach.
 
-...
+The Ruby methods in ```jsi.rb``` demonstrate returning non-string value as strings that will be interpreted as JSON expected. Again, Ruby methods ```json_arg``` and ```multiple_arg``` are the most interesting in this regard.
 
-There are no changes needed for file ```jsi.rb``` because we are reusing the same methods.
+It should also be noted that method ```string_arg``` simply returns a string value, this is handled as a native string by the Javascript caller. JSON parsing will not parse it as a string, it will result in an error. A string is represented in JSON with embedded quotes, eg; ```"\"abc\""```.
+
+The additional functions in ```tutorial.js``` call corresponding methods in ```Jsi.java``` and expect return value.
+
+The additional HTML in ```tutorial.html``` provides buttons to call the new functions and display the returned values in the page.
+   
+There are no changes for file ```jsi.rb``` because we are reusing the same methods.
 
 ### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 $ rake clean debug reinstall log
 ``` 
-Run the app. click the new buttons in the webview to call a Ruby method and display the returned value in the page.
+Run the app. click the new buttons in the webview to call Ruby methods and display the returned values in the page.
 
-
-
-
-
-
-
-
-
+### 
