@@ -250,7 +250,7 @@ def onReceiveValue json
   @context.toast "Received value: #{value.inspect}"
 end
 ```
-#### Evaluation of asynchronous Javascript with return value - problematic
+#### Evaluation of asynchronous Javascript to obtain a value (problem)
 Method ```WebviewtutorialActivity#eval_js_load_image_return_size``` in file ```./src/webviewtutorial_activity.rb``` passes a string of Javascript code to call function ```load_image_return_size()```. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
 ```ruby
 def eval_js_load_image_return_size
@@ -581,15 +581,15 @@ Replace the ```<table>``` element with:
 ```
 
 ### Returning values from Ruby to Javascript
-The additional methods in ```Jsi.java``` illustrate calling corresponding Ruby methods, expecting a return value from them and returning the value to the Javascript caller. WebView only supports return values of type ```String```. The Javascript caller may need to extract a value from the returned string, JSON parsing is the usual approach.
+The additional methods in ```Jsi.java``` illustrate calling corresponding Ruby methods to get a return value and returning the value to the Javascript caller. WebView only supports return values of type ```java.lang.String```. The Javascript caller may need to extract a value from the returned string, JSON parsing is the usual approach.
 
-The Ruby methods in ```jsi.rb``` demonstrate returning non-string value as strings that will be interpreted as JSON expected. Again, Ruby methods ```json_arg``` and ```multiple_arg``` are the most interesting in this regard.
+The Ruby methods in ```jsi.rb``` demonstrate returning non-string value as strings that will be interpreted as JSON expected. Again, Ruby methods ```Jsi#json_arg``` and ```Jsi#multiple_arg``` are the most interesting in this regard.
 
-It should also be noted that method ```string_arg``` simply returns a string value, this is handled as a native string by the Javascript caller. JSON parsing will not parse it as a string, it will result in an error. A string is represented in JSON with embedded quotes, eg; ```"\"abc\""```.
+Note that Ruby method ```Jsi#string_arg``` simply returns a string value, this is handled as a native string by the Javascript caller. JSON parsing will not parse it as a string, it will result in an error. A string is represented in JSON with embedded quotes, eg; ```"\"abc\""```.
 
 The additional functions in ```tutorial.js``` call corresponding methods in ```Jsi.java``` and expect return value.
 
-The additional HTML in ```tutorial.html``` provides buttons to call the new functions and display the returned values in the page.
+The additional HTML in ```tutorial.html``` provides buttons to call the additional Javascript functions and display the returned values in the page.
    
 There are no changes for file ```jsi.rb``` because we are reusing the same methods.
 
@@ -598,6 +598,10 @@ To ensure changes to assets are included in package, clean old files before each
 ```shell
 $ rake clean debug reinstall log
 ``` 
-Run the app. click the new buttons in the webview to call Ruby methods and display the returned values in the page.
+Run the app. Click the new buttons in the webview to call Ruby methods, display a toast, and display the returned values in the page.
 
-### 
+### Evaluation of asynchronous Javascript to obtain a value (solution)
+We now have enough tools to solve the earlier problem of evaluating asynchronous WebView Javascript from Ruby to obtain a value. 
+
+...more to come...
+
