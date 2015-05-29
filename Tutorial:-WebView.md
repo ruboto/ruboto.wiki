@@ -23,8 +23,8 @@ See: http://developer.android.com/guide/webapps/migrating.html
 > This change upgrades WebView performance and standards support for HTML5, CSS3, and JavaScript to match the latest web browsers.
 
 This tutorial is based upon API 19. Use the Android SDK manager to install API 19:
-```
-android sdk
+```shell
+$ android sdk
 ```
 Select ```SDK Platform``` under the ```Android 4.4.2 (API 19)``` branch and a system image if an emulator is desired. Install the packages.
 
@@ -32,7 +32,7 @@ Select ```SDK Platform``` under the ```Android 4.4.2 (API 19)``` branch and a sy
 
 This tutorial requires Ruboto version 1.3.0 or greater. Verify version:
 ```
-ruboto --version
+$ ruboto --version
 1.3.0
 ```
 If necessary, download and install an up to date version of Ruboto.
@@ -41,9 +41,9 @@ If necessary, download and install an up to date version of Ruboto.
 
 Create a Ruboto project targeting API 19, including JRuby jars: 
 ```
-ruboto gen app --package=org.ruboto.webviewtutorial --target=19
-cd webviewtutorial
-ruboto gen jruby 1.7.19
+$ ruboto gen app --package=org.ruboto.webviewtutorial --target=19
+$ cd webviewtutorial
+$ ruboto gen jruby 1.7.19
 ```
 Compile and install this default app, verify it runs. 
 
@@ -196,7 +196,7 @@ end
 ## Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
-rake clean debug reinstall log
+$ rake clean debug reinstall log
 ``` 
 When run the app should display a simple white page with the title "Webview Tutorial" and a menu.
 
@@ -284,9 +284,9 @@ It is tempting to try the quick fix of a short delay before returning, but this 
 
 ## Execute Ruby from webview
 
-WebView supports execution of application code from Javascript via an interface object. The interface object is registered with the WebView by method ```WebView#addJavascriptInterface``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#addJavascriptInterface%28java.lang.Object,%20java.lang.String%29).
+WebView supports execution of application code from Javascript via an interface object. The interface object is registered with WebView method ```addJavascriptInterface``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#addJavascriptInterface%28java.lang.Object,%20java.lang.String%29).
 
-Methods of the interface object annotated with Java annotation ```@JavascriptInterface``` are available for use by Javascript.
+For Android API > 16 methods of the interface object must be annotated with Java annotation ```@JavascriptInterface``` to be available for use by Javascript.
 
 Unlike the Ruby callback object provided to the ```evaluateJavascript``` method, the reflection process used by WebView to find these methods when called from Javascript requires that there be an actual Java object instance of a Java class.
 
@@ -300,7 +300,177 @@ Added file /home/gerard/dev/webviewtutorial/test/src/jsi_test.rb.
 Loading Android API...Done.
 Generating methods for Jsi...Done. Methods created: 0
 ```  
+This creates the Java file ```Jsi.java``` and Ruby file ```jsi.rb```.
 
+Make these changes to files...
 
+#### Java file ./src/org/ruboto/webviewtutorial/Jsi.java
+Replace with:
+```java
+// Generated Ruboto subclass with method base "none"
+
+package org.ruboto.webviewtutorial;
+
+import org.ruboto.JRubyAdapter;
+import org.ruboto.Log;
+import org.ruboto.Script;
+import org.ruboto.ScriptInfo;
+import org.ruboto.ScriptLoader;
+
+import android.webkit.JavascriptInterface;
+
+public class Jsi extends java.lang.Object implements org.ruboto.RubotoComponent {
+  public Jsi() {
+    super();
+  }
+
+  private final ScriptInfo scriptInfo = new ScriptInfo();
+  public ScriptInfo getScriptInfo() {
+      return scriptInfo;
+  }
+
+  @JavascriptInterface
+  public void no_arg() {
+    JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "no_arg" );
+  }
+
+  @JavascriptInterface
+  public void boolean_arg( boolean b ) {
+    JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "boolean_arg", b );
+  }
+
+  @JavascriptInterface
+  public void int_arg( int i ) {
+    JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "int_arg", i );
+  }
+
+  @JavascriptInterface
+  public void string_arg( String s ) {
+    JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "string_arg", s );
+  }
+
+  @JavascriptInterface
+  public void json_arg( String j ) {
+    JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "json_arg", j );
+  }
+
+  @JavascriptInterface
+  public void multiple_arg( String j, String s, int i, boolean b ) {
+    JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "multiple_arg", new Object[]{ j, s, i, b } );
+  }
+
+  {
+    scriptInfo.setRubyClassName(getClass().getSimpleName());
+    ScriptLoader.loadScript(this);
+  }
+
+}
+```
+ 
+#### Ruby file ./src/jsi.rb
+Replace with:
+```ruby
+require 'json'
+
+class Jsi
+
+  attr_accessor :context
+
+  def no_arg
+    @context.toast "no_arg: nil"
+    "null" # == nil.to_json
+  end
+
+  def boolean_arg b
+    @context.toast "boolean_arg: #{b}"
+    "#{b}" # == b.to_json
+  end
+
+  def int_arg i
+    @context.toast "int_arg: #{i}"
+    "#{i}" # == i.to_json
+  end
+
+  def string_arg s
+    @context.toast "string_arg: #{s}"
+    s      # != s.to_json ( s.to_json == "\"#{s}\"" )
+  end
+
+  def json_arg j
+    obj = JSON.load(j)
+    @context.toast "json_arg: #{obj.inspect}"
+    obj.to_json
+  end
+
+  def multiple_arg j, s, i, b
+    obj = JSON.load(j)
+    @context.toast "multiple_arg: #{obj.inspect}, #{s}, #{i}, #{b}"
+    [ obj, s, i, b ].to_json
+  end
+
+end
+```
+
+#### File ./assets/js/tutorial.js
+Add functions:
+```javascript
+function no_arg() {
+  jsi.no_arg()
+}
+
+function boolean_arg(b) {
+  jsi.boolean_arg(b)
+}
+
+function int_arg(i) {
+  jsi.int_arg(i)
+}
+
+function string_arg(s) {
+  jsi.string_arg(s)
+}
+
+function json_arg(j) {
+  jsi.json_arg(JSON.stringify(j))
+}
+
+function multiple_arg(j,s,i,b) {
+  jsi.multiple_arg(JSON.stringify(j),s,i,b)
+}
+```
+
+#### HTML file ./assets/html/tutorial.html
+Add this in the ```<body>``` tag: 
+```html
+<h2>Using addJavascriptInterface</h2>
+
+<div>
+<table>
+<tr><td><button onClick="no_arg()">no_arg()</button></td></tr>
+<tr><td><button onClick="boolean_arg(true)">boolean_arg(true)</button></td></tr>
+<tr><td><button onClick="int_arg(123)">int_arg(123)</button></td></tr>
+<tr><td><button onClick="string_arg('abc')">string_arg("abc")</button></td></tr>
+<tr><td><button onClick="json_arg({'a':1,'b':2})">json_arg({'a':1,'b':2})</button></td></tr>
+<tr><td>
+<button onClick="multiple_arg({'a':1,'b':2},'abc',123,true)">multiple_arg({'a':1,'b':2},true,123,'abc'</button>
+</td></tr>
+</table>
+</div>
+```
+
+### Passing parameters from Javascript
+The annotated methods in ```Jsi.java``` illustrate accepting parameters of supported types and passing them to corresponding methods in the Ruby instance of class ```Jsi```. The creation of a Java object array ```Object[]{...}``` to pass multiple parameters in method ```multiple_arg``` is notable. For more information: JRuby document ['Calling Java from Ruby'](https://github.com/jruby/jruby/wiki/CallingJavaFromJRuby) explains automatic bi-directional conversion of types between Ruby and Java. 
+
+There is little documention of the types supported by WebView for calls from Javascript, those listed above were determined by trial and error. If a complex object must be passed, it may be encoded as JSON and passed as a string. JSON encoding and decoding is illustrated in Javascript functions ```json_arg``` and ```multiple_arg``` and in corresponding Ruby methods ```Jsi#json_arg``` and ```Jsi#multiple_arg```.
+
+The additional HTML is a table of buttons to call each Javascript function.
+
+### Build & run
+To ensure changes to assets are included in package, clean old files before each build:
+```shell
+$ rake clean debug reinstall log
+``` 
+Run the app, click each button in the webview to call a Ruby method. Each method displays a toast indicating the method called and the parameters passed.
+ 
 
 
