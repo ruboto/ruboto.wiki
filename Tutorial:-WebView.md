@@ -193,7 +193,7 @@ class Jscallback
 
 end
 ```
-## Build & run
+### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 $ rake clean debug reinstall log
@@ -282,8 +282,7 @@ If that line is removed, the incorrect return value is only evident for the firs
 
 It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution more in keeping with Javascript's asynchronous nature will be presented later.
 
-## Execute Ruby from webview
-
+### Interface between WebView Javascript and application 
 WebView supports execution of application code from Javascript via an interface object. The interface object is registered with WebView method ```addJavascriptInterface``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#addJavascriptInterface%28java.lang.Object,%20java.lang.String%29).
 
 For Android API > 16 methods of the interface object must be annotated with Java annotation ```@JavascriptInterface``` to be available for use by Javascript.
@@ -302,6 +301,7 @@ Generating methods for Jsi...Done. Methods created: 0
 ```  
 This creates the Java file ```Jsi.java``` and Ruby file ```jsi.rb```.
 
+### Execute Ruby from WebView Javascript
 Make these changes to files...
 
 #### Java file ./src/org/ruboto/webviewtutorial/Jsi.java
@@ -458,7 +458,7 @@ Add this in the ```<body>``` tag:
 </div>
 ```
 
-### Passing parameters from Javascript
+### Passing parameters from Javascript to Ruby
 The annotated methods in ```Jsi.java``` illustrate accepting parameters of supported types and passing them to corresponding methods in the Ruby instance of class ```Jsi```. The creation of a Java object array ```Object[]{...}``` to pass multiple parameters in method ```multiple_arg``` is notable. For more information: JRuby document ['Calling Java from Ruby'](https://github.com/jruby/jruby/wiki/CallingJavaFromJRuby) explains automatic bi-directional conversion of types between Ruby and Java. 
 
 There is little documention of the types supported by WebView for calls from Javascript, those listed above were determined by trial and error. If a complex object must be passed, it may be encoded as JSON and passed as a string. JSON encoding and decoding is illustrated in Javascript functions ```json_arg``` and ```multiple_arg``` and in corresponding Ruby methods ```Jsi#json_arg``` and ```Jsi#multiple_arg```.
@@ -472,5 +472,132 @@ $ rake clean debug reinstall log
 ``` 
 Run the app, click each button in the webview to call a Ruby method. Each method displays a toast indicating the method called and the parameters passed.
  
+### Return values from Ruby methods to WebView Javascript
+Make these changes to files...
+
+#### Java file ./src/org/ruboto/webviewtutorial/Jsi.java
+Add methods:
+```java
+  @JavascriptInterface
+  public java.lang.String no_arg_return() {
+    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "no_arg" );
+  }
+
+  @JavascriptInterface
+  public java.lang.String boolean_arg_return( boolean b ) {
+    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "boolean_arg", b );
+  }
+
+  @JavascriptInterface
+  public java.lang.String int_arg_return( int i ) {
+    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "int_arg", i );
+  }
+
+  @JavascriptInterface
+  public java.lang.String string_arg_return( String s ) {
+    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "string_arg", s );
+  }
+
+  @JavascriptInterface
+  public java.lang.String json_arg_return( String j ) {
+    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "json_arg", j );
+  }
+
+  @JavascriptInterface
+  public java.lang.String multiple_arg_return( String j, String s, int i, boolean b ) {
+    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "multiple_arg", new Object[]{ j, s, i, b } );
+  }
+```
+
+#### Javascript file ./assets/js/tutorial.js
+Add functions:
+```javascript
+function no_arg_return() {
+  return jsi.no_arg_return()
+}
+
+function boolean_arg_return(b) {
+  return jsi.boolean_arg_return(b)
+}
+
+function int_arg_return(i) {
+  return jsi.int_arg_return(i)
+}
+
+function string_arg_return(s) {
+  return jsi.string_arg_return(s)
+}
+
+function json_arg_return(j) {
+  return jsi.json_arg_return(JSON.stringify(j))
+}
+
+function multiple_arg_return(j,s,i,b) {
+  return jsi.multiple_arg_return(JSON.stringify(j),s,i,b)
+}
+```
+
+#### HTML file ./assets/html/tutorial.html
+Replace the ```<table>``` element with: 
+```html
+<table>
+<tr>
+<td><button onClick="no_arg()">no_arg()</button></td>
+<td><button onClick="this.parentElement.nextElementSibling.textContent=no_arg_return()">no_arg_return()</button></td>
+<td style="width:8em;border-style:solid;border-width:thin;"></td>
+<td><button onClick="this.parentElement.previousElementSibling.textContent=''">Clear</button></td>
+</tr>
+<tr>
+<td><button onClick="boolean_arg(true)">boolean_arg(true)</button></td>
+<td><button onClick="this.parentElement.nextElementSibling.textContent=boolean_arg_return(true)">boolean_arg_return(true)</button></td>
+<td style="width:8em;border-style:solid;border-width:thin;"></td>
+<td><button onClick="this.parentElement.previousElementSibling.textContent=''">Clear</button></td>
+</tr>
+<tr>
+<td><button onClick="int_arg(123)">int_arg(123)</button></td>
+<td><button onClick="this.parentElement.nextElementSibling.textContent=int_arg_return(123)">int_arg_return(123)</button></td>
+<td style="width:8em;border-style:solid;border-width:thin;"></td>
+<td><button onClick="this.parentElement.previousElementSibling.textContent=''">Clear</button></td>
+</tr>
+<tr>
+<td><button onClick="string_arg('abc')">string_arg("abc")</button></td>
+<td><button onClick="this.parentElement.nextElementSibling.textContent=string_arg_return('abc')">string_arg_return("abc")</button></td>
+<td style="width:8em;border-style:solid;border-width:thin;"></td>
+<td><button onClick="this.parentElement.previousElementSibling.textContent=''">Clear</button></td>
+</tr>
+<tr>
+<td><button onClick="json_arg({'a':1,'b':2})">json_arg({'a':1,'b':2})</button></td>
+<td><button onClick="this.parentElement.nextElementSibling.textContent=json_arg_return({'a':1,'b':2})">json_arg_return({'a':1,'b':2})</button></td>
+<td style="width:8em;border-style:solid;border-width:thin;"></td>
+<td><button onClick="this.parentElement.previousElementSibling.textContent=''">Clear</button></td>
+</tr>
+<tr>
+<td><button onClick="multiple_arg({'a':1,'b':2},'abc',123,true)">multiple_arg({'a':1,'b':2},true,123,'abc')</button></td>
+<td><button onClick="this.parentElement.nextElementSibling.textContent=multiple_arg_return({'a':1,'b':2},'abc',123,true)">multiple_arg_return({'a':1,'b':2},true,123,'abc')</button></td>
+<td style="width:8em;border-style:solid;border-width:thin;"></td>
+<td><button onClick="this.parentElement.previousElementSibling.textContent=''">Clear</button></td>
+</tr>
+</table>
+```
+
+### Returning values from Ruby to Javascript
+
+...
+
+There are no changes needed for file ```jsi.rb``` because we are reusing the same methods.
+
+### Build & run
+To ensure changes to assets are included in package, clean old files before each build:
+```shell
+$ rake clean debug reinstall log
+``` 
+Run the app. click the new buttons in the webview to call a Ruby method and display the returned value in the page.
+
+
+
+
+
+
+
 
 
