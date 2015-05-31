@@ -108,6 +108,8 @@ function remove_image() {
   images.removeChild(images.lastChild)
 }
 ```
+### Activity
+
 #### Ruby file ./src/webviewtutorial_activity.rb:
 Ruboto app activity. Initializes webview and menu of actions that illustrate interaction between the activity and webview.
 ```ruby
@@ -601,7 +603,78 @@ $ rake clean debug reinstall log
 Run the app. Click the new buttons in the webview to call Ruby methods, display a toast, and display the returned values in the page.
 
 ### Evaluation of asynchronous Javascript to obtain a value (solution)
-We now have enough tools to solve the earlier problem of evaluating asynchronous WebView Javascript from Ruby to obtain a value. 
+We can now solve the earlier problem of evaluating asynchronous WebView Javascript from Ruby to obtain a value. Make the following changes to files... 
 
-...more to come...
+#### Ruby file ./src/webviewtutorial_activity.rb
+Add menu action in method ```setup_menu```:
+```ruby
+menu.add( 'Load image jsi size' ).set_on_menu_item_click_listener proc { eval_js_load_image_jsi_size ; true }
+```
+Add method: 
+```ruby
+def eval_js_load_image_jsi_size
+  @webview.clear_cache true
+  @webview.evaluate_javascript "load_image_jsi_size()", nil
+end
+```
+
+#### Javascript file ./assets/js/tutorial.js
+Add function:
+```javascript
+function load_image_jsi_size() {
+  var image = document.createElement('img')
+  var images = document.getElementById( 'tutorial-images' )
+  images.appendChild(image)
+  image.src = 'file:///android_res/drawable/get_ruboto_core.png'
+  image.onload = function() {
+    jsi.image_loaded( image.width, image.height )
+  }
+}
+```
+
+#### Java file ./src/org/ruboto/webviewtutorial/Jsi.java
+Add method:
+```java
+@JavascriptInterface
+public void image_loaded( int w, int h ) {
+  JRubyAdapter.runRubyMethod( scriptInfo.getRubyInstance(), "image_loaded", new Object[]{ w, h } );
+}
+```
+
+#### Ruby file ./src/jsi.rb
+Add method:
+```ruby
+def image_loaded w, h
+  @context.toast "Image size: #{w}x#{h}"
+end
+```
+
+#### Bidirectional approach
+
+The approach here is that the activity uses the WebView ```evaluateJavascript``` method to call WebView Javascript which in turn calls a method of the Javascript interface object registered with ```addJavascriptInterface``` to send a value back to the activity.
+
+The menu action handler ```eval_js_load_image_jsi_size``` calls ```evaluateJavascript``` without a callback object as the return value will not be used. 
+```ruby
+  @webview.evaluate_javascript "load_image_jsi_size()", nil
+```
+
+Javascript function ```load_image_jsi_size()``` adds an image to the page. The Javascript interface object (```jsi```) method ```image_loaded``` is called from the ```onload``` event handler which will be executed after the image has loaded and it's properties are updated.
+
+```javascript
+  image.onload = function() {
+    jsi.image_loaded( image.width, image.height )
+  }
+```
+
+Finally the javascript interface Java method ```image_loaded``` and corresponding Ruby method ```Jsi#image_loaded``` display a toast containg the image dimensions.
+
+### Build & run
+To ensure changes to assets are included in package, clean old files before each build:
+```shell
+$ rake clean debug reinstall log
+``` 
+Run the app. When selected, the new menu action 'Load image jsi size' adds an image to the page and displays a toast containing the correct dimensions for the image.
+
+
+
 
