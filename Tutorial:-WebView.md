@@ -694,12 +694,12 @@ static final String RESOURCE_BASE = "file:///android_res/";
 
 #### Relative URLs
 
-After initially loading a local page with a file:///android_asset/ URL. Content URLs within the page can use relative paths (../) to access other local assets.
-This is specially useful for testing HTML and Javascript code in the source project with a browser and tools on a developer system.
+After initially loading a local page with a ```file:///android_asset/``` URL. Content URLs within the page can use relative paths ```../...``` to access other local assets.
+This is useful for testing HTML and Javascript code in the source project with a browser and tools on a developer system. Webview user interaction and network access may be efficiently developed and tested this way independent of the application compile/install/debug cycle.
 
 #### Debugging with Chrome
 
-This document describes how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inpsect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
+This document... describes how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inpsect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
 
 #### Scaling
 
