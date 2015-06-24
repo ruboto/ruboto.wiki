@@ -675,6 +675,57 @@ $ rake clean debug reinstall log
 ``` 
 Run the app. When selected, the new menu action 'Load image jsi size' adds an image to the page and displays a toast containing the correct dimensions for the image.
 
+### Tips
+
+#### URLs for assets and resources
+
+Project assets ```assets/...``` and resources ```res/...``` may be referred to via ```file:///android_asset/...``` and ```file:///android_res/...``` URLs respectively.
+This is not well documented, but is mentioned in the Android source for [URLUtil.java](https://android.googlesource.com/platform/frameworks/base.git/+/android-4.2.2_r1/core/java/android/webkit/URLUtil.java).
+
+```Java
+// to refer to bar.png under your package's asset/foo/ directory, use
+// "file:///android_asset/foo/bar.png".
+static final String ASSET_BASE = "file:///android_asset/";
+// to refer to bar.png under your package's res/drawable/ directory, use
+// "file:///android_res/drawable/bar.png". Use "drawable" to refer to
+// "drawable-hdpi" directory as well.
+static final String RESOURCE_BASE = "file:///android_res/";
+```
+
+#### Relative URLs
+
+After initially loading a local page with a file:///android_asset/ URL. Content URLs within the page can use relative paths (../) to access other local assets.
+This is specially useful for testing HTML and Javascript code in the source project with a browser and tools on a developer system.
+
+#### Debugging with Chrome
+
+This document describes how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inpsect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
+
+#### Scaling
+
+Many of the methods to get or set scale for webview are deprecated.
+The documentation recommends an onScaleChange listener in a WebViewClient to track interactive scale changes, but programmatic scaling is not documented.
+
+One approach when using a webview to interact with local content is to open the webview initially scaled to display the entire content.
+This can be achieved with these settings:
+
+  ....
+
+And ensuring the local HTML page does NOT contain a viewport tag.
+
+A close read of the Android docs for these settings and the (absence of) viewport tag indicates that a browser should scale to display the entire content. This seems to work in practice with the Android browser.
+
+#### Life-cycle
+
+The deprecation of programmatic scale methods makes saving and restoring webview position and scale for device screen orientation changes a challenge.
+Experimentation indicates that the webview component handles orientation changes pretty well itself. The position and scale of the content is preserved well enough that a user will not lose their place on the page.
+These lines in file AndroidManifest.xml configure the application to handle screen orientaion changes.
+
+```xml
+  ...
+```
+
+Your activity may have to load orientation specific resources or recalcalute for the new screen size on the fly.
 
 
 
