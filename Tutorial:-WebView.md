@@ -29,13 +29,14 @@
 
 <a name="#goal"/>
 ##  Goal
-Utilize the Android WebView component to display and interact with content.
-Specifically addressing:
-* Evaluation of webview Javascript in from activity Ruby
-* Evaluation of activity Ruby from webview Javascript
-* Project assets and resources
-* Scaling webview content 
-* Activity lifecycle
+This tutorial demonstrates how to use the Android WebView component to display and interact with local content.  Communication between the activity (Ruby) and webview (Javascript) code.  Topics covered include:
+* Content assets and resources
+* Execution of webview Javascript from activity Ruby
+* Execution of synchronous and asynchronous Javascript
+* Execution of activity Ruby from webview Javascript
+* Passing and conversion of arguments between Ruby/Java/Javascript
+* Returning and conversion of values between Ruby/Java/Javascript
+* Tips: URLs, debugging, scaling content, life-cycle
 
 <a name="prerequisites"/>
 ## Requirements
@@ -813,4 +814,3 @@ Handling the orientation/screen-size configuration change is described at:
 http://developer.android.com/guide/topics/resources/runtime-changes.html
 
 [Back to contents](#contents)
-
