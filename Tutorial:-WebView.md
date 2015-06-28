@@ -1,7 +1,31 @@
+
+<a name="#contents"/>
 ## Contents
 0. [Goal](#goal)
 0. [Requirements](#requirements)
 0. [Android WebView](#android-webview)
+0. [Create Ruboto App](#create-ruboto-app)
+0. [WebView code](#webview-code)
+  * [Layout](#layout)
+  * [Assets](#assets)
+  * [Activity](#activity)
+0. [Evaluate Javascript](#evaluate-javascript)
+  * [Simple evaluation](#simple-evaluation)
+  * [Evaluation of synchronous Javascript with return value](#eval-sync-with-return)
+  * [Evaluation of asynchronous Javascript to obtain a value (problem)](#eval-async-problem)
+0. [Interface between WebView Javascript and application ](#interface-between-webview-javascript-and-application)
+  * [Execute Ruby from WebView Javascript](#execute-ruby-from-webview-javascript)
+  * [Passing parameters from Javascript to Ruby](#passing-parameters-from-javascript-to-ruby)
+  * [Return values from Ruby methods to WebView Javascript](#return-values-from-ruby-methods-to-webview-javascript)
+  * [Returning values from Ruby to Javascript](#returning-values-from-ruby-to-javascript)
+0. [Evaluation of asynchronous Javascript to obtain a value (solution)](#evaluation-of-asynchronous-javascript-to-obtain-a-value-solution)
+  * [Bidirectional approach](#bidirectional-approach)
+0. [Tips](#tips)
+  * [URLs for assets and resources](#urls-for-assets-and-resources)
+  * [Relative URLs](#relative-urls)
+  * [Debugging with Chrome](#debugging-with-chrome)
+  * [Scaling](#scaling)
+  * [Life-cycle](#life-cycle)
 
 <a name="#goal"/>
 ##  Goal
@@ -17,7 +41,7 @@ Specifically addressing:
 ## Requirements
 You should have completed the [[Setting Up a Ruboto Development Environment]] tutorial.
 
-### Ruboto version
+#### Ruboto version
 This tutorial requires Ruboto version 1.3.0 or greater. Verify version:
 ```
 $ ruboto --version
@@ -25,7 +49,7 @@ $ ruboto --version
 ```
 If necessary, download and install an up to date version of Ruboto.
 
-### Android 4.4 KitKat (API 19) 
+#### Android 4.4 KitKat (API 19) 
 Since Android 4.4 KitKat (API 19), the WebView component has been based on the Chromium browser.
 
 http://developer.android.com/guide/webapps/migrating.html
@@ -36,7 +60,7 @@ This tutorial is based upon API 19. Use the Android SDK manager to install API 1
 ```shell
 $ android sdk
 ```
-Select ```SDK Platform``` under the ```Android 4.4.2 (API 19)``` branch and a system image if an emulator is needed. Install the packages.
+Select `SDK Platform` under the `Android 4.4.2 (API 19)` branch and a system image if an emulator is needed. Install the packages.
 
 <a name="#android-webview"/>
 ## Android WebView
@@ -77,7 +101,9 @@ Compile and install this default app, verify it runs.
 ## WebView code
 Create or replace these files with contents... 
 
+<a name="#layout"/>
 ### Layout
+For this tutorial the WebView is in the main activity layout.
 
 #### Activity view layout file ./res/layout/webviewtutorial.xml
 Simple Android UI layout file for webview component to fill the activity view.
@@ -93,11 +119,12 @@ Simple Android UI layout file for webview component to fill the activity view.
       android:id="@+id/webview" />
 </RelativeLayout>
 ```
+<a name="#assets"/>
 ### Assets
-Assets for use by webview are placed in an ```assets``` directory in the project root. These files may be referenced from the activity with a URL beginning with: ```file:///android_asset/...```.
+Assets for use by webview are placed in an `assets` directory in the project root. These files may be referenced from the activity with a URL beginning with: `file:///android_asset/...`.
 
 #### HTML file ./assets/html/tutorial.html
-HTML file to be initially loaded by webview. Note the source URL for Javascript file specified with a relative path. This works to access other files in the ```assets``` directories.
+HTML file to be initially loaded by webview. Note the source URL for Javascript file specified with a relative path. This works to access other files in the `assets` directories.
 ```html
 <html>
   <head>
@@ -135,6 +162,8 @@ function remove_image() {
   images.removeChild(images.lastChild)
 }
 ```
+
+<a name="#activity"/>
 ### Activity
 
 #### Ruby file ./src/webviewtutorial_activity.rb:
@@ -204,7 +233,7 @@ class WebviewtutorialActivity
 end
 ```
 #### Ruby file ./src/jscallback.rb
-Ruby class implementing Java interface ```ValueCallback```. Required to obtain a return value when evaluating Javascript in the webview from the activity.
+Ruby class implementing Java interface `ValueCallback`. Required to obtain a return value when evaluating Javascript in the webview from the activity.
 ```ruby
 require 'json'
 
@@ -222,7 +251,7 @@ class Jscallback
 
 end
 ```
-### Build & run
+#### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 $ rake clean debug reinstall log
@@ -231,16 +260,17 @@ When run the app should display a simple white page with the title "Webview Tuto
 
 <a name="#evaluate-javascript"/>
 ## Evaluate Javascript
-The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method ```evaluateJavascript``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
+The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method `evaluateJavascript` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
 
+<a name="#simple-evaluation"/>
 ### Simple evaluation
-Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call function ```add_item(text)```. There is no intention to handle the return value so no callback object is provided (nil).
+Method `WebviewtutorialActivity#eval_js_add_item()` in file `./src/webviewtutorial_activity.rb` passes an interpolated string of Javascript code to call function `add_item(text)`. There is no intention to handle the return value so no callback object is provided (nil).
 ```ruby
 def eval_js_add_item
   @webview.evaluate_javascript "add_item('#{Time.now}')", nil
 end
 ```
-The Javascript function ```add_item(text)``` adds an item to a list in the HTML page.
+The Javascript function `add_item(text)` adds an item to a list in the HTML page.
 ```javascript
 function add_item(text) {
   var content = document.createTextNode(text); 
@@ -252,14 +282,15 @@ function add_item(text) {
 }
 ```
 
+<a name="#eval-sync-with-return"/>
 ### Evaluation of synchronous Javascript with return value
-Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call function ```add_item(text)```. The return value will be used so a callback object ```Jscallback.new( self )``` is provided as required by ```evaluateJavascript```. 
+Method `WebviewtutorialActivity#eval_js_add_item_return_count` in file `./src/webviewtutorial_activity.rb` passes an interpolated string of Javascript code to call function `add_item(text)`. The return value will be used so a callback object `Jscallback.new( self )` is provided as required by `evaluateJavascript`. 
 ```ruby
 def eval_js_add_item_return_count
   @webview.evaluate_javascript "add_item('#{Time.now}')", Jscallback.new( self )
 end
 ```
-The Javascript function ```add_item(text)``` returns the size of the list after adding the item. 
+The Javascript function `add_item(text)` returns the size of the list after adding the item. 
 ```javascript
 function add_item(text) {
   var content = document.createTextNode(text); 
@@ -270,9 +301,9 @@ function add_item(text) {
   return list.childElementCount
 }
 ```
-The callback object (see file ```./src/jscallback.rb```) implements Android Java interface ```ValueCallback``` documented [here](http://developer.android.com/reference/android/webkit/ValueCallback.html). 
+The callback object (see file `./src/jscallback.rb`) implements Android Java interface `ValueCallback` documented [here](http://developer.android.com/reference/android/webkit/ValueCallback.html). 
 
-Method ```Jscallback.onReceiveValue(json)``` in file ```./src/jscallback.rb``` accepts a json string provided by the webview containing the return value of the evaluated Javascript function. It is parsed and converted to a Ruby object and displayed in a toast. 
+Method `Jscallback.onReceiveValue(json)` in file `./src/jscallback.rb` accepts a json string provided by the webview containing the return value of the evaluated Javascript function. It is parsed and converted to a Ruby object and displayed in a toast. 
 ```ruby
 def onReceiveValue json
   android::util::Log.i "Webviewtutorial", "Jscallback#onReceiveValue: #{json}"
@@ -280,8 +311,10 @@ def onReceiveValue json
   @context.toast "Received value: #{value.inspect}"
 end
 ```
+
+<a name="#eval-async-problem"/>
 ### Evaluation of asynchronous Javascript to obtain a value (problem)
-Method ```WebviewtutorialActivity#eval_js_load_image_return_size``` in file ```./src/webviewtutorial_activity.rb``` passes a string of Javascript code to call function ```load_image_return_size()```. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
+Method `WebviewtutorialActivity#eval_js_load_image_return_size` in file `./src/webviewtutorial_activity.rb` passes a string of Javascript code to call function `load_image_return_size()`. A callback object is provided as required by `evaluateJavascript` because the return value will be used. 
 ```ruby
 def eval_js_load_image_return_size
   # ensure a cached image does not ruin this example
@@ -289,9 +322,9 @@ def eval_js_load_image_return_size
   @webview.evaluate_javascript "load_image_return_size()", Jscallback.new( self ) 
 end
 ```
-Javascript function ```load_image_return_size()``` in file ```./assets/js/tutorial.js``` loads an image, adds it to a div, and returns an object (hash) containing the image's width and height.
+Javascript function `load_image_return_size()` in file `./assets/js/tutorial.js` loads an image, adds it to a div, and returns an object (hash) containing the image width and height.
 
-Note the image URL begins with the special absolute path ```file://android_res/...``` because the image is a resource file from the ```./res``` directory not the ```./assets``` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path ```../../res/drawable/get_ruboto_core.png``` does not work.
+Note the image URL begins with the special absolute path `file://android_res/...` because the image is a resource file from the `./res` directory not the `./assets` directory. Despite their relative location in the soure project directory, these locations are handled separately by Android. In this case a relative path `../../res/drawable/get_ruboto_core.png` does not work.
 ```javascript
 function load_image_return_size() {
   var image = document.createElement('img')
@@ -312,14 +345,15 @@ If that line is removed, the incorrect return value is only evident for the firs
 
 It is tempting to try the quick fix of a short delay before returning, but this approach is detrimental to Javascript application and browser performance and degrades the user's experience. A better solution more in keeping with Javascript's asynchronous nature will be presented later.
 
-### Interface between WebView Javascript and application 
-WebView supports execution of application code from Javascript via an interface object. The interface object is registered with WebView method ```addJavascriptInterface``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#addJavascriptInterface%28java.lang.Object,%20java.lang.String%29).
+<a name="#interface-between-webview-javascript-and-application"/>
+## Interface between WebView Javascript and application 
+WebView supports execution of application code from Javascript via an interface object. The interface object is registered with WebView method `addJavascriptInterface` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#addJavascriptInterface%28java.lang.Object,%20java.lang.String%29).
 
-For Android API > 16 methods of the interface object must be annotated with Java annotation ```@JavascriptInterface``` to be available for use by Javascript.
+For Android API > 16 methods of the interface object must be annotated with Java annotation `@JavascriptInterface` to be available for use by Javascript.
 
-Unlike the Ruby callback object provided to the ```evaluateJavascript``` method, the reflection process used by WebView to find these methods when called from Javascript requires that there be an actual Java object instance of a Java class.
+Unlike the Ruby callback object provided to the `evaluateJavascript` method, the reflection process used by WebView to find these methods when called from Javascript requires that there be an actual Java object instance of a Java class.
 
-We can create a such a Java class to back a Ruby class in Ruboto as follows for a class ```Jsi```:
+We can create a such a Java class to back a Ruby class in Ruboto as follows for a class `Jsi`:
 ```shell
 $ ruboto gen subclass java.lang.Object --name=Jsi --method_base=none
 
@@ -329,8 +363,9 @@ Added file /home/gerard/dev/webviewtutorial/test/src/jsi_test.rb.
 Loading Android API...Done.
 Generating methods for Jsi...Done. Methods created: 0
 ```  
-This creates the Java file ```Jsi.java``` and Ruby file ```jsi.rb```.
+This creates the Java file `Jsi.java` and Ruby file `jsi.rb`.
 
+<a name="#execute-ruby-from-webview-javascript"/>
 ### Execute Ruby from WebView Javascript
 Make these changes to files...
 
@@ -470,7 +505,7 @@ function multiple_arg(j,s,i,b) {
 ```
 
 #### HTML file ./assets/html/tutorial.html
-Add this in the ```<body>``` tag: 
+Add this in the `<body>` tag: 
 ```html
 <h2>Using addJavascriptInterface</h2>
 
@@ -488,20 +523,22 @@ Add this in the ```<body>``` tag:
 </div>
 ```
 
+<a name="#passing-parameters-from-javascript-to-ruby"/>
 ### Passing parameters from Javascript to Ruby
-The annotated methods in ```Jsi.java``` illustrate accepting parameters of supported types and passing them to corresponding methods in the Ruby instance of class ```Jsi```. The creation of a Java object array ```Object[]{...}``` to pass multiple parameters in method ```multiple_arg``` is notable. For more information: JRuby document ['Calling Java from Ruby'](https://github.com/jruby/jruby/wiki/CallingJavaFromJRuby) explains automatic bi-directional conversion of types between Ruby and Java. 
+The annotated methods in `Jsi.java` illustrate accepting parameters of supported types and passing them to corresponding methods in the Ruby instance of class `Jsi`. The creation of a Java object array `Object[]{...}` to pass multiple parameters in method `multiple_arg` is notable. For more information: JRuby document ['Calling Java from Ruby'](https://github.com/jruby/jruby/wiki/CallingJavaFromJRuby) explains automatic bi-directional conversion of types between Ruby and Java. 
 
-There is little documention of the types supported by WebView for calls from Javascript, those listed above were determined by trial and error. If a complex object must be passed, it may be encoded as JSON and passed as a string. JSON encoding and decoding is illustrated in Javascript functions ```json_arg``` and ```multiple_arg``` and in corresponding Ruby methods ```Jsi#json_arg``` and ```Jsi#multiple_arg```.
+There is little documention of the types supported by WebView for calls from Javascript, those listed above were determined by trial and error. If a complex object must be passed, it may be encoded as JSON and passed as a string. JSON encoding and decoding is illustrated in Javascript functions `json_arg` and `multiple_arg` and in corresponding Ruby methods `Jsi#json_arg` and `Jsi#multiple_arg`.
 
 The additional HTML is a table of buttons to call each Javascript function.
 
-### Build & run
+#### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 $ rake clean debug reinstall log
 ``` 
 Run the app, click each button in the webview to call a Ruby method. Each method displays a toast indicating the method called and the parameters passed.
- 
+
+<a name="#return-values-from-ruby-methods-to-webview-javascript"/>
 ### Return values from Ruby methods to WebView Javascript
 Make these changes to files...
 
@@ -568,7 +605,7 @@ function multiple_arg_return(j,s,i,b) {
 ```
 
 #### HTML file ./assets/html/tutorial.html
-Replace the ```<table>``` element with: 
+Replace the `<table>` element with: 
 ```html
 <table>
 <tr>
@@ -610,31 +647,33 @@ Replace the ```<table>``` element with:
 </table>
 ```
 
+<a name="#returning-values-from-ruby-to-javascript"/>
 ### Returning values from Ruby to Javascript
-The additional methods in ```Jsi.java``` illustrate calling corresponding Ruby methods to get a return value and returning the value to the Javascript caller. WebView only supports return values of type ```java.lang.String```. The Javascript caller may need to extract a value from the returned string, JSON parsing is the usual approach.
+The additional methods in `Jsi.java` illustrate calling corresponding Ruby methods to get a return value and returning the value to the Javascript caller. WebView only supports return values of type `java.lang.String`. The Javascript caller may need to extract a value from the returned string, JSON parsing is the usual approach.
 
-The Ruby methods in ```jsi.rb``` demonstrate returning non-string value as strings that will be interpreted as JSON expected. Again, Ruby methods ```Jsi#json_arg``` and ```Jsi#multiple_arg``` are the most interesting in this regard.
+The Ruby methods in `jsi.rb` demonstrate returning non-string value as strings that will be interpreted as JSON expected. Again, Ruby methods `Jsi#json_arg` and `Jsi#multiple_arg` are the most interesting in this regard.
 
-Note that Ruby method ```Jsi#string_arg``` simply returns a string value, this is handled as a native string by the Javascript caller. JSON parsing will not parse it as a string, it will result in an error. A string is represented in JSON with embedded quotes, eg; ```"\"abc\""```.
+Note that Ruby method `Jsi#string_arg` simply returns a string value, this is handled as a native string by the Javascript caller. JSON parsing will not parse it as a string, it will result in an error. A string is represented in JSON with embedded quotes, eg; `"\"abc\""`.
 
-The additional functions in ```tutorial.js``` call corresponding methods in ```Jsi.java``` and expect return value.
+The additional functions in `tutorial.js` call corresponding methods in `Jsi.java` and expect return value.
 
-The additional HTML in ```tutorial.html``` provides buttons to call the additional Javascript functions and display the returned values in the page.
+The additional HTML in `tutorial.html` provides buttons to call the additional Javascript functions and display the returned values in the page.
    
-There are no changes for file ```jsi.rb``` because we are reusing the same methods.
+There are no changes for file `jsi.rb` because we are reusing the same methods.
 
-### Build & run
+#### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 $ rake clean debug reinstall log
 ``` 
 Run the app. Click the new buttons in the webview to call Ruby methods, display a toast, and display the returned values in the page.
 
-### Evaluation of asynchronous Javascript to obtain a value (solution)
+<a name="#evaluation-of-asynchronous-javascript-to-obtain-a-value-solution"/>
+## Evaluation of asynchronous Javascript to obtain a value (solution)
 We can now solve the earlier problem of evaluating asynchronous WebView Javascript from Ruby to obtain a value. Make the following changes to files... 
 
 #### Ruby file ./src/webviewtutorial_activity.rb
-Add menu action in method ```setup_menu```:
+Add menu action in method `setup_menu`:
 ```ruby
 menu.add( 'Load image jsi size' ).set_on_menu_item_click_listener proc { eval_js_load_image_jsi_size ; true }
 ```
@@ -677,16 +716,17 @@ def image_loaded w, h
 end
 ```
 
-#### Bidirectional approach
+<a name="#bidirectional-approach"/>
+### Bidirectional approach
 
-The approach here is that the activity uses the WebView ```evaluateJavascript``` method to call WebView Javascript which in turn calls a method of the Javascript interface object registered with ```addJavascriptInterface``` to send a value back to the activity.
+The approach here is that the activity uses the WebView `evaluateJavascript` method to call WebView Javascript which in turn calls a method of the Javascript interface object registered with `addJavascriptInterface` to send a value back to the activity.
 
-The menu action handler ```eval_js_load_image_jsi_size``` calls ```evaluateJavascript``` without a callback object as the return value will not be used. 
+The menu action handler `eval_js_load_image_jsi_size` calls `evaluateJavascript` without a callback object as the return value will not be used. 
 ```ruby
   @webview.evaluate_javascript "load_image_jsi_size()", nil
 ```
 
-Javascript function ```load_image_jsi_size()``` adds an image to the page. The Javascript interface object (```jsi```) method ```image_loaded``` is called from the ```onload``` event handler which will be executed after the image has loaded and it's properties are updated.
+Javascript function `load_image_jsi_size()` adds an image to the page. The Javascript interface object (`jsi`) method `image_loaded` is called from the `onload` event handler which will be executed after the image has loaded and properties are updated.
 
 ```javascript
   image.onload = function() {
@@ -694,9 +734,9 @@ Javascript function ```load_image_jsi_size()``` adds an image to the page. The J
   }
 ```
 
-Finally the javascript interface Java method ```image_loaded``` and corresponding Ruby method ```Jsi#image_loaded``` display a toast containg the image dimensions.
+Finally the javascript interface Java method `image_loaded` and corresponding Ruby method `Jsi#image_loaded` display a toast containg the image dimensions.
 
-### Build & run
+#### Build & run
 To ensure changes to assets are included in package, clean old files before each build:
 ```shell
 $ rake clean debug reinstall log
@@ -706,9 +746,10 @@ Run the app. When selected, the new menu action 'Load image jsi size' adds an im
 <a name="#tips"/>
 ## Tips
 
+<a name="#urls-for-assets-and-resources"/>
 ### URLs for assets and resources
 
-Project assets ```assets/...``` and resources ```res/...``` may be referred to via ```file:///android_asset/...``` and ```file:///android_res/...``` URLs respectively.
+Project assets `assets/...` and resources `res/...` may be referred to via `file:///android_asset/...` and `file:///android_res/...` URLs respectively.
 This is not well documented, but is mentioned in the Android source for [URLUtil.java](https://android.googlesource.com/platform/frameworks/base.git/+/android-4.2.2_r1/core/java/android/webkit/URLUtil.java):
 
 ```Java
@@ -721,16 +762,19 @@ static final String ASSET_BASE = "file:///android_asset/";
 static final String RESOURCE_BASE = "file:///android_res/";
 ```
 
+<a name="#relative-urls"/>
 ### Relative URLs
 
-After initially loading a local page with a ```file:///android_asset/``` URL. Content URLs within the page can use relative paths ```../...``` to access other local assets.
+After initially loading a local page with a `file:///android_asset/` URL. Content URLs within the page can use relative paths `../...` to access other local assets.
 This is useful for testing HTML and Javascript code in the source project with a browser and tools on a developer system. Webview user interaction and network access may be efficiently developed and tested this way independent of the application compile/install/debug cycle.
 
+<a name="#debugging-with-chrome"/>
 ### Debugging with Chrome
 
 Chrome developer tools can be used to debug a WebView on a device running Android 4.4 or later.
 Chrome developer docs at [https://developer.chrome.com/devtools/docs/remote-debugging](https://developer.chrome.com/devtools/docs/remote-debugging) describe how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inspect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
 
+<a name="#scaling"/>
 ### Scaling
 
 Many of the methods to get or set scale for webview are deprecated. The API documentation for [getScale()](http://developer.android.com/reference/android/webkit/WebView.html#getScale%28%29) recommends an [onScaleChanged()](http://developer.android.com/reference/android/webkit/WebViewClient.html#onScaleChanged%28android.webkit.WebView,%20float,%20float%29) listener in a [WebViewClient](http://developer.android.com/reference/android/webkit/WebViewClient.html) to track interactive scale changes. Determining the initial scale for a page per the API documentation for [setInitialScale()](http://developer.android.com/reference/android/webkit/WebView.html#setInitialScale%28int%29) can be challenging. The effects of different device screen densities complicate matters even more.
@@ -750,10 +794,11 @@ end
 
 A close read of the Android docs for methods [setInitialScale()](http://developer.android.com/reference/android/webkit/WebView.html#setInitialScale%28int%29), [useWideViewPort()](http://developer.android.com/reference/android/webkit/WebSettings.html#setUseWideViewPort%28boolean%29), and [setLoadWithOverviewMode()](http://developer.android.com/reference/android/webkit/WebSettings.html#setLoadWithOverviewMode%28boolean%29) indicates that the WebView should scale to display the entire content in the absence of a viewport tag. This seems to work in practice.
 
+< name="#life-cycle"/>
 ### Life-cycle
 
 The difficulties of programmatic scaling described above are felt particularly keenly when saving and restoring webview position and scale for device screen orientation changes. Luckily, experimentation indicates that the webview component can handle orientation changes well itself. The position and scale of the content is preserved well enough that a user will not lose their place on the page.
-These ```android:configChanges``` activity parameter in file ```AndroidManifest.xml``` configures the application to handle screen orientation changes instead of restarting:
+These `android:configChanges` activity parameter in file `AndroidManifest.xml` configures the application to handle screen orientation changes instead of restarting:
 
 ```xml
 <activity
@@ -766,3 +811,6 @@ These ```android:configChanges``` activity parameter in file ```AndroidManifest.
 Handling the orientation/screen-size configuration change is described at: 
 
 http://developer.android.com/guide/topics/resources/runtime-changes.html
+
+[Back to contents](#contents)
+
