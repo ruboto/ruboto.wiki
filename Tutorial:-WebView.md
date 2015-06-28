@@ -680,7 +680,7 @@ Run the app. When selected, the new menu action 'Load image jsi size' adds an im
 #### URLs for assets and resources
 
 Project assets ```assets/...``` and resources ```res/...``` may be referred to via ```file:///android_asset/...``` and ```file:///android_res/...``` URLs respectively.
-This is not well documented, but is mentioned in the Android source for [URLUtil.java](https://android.googlesource.com/platform/frameworks/base.git/+/android-4.2.2_r1/core/java/android/webkit/URLUtil.java).
+This is not well documented, but is mentioned in the Android source for [URLUtil.java](https://android.googlesource.com/platform/frameworks/base.git/+/android-4.2.2_r1/core/java/android/webkit/URLUtil.java):
 
 ```Java
 // to refer to bar.png under your package's asset/foo/ directory, use
