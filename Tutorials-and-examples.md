@@ -1,4 +1,4 @@
-* [[Tutorial: WebView]]
+* [[Tutorial: WebView]] - *New!*
 * [[Tutorial: Adding a startup splash]] - *Updated for 0.15.0!*
 * [[Tutorial: Detect and display the connected WIFI network]] - *Updated for 0.13.0!*
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
