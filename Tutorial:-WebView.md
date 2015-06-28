@@ -38,7 +38,6 @@ This tutorial demonstrates how to use the Android WebView component to display a
 * Returning and conversion of values between Ruby/Java/Javascript
 * Tips: URLs, debugging, scaling content, life-cycle
 
-<a name="#prerequisites"/>
 ## Requirements
 You should have completed the [[Setting Up a Ruboto Development Environment]] tutorial.
 
@@ -63,7 +62,6 @@ $ android sdk
 ```
 Select `SDK Platform` under the `Android 4.4.2 (API 19)` branch and a system image if an emulator is needed. Install the packages.
 
-<a name="#android-webview"/>
 ## Android WebView
 The WebView is a view component that can load and display a web page. HTML, CSS, and Javascript are supported.
 
@@ -87,7 +85,6 @@ The documentation describes support classes that provide functionality for the W
 
 The WebChromeClient and WebViewClient classes are useful for implementing browser-like functionality. This tutorial uses the WebView to display and interact with local content, it does not cover their usage. This tutorial does utilize the WebSettings class to configure the WebView.
 
-<a name="#create-ruboto-app"/>
 ## Create Ruboto App
 
 Create a Ruboto project targeting API 19, including JRuby jars: 
