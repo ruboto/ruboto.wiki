@@ -38,7 +38,7 @@ This tutorial demonstrates how to use the Android WebView component to display a
 * Returning and conversion of values between Ruby/Java/Javascript
 * Tips: URLs, debugging, scaling content, life-cycle
 
-<a name="prerequisites"/>
+<a name="#prerequisites"/>
 ## Requirements
 You should have completed the [[Setting Up a Ruboto Development Environment]] tutorial.
 
@@ -814,3 +814,4 @@ Handling the orientation/screen-size configuration change is described at:
 http://developer.android.com/guide/topics/resources/runtime-changes.html
 
 [Back to contents](#contents)
+
