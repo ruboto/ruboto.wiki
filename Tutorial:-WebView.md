@@ -10,24 +10,6 @@ Specifically addressing:
 ## Prerequisites
 You should have completed the [[Setting Up a Ruboto Development Environment]] tutorial.
 
-## Android WebView docs
-The Android developer documentation includes a useful guide to web apps and using WebView: http://developer.android.com/guide/webapps/index.html
-
-WebView API reference: http://developer.android.com/reference/android/webkit/WebView.html
-
-## Install API 19 
-Since Android 4.4 KitKat (API 19), the WebView component has been based on the Chromium browser.
-
-See: http://developer.android.com/guide/webapps/migrating.html
-
-> This change upgrades WebView performance and standards support for HTML5, CSS3, and JavaScript to match the latest web browsers.
-
-This tutorial is based upon API 19. Use the Android SDK manager to install API 19:
-```shell
-$ android sdk
-```
-Select ```SDK Platform``` under the ```Android 4.4.2 (API 19)``` branch and a system image if an emulator is desired. Install the packages.
-
 ## Ruboto version
 
 This tutorial requires Ruboto version 1.3.0 or greater. Verify version:
@@ -36,6 +18,42 @@ $ ruboto --version
 1.3.0
 ```
 If necessary, download and install an up to date version of Ruboto.
+
+## Install API 19 
+Since Android 4.4 KitKat (API 19), the WebView component has been based on the Chromium browser.
+
+http://developer.android.com/guide/webapps/migrating.html
+
+> This change upgrades WebView performance and standards support for HTML5, CSS3, and JavaScript to match the latest web browsers.
+
+This tutorial is based upon API 19. Use the Android SDK manager to install API 19:
+```shell
+$ android sdk
+```
+Select ```SDK Platform``` under the ```Android 4.4.2 (API 19)``` branch and a system image if an emulator is needed. Install the packages.
+
+## Android WebView
+The WebView is a view component that can load and display a web page. HTML, CSS, and Javascript are supported.
+
+The Android developer documentation includes a useful guide to web apps and using WebView: 
+
+http://developer.android.com/guide/webapps/index.html
+
+WebView API reference:
+
+http://developer.android.com/reference/android/webkit/WebView.html
+
+The documentation describes support classes that provide functionality for the WebView class:
+* [WebChromeClient](http://developer.android.com/reference/android/webkit/WebChromeClient.html)
+> This class is called when something that might impact a browser UI happens, for instance, progress updates and JavaScript alerts are sent here (see Debugging Tasks).
+ 
+* [WebViewClient](http://developer.android.com/reference/android/webkit/WebViewClient.html)
+> It will be called when things happen that impact the rendering of the content, eg, errors or form submissions. You can also intercept URL loading here (via shouldOverrideUrlLoading()).
+
+* [WebSettings](http://developer.android.com/reference/android/webkit/WebSettings.html)
+> Modifying the WebSettings, such as enabling JavaScript with setJavaScriptEnabled().
+
+The WebChromeClient and WebViewClient classes are useful for implementing browser-like functionality. This tutorial uses the WebView to display and interact with local content, it does not cover their usage. This tutorial does utilize the WebSettings class to configure the WebView.
 
 ## Create Ruboto app
 
