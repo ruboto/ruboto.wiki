@@ -41,7 +41,7 @@ You should have completed the [[Setting Up a Ruboto Development Environment]] tu
 
 #### Ruboto version
 This tutorial requires Ruboto version 1.3.0 or greater. Verify version:
-```
+```shell
 $ ruboto --version
 1.3.0
 ```
@@ -529,35 +529,35 @@ Make these changes to files...
 #### Java file ./src/org/ruboto/webviewtutorial/Jsi.java
 Add methods:
 ```java
-  @JavascriptInterface
-  public java.lang.String no_arg_return() {
-    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "no_arg" );
-  }
+@JavascriptInterface
+public java.lang.String no_arg_return() {
+  return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "no_arg" );
+}
 
-  @JavascriptInterface
-  public java.lang.String boolean_arg_return( boolean b ) {
-    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "boolean_arg", b );
-  }
+@JavascriptInterface
+public java.lang.String boolean_arg_return( boolean b ) {
+  return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "boolean_arg", b );
+}
 
-  @JavascriptInterface
-  public java.lang.String int_arg_return( int i ) {
-    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "int_arg", i );
-  }
+@JavascriptInterface
+public java.lang.String int_arg_return( int i ) {
+  return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "int_arg", i );
+}
 
-  @JavascriptInterface
-  public java.lang.String string_arg_return( String s ) {
-    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "string_arg", s );
-  }
+@JavascriptInterface
+public java.lang.String string_arg_return( String s ) {
+  return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "string_arg", s );
+}
 
-  @JavascriptInterface
-  public java.lang.String json_arg_return( String j ) {
-    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "json_arg", j );
-  }
+@JavascriptInterface
+public java.lang.String json_arg_return( String j ) {
+  return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "json_arg", j );
+}
 
-  @JavascriptInterface
-  public java.lang.String multiple_arg_return( String j, String s, int i, boolean b ) {
-    return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "multiple_arg", new Object[]{ j, s, i, b } );
-  }
+@JavascriptInterface
+public java.lang.String multiple_arg_return( String j, String s, int i, boolean b ) {
+  return (java.lang.String) JRubyAdapter.runRubyMethod( java.lang.String.class, scriptInfo.getRubyInstance(), "multiple_arg", new Object[]{ j, s, i, b } );
+}
 ```
 
 #### Javascript file ./assets/js/tutorial.js
@@ -704,15 +704,15 @@ The approach here is that the activity uses the WebView `evaluateJavascript` met
 
 The menu action handler `eval_js_load_image_jsi_size` calls `evaluateJavascript` without a callback object as the return value will not be used. 
 ```ruby
-  @webview.evaluate_javascript "load_image_jsi_size()", nil
+@webview.evaluate_javascript "load_image_jsi_size()", nil
 ```
 
 Javascript function `load_image_jsi_size()` adds an image to the page. The Javascript interface object (`jsi`) method `image_loaded` is called from the `onload` event handler which will be executed after the image has loaded and properties are updated.
 
 ```javascript
-  image.onload = function() {
-    jsi.image_loaded( image.width, image.height )
-  }
+image.onload = function() {
+  jsi.image_loaded( image.width, image.height )
+}
 ```
 
 Finally the javascript interface Java method `image_loaded` and corresponding Ruby method `Jsi#image_loaded` display a toast containg the image dimensions.
