@@ -699,7 +699,8 @@ This is useful for testing HTML and Javascript code in the source project with a
 
 #### Debugging with Chrome
 
-This document... describes how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inpsect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
+Chrome developer tools can be used to debug a WebView on a device running Android 4.4 or later.
+Chrome developer docs at [https://developer.chrome.com/devtools/docs/remote-debugging](https://developer.chrome.com/devtools/docs/remote-debugging) describe how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inspect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
 
 #### Scaling
 
