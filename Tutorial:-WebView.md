@@ -704,29 +704,36 @@ Chrome developer docs at [https://developer.chrome.com/devtools/docs/remote-debu
 
 #### Scaling
 
-Many of the methods to get or set scale for webview are deprecated.
-The documentation recommends an onScaleChange listener in a WebViewClient to track interactive scale changes, but programmatic scaling is not documented.
+Many of the methods to get or set scale for webview are deprecated. The API documentation for [getScale()](http://developer.android.com/reference/android/webkit/WebView.html#getScale%28%29) recommends an [onScaleChanged()](http://developer.android.com/reference/android/webkit/WebViewClient.html#onScaleChanged%28android.webkit.WebView,%20float,%20float%29) listener in a [WebViewClient](http://developer.android.com/reference/android/webkit/WebViewClient.html) to track interactive scale changes. Determining the initial scale for a page per the API documentation for [setInitialScale()](http://developer.android.com/reference/android/webkit/WebView.html#setInitialScale%28int%29) can be challenging. The effects of different device screen densities complicate matters even more.
 
-One approach when using a webview to interact with local content is to open the webview initially scaled to display the entire content.
-This can be achieved with these settings:
+A simple approach applicable when using a webview to interact with local content is to open the webview initially scaled to display the entire content. This is achieved in this tutorial with the local HTML page _**not**_ having a viewport tag, and these WebView settings:
 
-  ....
+```ruby
+def setup_webview
+  ...
+  @webview = self.find_view_by_id Ruboto::R::id::webview
+  set = @webview.settings
+  set.use_wide_view_port = true
+  set.load_with_overview_mode = true
+  ...
+end
+```
 
-And ensuring the local HTML page does NOT contain a viewport tag.
-
-A close read of the Android docs for these settings and the (absence of) viewport tag indicates that a browser should scale to display the entire content. This seems to work in practice with the Android browser.
+A close read of the Android docs for methods [setInitialScale()](http://developer.android.com/reference/android/webkit/WebView.html#setInitialScale%28int%29), [useWideViewPort()](http://developer.android.com/reference/android/webkit/WebSettings.html#setUseWideViewPort%28boolean%29), and [setLoadWithOverviewMode()](http://developer.android.com/reference/android/webkit/WebSettings.html#setLoadWithOverviewMode%28boolean%29) indicates that the WebView should scale to display the entire content in the absence of a viewport tag. This seems to work in practice.
 
 #### Life-cycle
 
-The deprecation of programmatic scale methods makes saving and restoring webview position and scale for device screen orientation changes a challenge.
-Experimentation indicates that the webview component handles orientation changes pretty well itself. The position and scale of the content is preserved well enough that a user will not lose their place on the page.
-These lines in file AndroidManifest.xml configure the application to handle screen orientaion changes.
+The difficulties of programmatic scaling described above are felt particularly keenly when saving and restoring webview position and scale for device screen orientation changes. Luckily, experimentation indicates that the webview component can handle orientation changes well itself. The position and scale of the content is preserved well enough that a user will not lose their place on the page.
+These ```android:configChanges``` activity parameter in file ```AndroidManifest.xml``` configures the application to handle screen orientation changes instead of restarting:
 
 ```xml
+<activity
   ...
+  android:name='WebviewtutorialActivity'
+  android:configChanges='orientation|screenSize'>
+  ...
+</activity>
 ```
+Handling the orientation/screen-size configuration change is described at: 
 
-Your activity may have to load orientation specific resources or recalcalute for the new screen size on the fly.
-
-
-
+http://developer.android.com/guide/topics/resources/runtime-changes.html
