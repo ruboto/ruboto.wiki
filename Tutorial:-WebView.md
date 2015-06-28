@@ -1,3 +1,9 @@
+## Contents
+0. [Goal](#goal)
+0. [Requirements](#requirements)
+0. [Android WebView](#android-webview)
+
+<a name="#goal"/>
 ##  Goal
 Utilize the Android WebView component to display and interact with content.
 Specifically addressing:
@@ -7,11 +13,11 @@ Specifically addressing:
 * Scaling webview content 
 * Activity lifecycle
 
-## Prerequisites
+<a name="prerequisites"/>
+## Requirements
 You should have completed the [[Setting Up a Ruboto Development Environment]] tutorial.
 
-## Ruboto version
-
+### Ruboto version
 This tutorial requires Ruboto version 1.3.0 or greater. Verify version:
 ```
 $ ruboto --version
@@ -19,7 +25,7 @@ $ ruboto --version
 ```
 If necessary, download and install an up to date version of Ruboto.
 
-## Install API 19 
+### Android 4.4 KitKat (API 19) 
 Since Android 4.4 KitKat (API 19), the WebView component has been based on the Chromium browser.
 
 http://developer.android.com/guide/webapps/migrating.html
@@ -32,6 +38,7 @@ $ android sdk
 ```
 Select ```SDK Platform``` under the ```Android 4.4.2 (API 19)``` branch and a system image if an emulator is needed. Install the packages.
 
+<a name="#android-webview"/>
 ## Android WebView
 The WebView is a view component that can load and display a web page. HTML, CSS, and Javascript are supported.
 
@@ -55,7 +62,8 @@ The documentation describes support classes that provide functionality for the W
 
 The WebChromeClient and WebViewClient classes are useful for implementing browser-like functionality. This tutorial uses the WebView to display and interact with local content, it does not cover their usage. This tutorial does utilize the WebSettings class to configure the WebView.
 
-## Create Ruboto app
+<a name="#create-ruboto-app"/>
+## Create Ruboto App
 
 Create a Ruboto project targeting API 19, including JRuby jars: 
 ```
@@ -65,7 +73,8 @@ $ ruboto gen jruby 1.7.19
 ```
 Compile and install this default app, verify it runs. 
 
-## WebView app code
+<a name="#webview-code"/>
+## WebView code
 Create or replace these files with contents... 
 
 ### Layout
@@ -220,10 +229,11 @@ $ rake clean debug reinstall log
 ``` 
 When run the app should display a simple white page with the title "Webview Tutorial" and a menu.
 
-### Evaluate Javascript
+<a name="#evaluate-javascript"/>
+## Evaluate Javascript
 The actions on the activity menu illustrate how to evaluate Javascript in the webview using the WebView method ```evaluateJavascript``` documented [here](http://developer.android.com/reference/android/webkit/WebView.html#evaluateJavascript%28java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E%29).
 
-#### Simple evaluation
+### Simple evaluation
 Method ```WebviewtutorialActivity#eval_js_add_item()``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call function ```add_item(text)```. There is no intention to handle the return value so no callback object is provided (nil).
 ```ruby
 def eval_js_add_item
@@ -242,7 +252,7 @@ function add_item(text) {
 }
 ```
 
-#### Evaluation of synchronous Javascript with return value
+### Evaluation of synchronous Javascript with return value
 Method ```WebviewtutorialActivity#eval_js_add_item_return_count``` in file ```./src/webviewtutorial_activity.rb``` passes an interpolated string of Javascript code to call function ```add_item(text)```. The return value will be used so a callback object ```Jscallback.new( self )``` is provided as required by ```evaluateJavascript```. 
 ```ruby
 def eval_js_add_item_return_count
@@ -270,7 +280,7 @@ def onReceiveValue json
   @context.toast "Received value: #{value.inspect}"
 end
 ```
-#### Evaluation of asynchronous Javascript to obtain a value (problem)
+### Evaluation of asynchronous Javascript to obtain a value (problem)
 Method ```WebviewtutorialActivity#eval_js_load_image_return_size``` in file ```./src/webviewtutorial_activity.rb``` passes a string of Javascript code to call function ```load_image_return_size()```. A callback object is provided as required by ```evaluateJavascript``` because the return value will be used. 
 ```ruby
 def eval_js_load_image_return_size
@@ -693,9 +703,10 @@ $ rake clean debug reinstall log
 ``` 
 Run the app. When selected, the new menu action 'Load image jsi size' adds an image to the page and displays a toast containing the correct dimensions for the image.
 
-### Tips
+<a name="#tips"/>
+## Tips
 
-#### URLs for assets and resources
+### URLs for assets and resources
 
 Project assets ```assets/...``` and resources ```res/...``` may be referred to via ```file:///android_asset/...``` and ```file:///android_res/...``` URLs respectively.
 This is not well documented, but is mentioned in the Android source for [URLUtil.java](https://android.googlesource.com/platform/frameworks/base.git/+/android-4.2.2_r1/core/java/android/webkit/URLUtil.java):
@@ -710,17 +721,17 @@ static final String ASSET_BASE = "file:///android_asset/";
 static final String RESOURCE_BASE = "file:///android_res/";
 ```
 
-#### Relative URLs
+### Relative URLs
 
 After initially loading a local page with a ```file:///android_asset/``` URL. Content URLs within the page can use relative paths ```../...``` to access other local assets.
 This is useful for testing HTML and Javascript code in the source project with a browser and tools on a developer system. Webview user interaction and network access may be efficiently developed and tested this way independent of the application compile/install/debug cycle.
 
-#### Debugging with Chrome
+### Debugging with Chrome
 
 Chrome developer tools can be used to debug a WebView on a device running Android 4.4 or later.
 Chrome developer docs at [https://developer.chrome.com/devtools/docs/remote-debugging](https://developer.chrome.com/devtools/docs/remote-debugging) describe how to configure remote debugging of a webview from a USB connected developer system. The Chrome developer tools can be used to inspect the page and debug Javascript. In addition the page can be displayed and interacted with on the developer system.
 
-#### Scaling
+### Scaling
 
 Many of the methods to get or set scale for webview are deprecated. The API documentation for [getScale()](http://developer.android.com/reference/android/webkit/WebView.html#getScale%28%29) recommends an [onScaleChanged()](http://developer.android.com/reference/android/webkit/WebViewClient.html#onScaleChanged%28android.webkit.WebView,%20float,%20float%29) listener in a [WebViewClient](http://developer.android.com/reference/android/webkit/WebViewClient.html) to track interactive scale changes. Determining the initial scale for a page per the API documentation for [setInitialScale()](http://developer.android.com/reference/android/webkit/WebView.html#setInitialScale%28int%29) can be challenging. The effects of different device screen densities complicate matters even more.
 
@@ -739,7 +750,7 @@ end
 
 A close read of the Android docs for methods [setInitialScale()](http://developer.android.com/reference/android/webkit/WebView.html#setInitialScale%28int%29), [useWideViewPort()](http://developer.android.com/reference/android/webkit/WebSettings.html#setUseWideViewPort%28boolean%29), and [setLoadWithOverviewMode()](http://developer.android.com/reference/android/webkit/WebSettings.html#setLoadWithOverviewMode%28boolean%29) indicates that the WebView should scale to display the entire content in the absence of a viewport tag. This seems to work in practice.
 
-#### Life-cycle
+### Life-cycle
 
 The difficulties of programmatic scaling described above are felt particularly keenly when saving and restoring webview position and scale for device screen orientation changes. Luckily, experimentation indicates that the webview component can handle orientation changes well itself. The position and scale of the content is preserved well enough that a user will not lose their place on the page.
 These ```android:configChanges``` activity parameter in file ```AndroidManifest.xml``` configures the application to handle screen orientation changes instead of restarting:
