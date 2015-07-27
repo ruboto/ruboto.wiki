@@ -146,7 +146,7 @@ Note:
 
 ### Additional start_ruboto_activity Options
 
-* :java_class => Specifies the Java Class to use for the activity (default: RubotoActivity).
+* :java_class => Specifies the Java Class to use for the activity (default: `RubotoActivity`). You may need to specify the fully-qualified Java class name (eg. `Java::ComExampleMyActivity` for the Java class `MyActivity` in the package `com.example`).
 
 * :script => Specifies the script file to use. By default, if Ruboto can't find the class in the current code, it will look for a snake-case script (e.g., my_activity.rb).
 
