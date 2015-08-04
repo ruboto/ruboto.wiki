@@ -41,3 +41,5 @@ This code:
 - Draws it every tick on a colored background
 
 Note that this uses JARs from libGDX 1.6.1 (the last release available in a zip file). If you want to upgrade, you need to scrounge Maven for the requisite JARs.
+
+Also, if you're interested in a cross-platform game engine that uses Ruby, you may want to check out [Terrace](https://github.com/ashes999/terrace). (It uses JRuby and libGDX, with Ruboto to create the Android binaries.)
