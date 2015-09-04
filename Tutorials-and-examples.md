@@ -19,7 +19,7 @@
 * [[Tutorial: List received SMSs]]
 * [[Tutorial: Write a Gosu game]]
 * [[Tutorial: Socket SSL]]
-* [[Tutorial: Debugging]] - *WANTED!*
+* [[Tutorial: Debugging]] - *NEW!*
 * [[Example: Spinner]]
 * [[Tutorial: Barcode scanning]] using a utility project - ***NEW***
 * [[Tutorial: Detect incoming phone calls]] using a BroadcastReceiver - ***NEW***
