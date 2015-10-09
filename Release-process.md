@@ -4,7 +4,7 @@ Ruboto is released as a RubyGem.  We plan to release minor level versions when J
 
 ### Milestone and Issues
 
-Create a [GitHub Milestone](https://github.com/ruboto/ruboto/milestones) with the name of the release version and set the planned release date.  Issues in the issue tracker should be marked with the upcoming version as Milestone.  This will help in writing the release doc.
+Create a [GitHub Milestone](https://github.com/ruboto/ruboto/milestones) with the name of the release version and set the planned release date.  Issues in the issue tracker should be marked with the upcoming version as Milestone.  This will help in writing the release doc.  We use [Semantic Versioning](http://semver.org/).
 
 ## Before release
 
