@@ -56,4 +56,4 @@ h2. Redeploy your app
 rake install start
 ```
 
-After your app restarts, you should be able to press the menu button to diaply a menu.  Selecting any of the menu items should pop up a toast with the title of the menu item.
+After your app restarts, you should be able to press the menu button to display a menu.  Selecting any of the menu items should pop up a toast with the title of the menu item.
