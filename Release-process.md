@@ -32,8 +32,8 @@ Example:  https://github.com/ruboto/ruboto/milestones/17/edit
 
 The milestone description will be inserted in the release docs.
 
-### Release Candidate
-To enable testing of the release, we often create a release candidate.  This is a proper gem marked as a pre-release with version M.m.p.rc.x where x starts at 0.
+### Release Candidate (optional)
+To enable testing of the release, we sometimes create a release candidate.  This is a proper gem marked as a pre-release with version M.m.p.rc.x where x starts at 0.
 
 Example: 0.3.0.rc.0
 
