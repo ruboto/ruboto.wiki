@@ -4,7 +4,7 @@ Get **REALLY** fast development cycles using the `Ruboto::Activity::Reload` modu
 
 ## Prerequisites
 
-You should have completed the [[Getting started with Ruboto]] tutorial.
+You should have completed the [[Setting-Up-a-Ruboto-Development-Environment]] tutorial.
 
 This tutorial has been tested with the following setups
 
