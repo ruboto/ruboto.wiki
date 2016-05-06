@@ -1,6 +1,6 @@
 ## Goal
 
-Get **REALLY** fast development cycles using `Ruboto::Activity::Reload`.
+Get **REALLY** fast development cycles using the `Ruboto::Activity::Reload` module and `rake boing`.
 
 ## Prerequisites
 
