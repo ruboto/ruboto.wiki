@@ -34,14 +34,14 @@ You should see the standard "What hath Matz wrought?" screen.
 ```ruby
 require 'ruboto/widget'
 require 'ruboto/util/toast'
-require 'ruboto/activity/reload'
+require 'ruboto/activity/reload'   # <=== Add this line!
 
 ruboto_import_widgets :Button, :LinearLayout, :TextView
 
 # http://xkcd.com/378/
 
 class ActivityReloadActivity
-  include Ruboto::Activity::Reload
+  include Ruboto::Activity::Reload   # <=== And this one!
 
   def onCreate(bundle)
     super
