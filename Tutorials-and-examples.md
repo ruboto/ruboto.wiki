@@ -4,6 +4,7 @@
 * [[Tutorial: Using an SQLite database with ActiveRecord]]
 * [[Tutorial: Get current GPS position]]
 * [[Tutorial: Using Bundler]]
+* [[Tutorial: Quick code reload using `rake boing`]]
 * [[Tutorial: DialogFragment]] - *New!*
 * [[Tutorial: Fragments]] - *New!*
 * [[Tutorial: Making a Spycam]]
