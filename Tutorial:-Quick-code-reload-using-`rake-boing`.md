@@ -9,7 +9,7 @@ You should have completed the [[Getting started with Ruboto]] tutorial.
 This tutorial has been tested with the following setups
 
 | Platform   |  JDK   |Ruby|Ruboto|Ruboto Core|Device  |API level|       Tester                  |
-
+| ---------- | ------ |----|------|-----------|--------|---------|-------------------------------|
 |OS X 10.10.5|1.8.0_92| MRI|1.4.1 |   1.0.5   |Emulator|   16    |[donv](https://github.com/donv)|
 
 
