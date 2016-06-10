@@ -28,6 +28,31 @@ You should see the standard "What hath Matz wrought?" screen.
 !https://github.com/ruboto/ruboto/raw/master/examples/screen_shot_fresh_app.png(A fresh app)!
 
 
+h2. (Only for RVM users) Confirm that you are really using jruby
+Curiously enough, if you are using RVM to manage your ruby installations and have gotten this far then it is possible that you've run a non-jruby interpreter on your desktop machine, and still had everything successfully work in the emulator or on your device.  This could break now that we're about to do things with bundler and a Gemfile.apk.  So if you are using RVM, run "rvm list" and confirm that it comes up looking something like this:
+
+```
+=> jruby-1.7.23 [ x86_64 ]
+   ruby-2.2.2 [ x86_64 ]
+ * ruby-2.3.0 [ x86_64 ]
+
+# => - current
+# =* - current && default
+#  * - default
+```
+
+If not then run:
+
+```
+rvm install jruby-1.7
+```
+
+If you went further down this path without using jruby then when trying to do the rake install you would see the error:
+
+```
+NameError: uninitialized constant Bundler::RubyVersion::JRUBY_VERSION
+```
+
 h2. Install Bundler if it is not already present
 
 ```
