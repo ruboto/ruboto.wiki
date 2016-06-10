@@ -29,6 +29,7 @@ You should see the standard "What hath Matz wrought?" screen.
 
 
 h2. (Only for RVM users) Confirm that you are really using jruby
+
 Curiously enough, if you are using RVM to manage your ruby installations and have gotten this far then it is possible that you've run a non-jruby interpreter on your desktop machine, and still had everything successfully work in the emulator or on your device.  This could break now that we're about to do things with bundler and a Gemfile.apk.  So if you are using RVM, run "rvm list" and confirm that it comes up looking something like this:
 
 ```
